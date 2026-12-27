@@ -14,8 +14,10 @@
    10. ヒーロー（TOP のメインの写真とキャッチコピー）
    11. 楽園雅苑の紹介（TOP）
    12. 共通の見出し（「お部屋 ｜ room」の形。ほかのセクションでも使う）
-   13. お部屋（TOP）
-   14. 動作確認用（あとで消す）
+   13. 共通の右上の飾り（波・市松模様）
+   14. お部屋（TOP）
+   15. プラン（TOP）
+   16. 動作確認用（あとで消す）
 
    画面の幅の切り替え（スマホから先に書く）
    ・768px 以上  ：文字とフッターを PC 用にする
@@ -56,6 +58,8 @@
   --color-white:   #FFFFFF;             /* 白い文字・白い線 */
   --color-overlay: rgba(0, 0, 0, 0.6);  /* 写真に重ねる暗い色（黒の 60%） */
   --color-tab:     #EDEBD7;             /* 選ばれていないタブの背景 */
+  --color-card:    #F9F4E2;             /* プランのカードの背景 */
+  --color-line:    #C9C9C9;             /* カードの中の区切り線 */
   --color-washi:   rgba(255, 255, 255, 0.6);  /* 和紙に重ねる白（60% 重ねて、和紙を 40% の濃さに見せる） */
 
   /* ヘッダーのすき間（PC） */
@@ -92,20 +96,38 @@
   --space-title-en:   32px;  /* 縦線と英語の間 */
   --space-title-sp:   40px;  /* スマホ：見出しの下の余白 */
 
+  /* 共通の右上の飾りの位置。スクショから計算 */
+  --space-deco-top:     100px;  /* PC：上の余白 */
+  --space-deco-side:    90px;   /* PC：右の余白 */
+  --space-deco-top-sp:  21px;   /* スマホ：上の余白 */
+  --space-deco-side-sp: 12px;   /* スマホ：右の余白 */
+
   /* お部屋のすき間。スクショから計算 */
   --space-room-card:         40px;   /* PC：カードの内側の余白 */
   --space-room-card-title:   24px;   /* PC：カードの見出しと説明文の間 */
   --space-room-tab:          12px;   /* タブの内側の上下の余白 */
-  --space-room-deco-top:     100px;  /* PC：波の模様の上の余白 */
-  --space-room-deco-side:    90px;   /* PC：波の模様の右の余白 */
   --space-room-sp:           50px;   /* スマホ：セクションの上下の余白 */
-  --space-room-block-sp:     40px;   /* スマホ：見出し・説明文・タブ・カードの間 */
+  --space-room-block-sp:     40px;   /* スマホ：説明文・タブ・カードの間 */
   --space-room-tabs-sp:      20px;   /* スマホ：タブとタブの間 */
   --space-room-card-sp:      24px;   /* スマホ：カードの内側の上下の余白 */
   --space-room-card-side-sp: 20px;   /* スマホ：カードの内側の左右の余白 */
   --space-room-card-title-sp: 16px;  /* スマホ：カードの見出しと説明文の間 */
-  --space-room-deco-top-sp:  21px;   /* スマホ：波の模様の上の余白 */
-  --space-room-deco-side-sp: 12px;   /* スマホ：波の模様の右の余白 */
+
+  /* プランのすき間。スクショから計算 */
+  --space-plan-top:       30px;  /* PC：カードの上の余白 */
+  --space-plan-bottom:    40px;  /* PC：カードの下の余白 */
+  --space-plan-name:      24px;  /* PC：部屋の名前と区切り線の間 */
+  --space-plan-list:      26px;  /* PC：区切り線と値段の間 */
+  --space-plan-item:      18px;  /* PC：値段などの行と行の間 */
+  --space-plan-button:    35px;  /* PC：最後の行と予約ボタンの間 */
+  --space-plan-sp:        50px;  /* スマホ：セクションの上下の余白 */
+  --space-plan-top-sp:    24px;  /* スマホ：カードの上の余白 */
+  --space-plan-bottom-sp: 32px;  /* スマホ：カードの下の余白 */
+  --space-plan-side-sp:   16px;  /* スマホ：カードの左右の余白（これより狭くしない） */
+  --space-plan-name-sp:   20px;  /* スマホ：部屋の名前と区切り線の間 */
+  --space-plan-list-sp:   20px;  /* スマホ：区切り線と値段の間 */
+  --space-plan-item-sp:   16px;  /* スマホ：値段などの行と行の間 */
+  --space-plan-button-sp: 26px;  /* スマホ：最後の行と予約ボタンの間 */
 
   /* スマホのすき間（仮） */
   --space-side-sp: 20px;  /* ページの左右の余白（スクショから計算） */
@@ -428,6 +450,17 @@ body.is-menu-open {
   .reserve-button::before {
     content: none; /* PC では広げない */
   }
+}
+
+/* 横長の予約ボタン（プランのカードなどで使う。箱の幅いっぱいに広がる） */
+.reserve-button--wide {
+  display: block;
+  width: 100%;
+  line-height: 40px;
+}
+
+.reserve-button--wide::before {
+  content: none; /* もともと大きいので、押せる範囲は広げない */
 }
 
 
@@ -875,7 +908,50 @@ body.is-menu-open {
 
 
 /* ==============================
-   13. お部屋（TOP）
+   13. 共通の右上の飾り（波・市松模様）
+   使い方：
+   ・画像に section-deco と、模様の名前の class を付ける
+   ・飾りを入れる箱（room__inner など）に position: relative; を付ける
+   ============================== */
+.section-deco {
+  position: absolute;
+  top: var(--space-deco-top-sp);
+  right: var(--space-deco-side-sp);
+  width: 113px;
+}
+
+/* とても小さいスマホ：見出しの英語に重ならないように、小さくする */
+@media (max-width: 339px) {
+  .section-deco {
+    width: 84px;
+  }
+}
+
+@media (min-width: 768px) {
+  .section-deco {
+    width: 160px; /* （仮） */
+  }
+}
+
+@media (min-width: 1360px) {
+  .section-deco {
+    top: var(--space-deco-top);
+    right: var(--space-deco-side);
+  }
+
+  /* PC の横幅は、模様ごとに少しちがう */
+  .section-deco--wave {
+    width: 241px;
+  }
+
+  .section-deco--ichimatsu {
+    width: 235px;
+  }
+}
+
+
+/* ==============================
+   14. お部屋（TOP）
    ============================== */
 
 /* 背景：和紙の画像の上に白を重ねて、うすくする（先に書いたほうが手前になる） */
@@ -889,25 +965,10 @@ body.is-menu-open {
 }
 
 .room__inner {
-  position: relative; /* 波の模様を置く基準にする */
+  position: relative; /* 右上の飾りを置く基準にする */
   max-width: calc(var(--content-width) + var(--space-side) * 2);
   margin: 0 auto;
   padding: var(--space-room-sp) var(--space-side-sp);
-}
-
-/* 右上の波の模様 */
-.room__deco {
-  position: absolute;
-  top: var(--space-room-deco-top-sp);
-  right: var(--space-room-deco-side-sp);
-  width: 113px;
-}
-
-/* とても小さいスマホ：見出しの「room」に重ならないように、小さくする */
-@media (max-width: 339px) {
-  .room__deco {
-    width: 84px;
-  }
 }
 
 .room__lead {
@@ -986,10 +1047,6 @@ body.is-menu-open {
 }
 
 @media (min-width: 768px) {
-  .room__deco {
-    width: 160px; /* （仮） */
-  }
-
   .room__lead {
     font-size: 18px;
     line-height: 34px;
@@ -1031,12 +1088,6 @@ body.is-menu-open {
     padding: var(--space-section) var(--space-side);
   }
 
-  .room__deco {
-    top: var(--space-room-deco-top);
-    right: var(--space-room-deco-side);
-    width: 241px;
-  }
-
   .room__lead {
     margin-bottom: var(--space-heading);
   }
@@ -1048,7 +1099,120 @@ body.is-menu-open {
 
 
 /* ==============================
-   14. 動作確認用（本物のページを作るときに消す）
+   15. プラン（TOP）
+   ・1359px まで ：カードを縦に3枚並べる
+   ・1360px 以上 ：カードを横に3枚並べる
+   ============================== */
+.plan__inner {
+  position: relative; /* 右上の飾りを置く基準にする */
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: var(--space-plan-sp) var(--space-side-sp);
+}
+
+.plan__cards {
+  display: grid;
+  gap: var(--space-card);
+}
+
+/* カード：中身の幅は最大 272px。せまいスマホでは、カードに合わせて縮む */
+.plan__card {
+  display: grid;
+  grid-template-columns: minmax(0, 272px);
+  align-content: start;
+  justify-content: center; /* 中身を真ん中に置く */
+  padding: var(--space-plan-top-sp) var(--space-plan-side-sp) var(--space-plan-bottom-sp);
+  background-color: var(--color-card);
+}
+
+/* 部屋の名前（下に区切り線を引く） */
+.plan__name {
+  padding-bottom: var(--space-plan-name-sp);
+  border-bottom: 1px solid var(--color-line);
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+/* 部屋の名前の1行目と2行目 */
+.plan__name-main,
+.plan__name-sub {
+  display: block;
+  padding-left: 0.3em; /* 文字を真ん中にそろえる */
+}
+
+/* 値段などの3行 */
+.plan__list {
+  display: grid;
+  gap: var(--space-plan-item-sp);
+  margin: var(--space-plan-list-sp) 0 var(--space-plan-button-sp);
+}
+
+.plan__item {
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0.3em;
+}
+
+/* とても小さいスマホ：値段の行が折り返さないように、文字を少し小さくする */
+@media (max-width: 339px) {
+  .plan__item {
+    font-size: 13px;
+  }
+}
+
+/* Figma にない幅：カードを広げすぎないで、真ん中に置く（仮） */
+@media (min-width: 768px) {
+  .plan__cards {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .plan__card {
+    grid-template-columns: 300px;
+    padding-top: var(--space-plan-top);
+    padding-bottom: var(--space-plan-bottom);
+  }
+
+  .plan__name {
+    padding-bottom: var(--space-plan-name);
+    font-size: 22px;
+    line-height: 32px;
+  }
+
+  .plan__list {
+    gap: var(--space-plan-item);
+    margin-top: var(--space-plan-list);
+    margin-bottom: var(--space-plan-button);
+  }
+
+  .plan__item {
+    font-size: 16px;
+    letter-spacing: 0.2em; /* 0.3em だと、値段の行がカードに入らない */
+  }
+}
+
+@media (min-width: 1360px) {
+  .plan__inner {
+    padding: var(--space-section) var(--space-side);
+  }
+
+  /* 横に3枚、同じ幅で並べる */
+  .plan__cards {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: none;
+  }
+
+  /* PC だけ、行の先頭に「・」を付ける */
+  .plan__item::before {
+    content: "・";
+  }
+}
+
+
+/* ==============================
+   16. 動作確認用（本物のページを作るときに消す）
    ============================== */
 
 /* 下層ページの中身の代わり */
