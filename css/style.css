@@ -12,7 +12,8 @@
    8. パンくず
    9. フッター
    10. ヒーロー（TOP のメインの写真とキャッチコピー）
-   11. 動作確認用（あとで消す）
+   11. 楽園雅苑の紹介（TOP）
+   12. 動作確認用（あとで消す）
 
    画面の幅の切り替え（スマホから先に書く）
    ・768px 以上  ：文字とフッターを PC 用にする
@@ -74,6 +75,13 @@
   --space-header-button-sp: 24px;  /* 予約ボタンとハンバーガーの間 */
   --space-hero-title-sp:    16px;  /* 見出しと説明文の間 */
   --space-hero-bottom-sp:   20px;  /* 写真の下の余白 */
+
+  /* 楽園雅苑の紹介のすき間 */
+  --space-intro-body:      70px;  /* PC：大きな写真の上の端から「楽園雅苑」まで */
+  --space-intro-top-sp:    50px;  /* スマホ：セクションの上の余白（スクショから計算） */
+  --space-intro-bottom-sp: 80px;  /* スマホ：セクションの下の余白（スクショから計算） */
+  --space-intro-title-sp:  30px;  /* スマホ：「楽園雅苑」と説明文の間（スクショから計算） */
+  --space-intro-photos-sp: 45px;  /* スマホ：説明文と写真の間（スクショから計算） */
 
   /* スマホのすき間（仮） */
   --space-side-sp: 20px;  /* ページの左右の余白（スクショから計算） */
@@ -682,7 +690,119 @@ body.is-menu-open {
 
 
 /* ==============================
-   11. 動作確認用（本物のページを作るときに消す）
+   11. 楽園雅苑の紹介（TOP）
+   ・1359px まで ：文字、写真の順に縦に並べる
+   ・1360px 以上 ：左に文字、右に写真を並べる
+   ============================== */
+.intro__inner {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: var(--space-intro-top-sp) var(--space-side-sp) var(--space-intro-bottom-sp);
+}
+
+.intro__body {
+  margin-bottom: var(--space-intro-photos-sp);
+  text-align: center;
+}
+
+.intro__title {
+  margin-bottom: var(--space-intro-title-sp);
+}
+
+/* 金色の「楽園雅苑」の画像 */
+.intro__title-image {
+  width: 180px;
+  margin: 0 auto; /* 真ん中に置く */
+}
+
+.intro__text {
+  padding-left: 0.3em; /* 最後の文字のうしろのすき間と同じ分だけ足して、真ん中にそろえる */
+  font-size: 18px;
+  line-height: 32px;
+  letter-spacing: 0.3em;
+}
+
+/* とても小さいスマホ：1行目が折り返さないように、文字を少し小さくする */
+@media (max-width: 339px) {
+  .intro__text {
+    font-size: 16px;
+  }
+}
+
+/* 写真2枚を入れる箱。中の大きさと位置は % で決めるので、どの幅でも同じ重なり方になる */
+.intro__photos {
+  position: relative;  /* 小さな写真を置く基準にする */
+  display: flow-root;  /* 大きな写真の下の余白を、箱の外に出さない */
+  max-width: 735px;
+  margin: 0 auto;
+}
+
+/* 大きな写真：右に寄せる（610 ÷ 735 = 83%） */
+.intro__photo--large {
+  width: 83%;
+  margin-bottom: 8.2%; /* 小さな写真が下にはみ出す分（60 ÷ 735） */
+  margin-left: auto;
+}
+
+/* 小さな写真：左下に、手前に重ねる（250 ÷ 735 = 34%） */
+.intro__photo--small {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+}
+
+@media (min-width: 768px) {
+  .intro__inner {
+    padding-top: var(--space-intro-bottom-sp); /* （仮） */
+  }
+
+  .intro__title-image {
+    width: 260px;
+  }
+
+  .intro__text {
+    font-size: 22px;
+    line-height: 46px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .intro__inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between; /* 文字は左の端、写真は右の端 */
+    padding: var(--space-section) var(--space-side);
+  }
+
+  .intro__body {
+    margin-top: var(--space-intro-body);
+    margin-bottom: 0;
+    text-align: left;
+  }
+
+  .intro__title {
+    margin-bottom: var(--space-heading);
+  }
+
+  .intro__title-image {
+    margin: 0;
+  }
+
+  .intro__text {
+    padding-left: 0;
+  }
+
+  .intro__photos {
+    flex-shrink: 0; /* せまくなっても、写真を縮めない */
+    width: 735px;
+    margin: 0;
+  }
+}
+
+
+/* ==============================
+   12. 動作確認用（本物のページを作るときに消す）
    ============================== */
 
 /* 下層ページの中身の代わり */

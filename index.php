@@ -4,8 +4,7 @@
 // ==============================
 
 // ページのタイトルと説明文（header.php で使う）
-// TOP はタイトルを空にして、サイト名「楽園雅苑」だけを出す
-$page_title       = '';
+$page_title       = ''; // TOP は空にする（タイトルは「楽園雅苑」だけになる）
 $page_description = '大分の自然環境と共に、身も心も癒やされる至福のひとときを提供します。';
 
 include __DIR__ . '/includes/header.php';
@@ -26,6 +25,28 @@ include __DIR__ . '/includes/header.php';
   <!-- 縦書きの SCROLL（PC だけに表示。飾りなので、読み上げソフトには読ませない） -->
   <p class="hero__scroll" aria-hidden="true">SCROLL</p>
 
+</section>
+
+<!-- 楽園雅苑の紹介 -->
+<section class="intro">
+  <div class="intro__inner">
+
+    <!-- 見出し（金色の「楽園雅苑」の画像）と説明文 -->
+    <div class="intro__body">
+      <h2 class="intro__title">
+        <img class="intro__title-image" src="images/logo-gold.png" alt="楽園雅苑" width="260" height="102">
+      </h2>
+      <p class="intro__text">自然美に囲まれた楽園で、<br>贅沢な癒しのひとときを<br>お過ごしください。</p>
+    </div>
+
+    <!-- 写真2枚（あとに書いた小さな写真が、手前に重なる） -->
+    <!-- loading="lazy"：画面に近づいてから読み込む -->
+    <div class="intro__photos">
+      <img class="intro__photo intro__photo--large" src="images/about-1.jpg" alt="庭の紅葉が床に映りこむ和室" width="610" height="460" loading="lazy">
+      <img class="intro__photo intro__photo--small" src="images/about-2.jpg" alt="お造りや椀物が並ぶ和食の膳" width="250" height="250" loading="lazy">
+    </div>
+
+  </div>
 </section>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>
