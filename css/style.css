@@ -13,7 +13,9 @@
    9. フッター
    10. ヒーロー（TOP のメインの写真とキャッチコピー）
    11. 楽園雅苑の紹介（TOP）
-   12. 動作確認用（あとで消す）
+   12. 共通の見出し（「お部屋 ｜ room」の形。ほかのセクションでも使う）
+   13. お部屋（TOP）
+   14. 動作確認用（あとで消す）
 
    画面の幅の切り替え（スマホから先に書く）
    ・768px 以上  ：文字とフッターを PC 用にする
@@ -53,6 +55,8 @@
   /* 色 */
   --color-white:   #FFFFFF;             /* 白い文字・白い線 */
   --color-overlay: rgba(0, 0, 0, 0.6);  /* 写真に重ねる暗い色（黒の 60%） */
+  --color-tab:     #EDEBD7;             /* 選ばれていないタブの背景 */
+  --color-washi:   rgba(255, 255, 255, 0.6);  /* 和紙に重ねる白（60% 重ねて、和紙を 40% の濃さに見せる） */
 
   /* ヘッダーのすき間（PC） */
   --space-header:     100px;  /* 左右の余白 */
@@ -82,6 +86,26 @@
   --space-intro-bottom-sp: 80px;  /* スマホ：セクションの下の余白（スクショから計算） */
   --space-intro-title-sp:  30px;  /* スマホ：「楽園雅苑」と説明文の間（スクショから計算） */
   --space-intro-photos-sp: 45px;  /* スマホ：説明文と写真の間（スクショから計算） */
+
+  /* 共通の見出しのすき間。スクショから計算 */
+  --space-title-line: 24px;  /* 日本語と縦線の間 */
+  --space-title-en:   32px;  /* 縦線と英語の間 */
+  --space-title-sp:   40px;  /* スマホ：見出しの下の余白 */
+
+  /* お部屋のすき間。スクショから計算 */
+  --space-room-card:         40px;   /* PC：カードの内側の余白 */
+  --space-room-card-title:   24px;   /* PC：カードの見出しと説明文の間 */
+  --space-room-tab:          12px;   /* タブの内側の上下の余白 */
+  --space-room-deco-top:     100px;  /* PC：波の模様の上の余白 */
+  --space-room-deco-side:    90px;   /* PC：波の模様の右の余白 */
+  --space-room-sp:           50px;   /* スマホ：セクションの上下の余白 */
+  --space-room-block-sp:     40px;   /* スマホ：見出し・説明文・タブ・カードの間 */
+  --space-room-tabs-sp:      20px;   /* スマホ：タブとタブの間 */
+  --space-room-card-sp:      24px;   /* スマホ：カードの内側の上下の余白 */
+  --space-room-card-side-sp: 20px;   /* スマホ：カードの内側の左右の余白 */
+  --space-room-card-title-sp: 16px;  /* スマホ：カードの見出しと説明文の間 */
+  --space-room-deco-top-sp:  21px;   /* スマホ：波の模様の上の余白 */
+  --space-room-deco-side-sp: 12px;   /* スマホ：波の模様の右の余白 */
 
   /* スマホのすき間（仮） */
   --space-side-sp: 20px;  /* ページの左右の余白（スクショから計算） */
@@ -156,6 +180,7 @@ body {
   font-weight: 400;
   line-height: 2;        /* （仮） */
   letter-spacing: 0.1em; /* （仮） */
+  line-break: strict;    /* 「ィ」「ッ」「ー」などを、行の先頭に置かない */
 }
 
 /* メニューを開いている間、うしろのページを動かなくする（js/main.js で付ける） */
@@ -802,7 +827,228 @@ body.is-menu-open {
 
 
 /* ==============================
-   12. 動作確認用（本物のページを作るときに消す）
+   12. 共通の見出し（日本語 ｜ 英語）
+   使い方：
+   <h2 class="section-title">
+     <span class="section-title__ja">お部屋</span>
+     <span class="section-title__en" lang="en">room</span>
+   </h2>
+   ============================== */
+.section-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-title-sp);
+  line-height: 30px; /* 縦線の高さにもなる */
+  letter-spacing: 0.3em;
+}
+
+.section-title__ja {
+  margin-right: var(--space-title-line);
+  font-size: 22px;
+}
+
+.section-title__en {
+  padding-left: var(--space-title-en);
+  border-left: 1px solid var(--color-text); /* 縦線 */
+  font-size: 14px; /* （仮） */
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    line-height: 40px;
+  }
+
+  .section-title__ja {
+    font-size: 28px;
+  }
+
+  .section-title__en {
+    font-size: 16px; /* （仮） */
+  }
+}
+
+@media (min-width: 1360px) {
+  .section-title {
+    margin-bottom: var(--space-heading);
+  }
+}
+
+
+/* ==============================
+   13. お部屋（TOP）
+   ============================== */
+
+/* 背景：和紙の画像の上に白を重ねて、うすくする（先に書いたほうが手前になる） */
+.room {
+  background-color: var(--color-bg-sub); /* 画像が出るまでの色 */
+  background-image:
+    linear-gradient(var(--color-washi), var(--color-washi)),
+    url("../images/bg-washi.jpg");
+  background-position: center top;
+  background-size: cover;
+}
+
+.room__inner {
+  position: relative; /* 波の模様を置く基準にする */
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: var(--space-room-sp) var(--space-side-sp);
+}
+
+/* 右上の波の模様 */
+.room__deco {
+  position: absolute;
+  top: var(--space-room-deco-top-sp);
+  right: var(--space-room-deco-side-sp);
+  width: 113px;
+}
+
+/* とても小さいスマホ：見出しの「room」に重ならないように、小さくする */
+@media (max-width: 339px) {
+  .room__deco {
+    width: 84px;
+  }
+}
+
+.room__lead {
+  margin-bottom: var(--space-room-block-sp);
+  font-size: 16px;
+  line-height: 32px;
+  letter-spacing: 0.3em;
+}
+
+/* タブ：スマホでは縦に3つ並べる */
+.room__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-room-tabs-sp);
+  margin-bottom: var(--space-room-block-sp);
+}
+
+.room__tab {
+  padding: var(--space-room-tab) 0;
+  background-color: var(--color-tab);
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: 0.3em;
+  text-align: center;
+  transition: background-color 0.3s, color 0.3s, opacity 0.3s;
+}
+
+/* 選ばれているタブ（aria-selected は js/main.js で切り替える） */
+.room__tab[aria-selected="true"] {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+/* タブの1行目と2行目 */
+.room__tab-name,
+.room__tab-title {
+  display: block;
+  padding-left: 0.3em; /* 文字を真ん中にそろえる */
+}
+
+/* 選ばれていないタブにマウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .room__tab[aria-selected="false"]:hover {
+    opacity: 0.7;
+  }
+}
+
+/* カード */
+.room__card {
+  background-color: var(--color-bg);
+}
+
+/* スマホの写真は、PC より少し縦長に切り取る */
+.room__photo {
+  width: 100%;
+  aspect-ratio: 335 / 210;
+  object-fit: cover;
+}
+
+.room__body {
+  padding: var(--space-room-card-sp) var(--space-room-card-side-sp);
+}
+
+.room__card-title {
+  margin-bottom: var(--space-room-card-title-sp);
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0.3em;
+}
+
+.room__card-text {
+  font-size: 14px;
+  line-height: 30px;
+  letter-spacing: 0.3em;
+}
+
+@media (min-width: 768px) {
+  .room__deco {
+    width: 160px; /* （仮） */
+  }
+
+  .room__lead {
+    font-size: 18px;
+    line-height: 34px;
+  }
+
+  /* タブ：横に3つ、同じ幅で並べる */
+  .room__tabs {
+    flex-direction: row;
+    gap: var(--space-card);
+  }
+
+  .room__tab {
+    flex: 1;
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .room__photo {
+    aspect-ratio: 1200 / 650;
+  }
+
+  .room__body {
+    padding: var(--space-room-card);
+  }
+
+  .room__card-title {
+    margin-bottom: var(--space-room-card-title);
+    font-size: 22px;
+  }
+
+  .room__card-text {
+    font-size: 16px;
+    line-height: 32px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .room__inner {
+    padding: var(--space-section) var(--space-side);
+  }
+
+  .room__deco {
+    top: var(--space-room-deco-top);
+    right: var(--space-room-deco-side);
+    width: 241px;
+  }
+
+  .room__lead {
+    margin-bottom: var(--space-heading);
+  }
+
+  .room__tabs {
+    margin-bottom: var(--space-card);
+  }
+}
+
+
+/* ==============================
+   14. 動作確認用（本物のページを作るときに消す）
    ============================== */
 
 /* 下層ページの中身の代わり */

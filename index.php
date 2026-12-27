@@ -49,4 +49,74 @@ include __DIR__ . '/includes/header.php';
   </div>
 </section>
 
+<?php
+// お部屋の一覧（部屋の名前・写真・文章を直すときは、ここだけ直す）
+$rooms = [
+    [
+        'id'    => 'standard', // タブとカードを結びつける名前（半角英字）
+        'name'  => 'スタンダードルーム',
+        'title' => '自然のぬくもり',
+        'image' => 'images/room-standard.jpg',
+        'alt'   => '大きな窓から庭の緑が見える和室',
+        'text'  => '「自然のぬくもり」スタンダードルームは、自然との共感を感じるお部屋です。山の景色を楽しむことができ、ナチュラルリトリートプランには朝食が含まれています。心地よいぬくもりとくつろぎのひとときを提供します。',
+    ],
+    [
+        'id'    => 'deluxe',
+        'name'  => 'デラックスルーム',
+        'title' => '静寂の庭園',
+        'image' => 'images/room-deluxe.jpg',
+        'alt'   => '障子の向こうに庭が見える、座卓のある広い和室',
+        'text'  => '「静寂の庭園」デラックスルームは、静寂と美しさに包まれた部屋です。個別の温泉ビューバルコニーからは、美しい庭園と温泉の景色が広がります。ロマンティックゲットアウェイプランで、特別なひとときを過ごしましょう。',
+    ],
+    [
+        'id'    => 'premium',
+        'name'  => 'プレミアスィート',
+        'title' => '桜花の調べ',
+        'image' => 'images/room-premium.jpg',
+        'alt'   => '一枚板の長いテーブルと椅子が並び、奥に小上がりが見える部屋',
+        'text'  => '「桜花の調べ」プレミアスィートは、最高級のラグジュアリーを追求した特別なお部屋です。広々とした空間に、温泉露天風呂が設けられ、そこからは四季折々の美しい景色を楽しむことができます。',
+    ],
+];
+?>
+
+<!-- お部屋（メニューの「お部屋」を押すと、id="room" のここに移動する） -->
+<section class="room" id="room">
+  <div class="room__inner">
+
+    <!-- 右上の波の模様（飾りなので alt は空にする） -->
+    <img class="room__deco" src="images/deco-wave.png" alt="" width="241" height="128" loading="lazy">
+
+    <!-- 共通の見出し（ほかのセクションでも、文字を変えて使い回す） -->
+    <h2 class="section-title">
+      <span class="section-title__ja">お部屋</span>
+      <span class="section-title__en" lang="en">room</span>
+    </h2>
+
+    <p class="room__lead">「楽園雅苑」の豪華なお部屋は、大分県自然の美しさと格式の高いサービスが調和した完璧な空間を提供します。桜花の調べが響くプレミアスィート、静寂の庭園に囲まれたデラックスルーム、そして自然のぬくもりを感じるスタンダードルーム。どの部屋も極上の癒しとくつろぎがお待ちしております。贅沢な温泉体験と非日常のくつろぎをお楽しみください。</p>
+
+    <!-- タブ（切り替えは js/main.js で行う） -->
+    <div class="room__tabs" role="tablist" aria-label="お部屋の種類">
+      <?php foreach ($rooms as $index => $room) : ?>
+        <?php $is_selected = ($index === 0); // 最初の部屋（スタンダードルーム）を選んでおく ?>
+        <button class="room__tab" type="button" role="tab" id="room-tab-<?php echo h($room['id']); ?>" aria-controls="room-panel-<?php echo h($room['id']); ?>" aria-selected="<?php echo $is_selected ? 'true' : 'false'; ?>"<?php echo $is_selected ? '' : ' tabindex="-1"'; ?>>
+          <span class="room__tab-name"><?php echo h($room['name']); ?></span>
+          <span class="room__tab-title">- <?php echo h($room['title']); ?> -</span>
+        </button>
+      <?php endforeach; ?>
+    </div>
+
+    <!-- カード（選ばれていない部屋は hidden で隠す） -->
+    <?php foreach ($rooms as $index => $room) : ?>
+      <div class="room__card" role="tabpanel" id="room-panel-<?php echo h($room['id']); ?>" aria-labelledby="room-tab-<?php echo h($room['id']); ?>" tabindex="0"<?php echo ($index === 0) ? '' : ' hidden'; ?>>
+        <img class="room__photo" src="<?php echo h($room['image']); ?>" alt="<?php echo h($room['alt']); ?>" width="1200" height="650" loading="lazy">
+        <div class="room__body">
+          <h3 class="room__card-title"><?php echo h($room['title']); ?></h3>
+          <p class="room__card-text"><?php echo h($room['text']); ?></p>
+        </div>
+      </div>
+    <?php endforeach; ?>
+
+  </div>
+</section>
+
 <?php include __DIR__ . '/includes/footer.php'; ?>

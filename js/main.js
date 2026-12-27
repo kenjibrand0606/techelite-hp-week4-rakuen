@@ -59,3 +59,56 @@ pcSize.addEventListener('change', (event) => {
     setMenu(false);
   }
 });
+
+
+// ==============================
+// お部屋のタブの切り替え（TOP）
+// ・タブの色は css/style.css の aria-selected="true" で変わる
+// ・タブがないページでは tabs が空になるので、何も起きない（エラーにもならない）
+// ==============================
+
+// お部屋のタブを全部探す
+const tabs = document.querySelectorAll('.room__tab');
+
+// 押されたタブを選び、そのカードだけを表示する
+function selectTab(selectedTab) {
+  tabs.forEach((tab) => {
+    const isSelected = (tab === selectedTab);
+
+    // タブと結びついているカードを探す（aria-controls に、カードの id が書いてある）
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+
+    // 選んだタブに印を付け、ほかのタブの印は外す
+    tab.setAttribute('aria-selected', String(isSelected));
+
+    // Tab キーで止まるのは、選んだタブだけにする
+    tab.tabIndex = isSelected ? 0 : -1;
+
+    // 選んだタブのカードを表示し、ほかのカードは隠す
+    panel.hidden = !isSelected;
+  });
+}
+
+tabs.forEach((tab, index) => {
+  // タブを押したとき：そのタブに切り替える
+  tab.addEventListener('click', () => {
+    selectTab(tab);
+  });
+
+  // 左右の矢印キーを押したとき：となりのタブに切り替える
+  tab.addEventListener('keydown', (event) => {
+    let nextIndex;
+
+    if (event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % tabs.length; // 最後のタブの次は、最初に戻る
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + tabs.length) % tabs.length; // 最初のタブの前は、最後に行く
+    } else {
+      return; // ほかのキーでは何もしない
+    }
+
+    event.preventDefault(); // 矢印キーで画面が横に動くのを止める
+    selectTab(tabs[nextIndex]);
+    tabs[nextIndex].focus();
+  });
+});
