@@ -165,4 +165,45 @@ $rooms = [
   </div>
 </section>
 
+<!-- 四季（メニューの「四季」を押すと、id="season" のここに移動する） -->
+<section class="season" id="season">
+
+  <!-- 見出しと説明文 -->
+  <div class="season__inner">
+    <h2 class="section-title">
+      <span class="section-title__ja">四季</span>
+      <span class="section-title__en" lang="en">seasons</span>
+    </h2>
+
+    <p class="season__lead">「楽園雅苑」は、大分県自然の美しさが四季折々に変化する場所です。春には桜花が舞い、夏には新緑が輝き、秋には紅葉が魅了し、冬には雪景色が広がります。四季折々の風景や風味を楽しむためのアクティビティや特別なイベントが用意されています。どの季節に訪れても、自然の美しさに囲まれた楽園で贅沢なひとときを過ごしませんか？</p>
+  </div>
+
+  <!-- 上の写真3枚と雲の模様（重ねる位置は css/style.css で決める。雲は飾りなので alt は空にする） -->
+  <div class="season__collage">
+    <img class="season__photo season__photo--autumn" src="images/season-1.jpg" alt="紅葉した山が水面に映る池" width="1020" height="536" loading="lazy">
+    <img class="season__photo season__photo--summer" src="images/season-2.jpg" alt="新緑に囲まれた滝" width="230" height="300" loading="lazy">
+    <img class="season__photo season__photo--winter" src="images/season-3.jpg" alt="雪の積もった露天風呂と、明かりのともる建物" width="586" height="338" loading="lazy">
+    <img class="season__cloud season__cloud--right" src="images/deco-cloud-1.png" alt="" width="211" height="93" loading="lazy">
+    <img class="season__cloud season__cloud--left" src="images/deco-cloud-2.png" alt="" width="155" height="55" loading="lazy">
+  </div>
+
+  <!-- 下の列の写真5枚（画面からはみ出した左右の端は切る） -->
+  <div class="season__strip">
+    <img class="season__strip-photo" src="images/season-strip-1.jpg" alt="切り立った岩山と、川沿いに咲く桜" width="340" height="244" loading="lazy">
+    <img class="season__strip-photo" src="images/season-strip-2.jpg" alt="大きな岩壁に沿った遊歩道と、緑の里山" width="340" height="244" loading="lazy">
+    <img class="season__strip-photo" src="images/season-strip-3.jpg" alt="霧氷の付いた木と、雪をかぶった山" width="340" height="244" loading="lazy">
+    <img class="season__strip-photo" src="images/season-strip-4.jpg" alt="菜の花畑と、丘に立つ1本の木" width="340" height="244" loading="lazy">
+    <img class="season__strip-photo" src="images/season-strip-5.jpg" alt="木の屋根の下から見える、朝霧の湖と紅葉" width="340" height="244" loading="lazy">
+  </div>
+
+  <!-- 共通のボタン（ほかのセクションでも、文字とリンク先を変えて使い回す） -->
+  <div class="season__button">
+    <a class="link-button" href="service.php">
+      楽園雅苑のサービス
+      <img class="link-button__arrow" src="images/arrow-gold.png" alt="" width="22" height="7" loading="lazy">
+    </a>
+  </div>
+
+</section>
+
 <?php include __DIR__ . '/includes/footer.php'; ?>
