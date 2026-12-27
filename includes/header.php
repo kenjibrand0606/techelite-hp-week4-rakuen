@@ -62,9 +62,10 @@ $header_class = (current_page() === 'index.php') ? 'header--top' : 'header--sub'
       <span class="hamburger__line"></span>
       <span class="hamburger__line"></span>
       <span class="hamburger__line"></span>
+      <span class="hamburger__text">menu</span>
     </button>
 
-    <!-- メニューと予約ボタン（スマホでは全画面、PC では横並び） -->
+    <!-- メニュー（スマホでは全画面、PC では横並び） -->
     <div class="header__menu" id="header-menu">
       <nav class="global-nav" aria-label="メインメニュー">
         <ul class="global-nav__list">
@@ -76,10 +77,10 @@ $header_class = (current_page() === 'index.php') ? 'header--top' : 'header--sub'
           <?php endforeach; ?>
         </ul>
       </nav>
-
-      <!-- 予約ボタン -->
-      <a class="reserve-button" href="contact.php">予約</a>
     </div>
+
+    <!-- 予約ボタン（いつも表示。スマホではロゴの右、PC ではメニューの右に css/style.css で並べる） -->
+    <a class="reserve-button" href="contact.php">予約</a>
 
   </div>
 </header>
