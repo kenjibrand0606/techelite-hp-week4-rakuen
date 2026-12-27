@@ -1,0 +1,554 @@
+/* ==============================
+   楽園雅苑 共通スタイル
+
+   もくじ
+   1. 変数（:root）
+   2. リセット
+   3. 全体の文字
+   4. ヘッダー
+   5. ハンバーガーボタン
+   6. メニュー（グローバルナビ）
+   7. 予約ボタン
+   8. パンくず
+   9. フッター
+   10. 動作確認用（あとで消す）
+
+   画面の幅の切り替え（スマホから先に書く）
+   ・768px 以上  ：文字とフッターを PC 用にする
+   ・1360px 以上 ：メニューを横並びにする（js/main.js の数字と必ずそろえる）
+   ※ @media の中では変数が使えないので、数字を直接書く
+   ============================== */
+
+
+/* ==============================
+   1. 変数
+   ============================== */
+
+/* figma-spec.md の :root（そのまま） */
+:root {
+  /* 色 */
+  --color-text:    #383838;  /* 本文の文字・下層ページのヘッダーの帯 */
+  --color-bg:      #FFFFFF;  /* ページの背景（白） */
+  --color-bg-sub:  #FAF8F0;  /* フッターの背景（うすいクリーム） */
+  --color-bg-gray: #F3F3F3;  /* ブログのセクションの背景（うすいグレー） */
+  --color-accent:  #B8A973;  /* 予約ボタン（金） */
+  --color-border:  #E4E4E4;  /* 区切り線（うすいグレー） */
+
+  /* 文字の種類 */
+  --font-heading:  "Noto Serif JP", serif;  /* 見出し（Figma は Honoka Mincho。Google Fonts にないため代用） */
+  --font-base:     "Noto Serif JP", serif;  /* 本文・メニュー */
+
+  /* すき間と横幅（PC） */
+  --content-width: 1200px;  /* 中身を置ける横幅（1440 − 120 × 2） */
+  --space-side:    120px;   /* ページの左右の余白 */
+  --space-section: 200px;   /* セクションとセクションの間 */
+  --space-heading: 80px;    /* 見出しと本文の間 */
+  --space-card:    30px;    /* カードとカードの間 */
+}
+
+/* 共通部品用に追加した変数 */
+:root {
+  /* 色 */
+  --color-white: #FFFFFF;  /* 白い文字・白い線 */
+
+  /* ヘッダーのすき間（PC） */
+  --space-header:     100px;  /* 左右の余白 */
+  --space-header-top: 60px;   /* 上下の余白（下はスクショから計算（仮）） */
+  --space-nav:        60px;   /* メニューの項目と項目の間 */
+  --space-nav-button: 80px;   /* メニューと予約ボタンの間（スクショから計算（仮）） */
+
+  /* フッターのすき間（PC）。スクショから計算（仮） */
+  --space-footer:      60px;  /* ロゴ・メニュー・コピーライトの間 */
+  --space-footer-line: 24px;  /* 区切り線の上下 */
+  --space-footer-sub:  50px;  /* 下の段の項目と項目の間 */
+
+  /* スマホのすき間（仮） */
+  --space-side-sp: 20px;  /* ページの左右の余白（仮） */
+  --space-sp-s:    12px;  /* 小さいすき間（仮） */
+  --space-sp-m:    24px;  /* ふつうのすき間（仮） */
+  --space-sp-l:    64px;  /* 大きいすき間（仮） */
+}
+
+
+/* ==============================
+   2. リセット（ブラウザが最初から付けている見た目を消す）
+   ============================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* 余白や線も、幅の中にふくめる */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%; /* 画面からはみ出さないようにする */
+  height: auto;
+}
+
+a {
+  color: inherit; /* 親の文字の色と同じにする */
+  text-decoration: none;
+}
+
+button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-size: inherit;
+  font-weight: 400; /* 読み込んだ太さが 400 だけなので、見出しもそろえる */
+}
+
+small {
+  font-size: inherit;
+}
+
+
+/* ==============================
+   3. 全体の文字
+   ============================== */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-base);
+  font-size: 16px;       /* （仮） */
+  font-weight: 400;
+  line-height: 2;        /* （仮） */
+  letter-spacing: 0.1em; /* （仮） */
+}
+
+/* メニューを開いている間、うしろのページを動かなくする（js/main.js で付ける） */
+body.is-menu-open {
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 22px;
+    line-height: 46px;
+    letter-spacing: 0.3em;
+  }
+}
+
+
+/* ==============================
+   4. ヘッダー
+   ============================== */
+.header {
+  z-index: 10; /* 写真や中身より手前に出す */
+  width: 100%;
+  color: var(--color-white);
+}
+
+/* TOP：メインの写真の上に重ねる（背景は透明） */
+.header--top {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* 下層ページ：濃いグレーの帯 */
+.header--sub {
+  position: relative;
+  background-color: var(--color-text);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sp-s) var(--space-side-sp); /* （仮） */
+}
+
+.header__logo {
+  position: relative;
+  z-index: 1; /* 全画面メニューより手前に出す */
+}
+
+.header__logo-image {
+  width: 100px; /* （仮） */
+}
+
+/* スマホ：画面いっぱいのメニュー（最初はかくしておく） */
+.header__menu {
+  position: fixed;
+  inset: 0; /* 上下左右を 0 にして、画面いっぱいに広げる */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sp-m);
+  overflow-y: auto; /* 背の低い画面では、メニューの中をスクロールできる */
+  padding: calc(var(--space-sp-l) * 2) var(--space-side-sp) var(--space-sp-l); /* （仮） */
+  background-color: var(--color-text);
+  visibility: hidden; /* 見えない間は、Tab キーでも中に入れない */
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+/* 開いているとき（is-open は js/main.js で付ける） */
+.header.is-open .header__menu {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* PC：横並びにする */
+@media (min-width: 1360px) {
+  .header__inner {
+    padding: var(--space-header-top) var(--space-header);
+  }
+
+  .header__logo-image {
+    width: 150px;
+  }
+
+  .header__menu {
+    position: static;
+    flex-direction: row;
+    gap: var(--space-nav-button);
+    overflow: visible;
+    padding: 0;
+    background-color: transparent;
+    visibility: visible;
+    opacity: 1;
+    transition: none;
+  }
+}
+
+
+/* ==============================
+   5. ハンバーガーボタン
+   ============================== */
+.hamburger {
+  position: relative;
+  z-index: 1; /* 全画面メニューより手前に出す */
+  width: 44px;  /* 指で押しやすい大きさ（仮） */
+  height: 44px; /* （仮） */
+}
+
+/* 3本の線 */
+.hamburger__line {
+  position: absolute;
+  left: 8px;
+  width: 28px; /* （仮） */
+  height: 1px;
+  background-color: var(--color-white);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.hamburger__line:nth-child(1) { top: 13px; }
+.hamburger__line:nth-child(2) { top: 21px; }
+.hamburger__line:nth-child(3) { top: 29px; }
+
+/* 開いているとき：上と下の線を「×」にして、真ん中を消す */
+.header.is-open .hamburger__line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.header.is-open .hamburger__line:nth-child(2) { opacity: 0; }
+.header.is-open .hamburger__line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* PC では使わない */
+@media (min-width: 1360px) {
+  .hamburger {
+    display: none;
+  }
+}
+
+
+/* ==============================
+   6. メニュー（グローバルナビ）
+   ============================== */
+.global-nav__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sp-s);
+}
+
+.global-nav__link {
+  position: relative; /* 下線を置く基準にする */
+  display: block;
+  margin-right: -0.3em; /* 最後の文字のうしろに付く、よぶんなすき間を消す */
+  font-size: 18px;
+  line-height: 46px;
+  letter-spacing: 0.3em;
+}
+
+/* 下線（ふだんは見えない） */
+.global-nav__link::after {
+  content: "";
+  position: absolute;
+  right: 0.3em; /* 最後の文字の下で線を止める */
+  bottom: 8px;
+  left: 0;
+  height: 1px;
+  background-color: var(--color-white);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* 今のページ：下線を出す */
+.global-nav__link.is-current::after {
+  opacity: 1;
+}
+
+/* マウスを乗せたとき：下線を出す（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .global-nav__link:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1360px) {
+  .global-nav__list {
+    flex-direction: row;
+    gap: var(--space-nav);
+  }
+}
+
+
+/* ==============================
+   7. 予約ボタン（大きさはスクショから計算（仮））
+   ============================== */
+.reserve-button {
+  flex-shrink: 0; /* せまくなっても、つぶれないようにする */
+  width: 140px;
+  border-radius: 20px;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-size: 16px;
+  line-height: 40px;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-indent: 0.3em; /* 文字を真ん中にそろえる */
+  transition: opacity 0.3s;
+}
+
+/* マウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .reserve-button:hover {
+    opacity: 0.8;
+  }
+}
+
+
+/* ==============================
+   8. パンくず（Figma にないので、見た目はすべて（仮））
+   ============================== */
+.breadcrumb {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: var(--space-sp-s) var(--space-side-sp);
+}
+
+.breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap; /* 長いときは折り返す */
+}
+
+.breadcrumb__item {
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: 0.1em;
+}
+
+/* 2つ目からあとの項目の前に「＞」を付ける */
+.breadcrumb__item + .breadcrumb__item::before {
+  content: "＞";
+  margin: 0 var(--space-sp-s);
+}
+
+.breadcrumb__link {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+@media (min-width: 1360px) {
+  .breadcrumb {
+    padding: var(--space-sp-m) var(--space-side);
+  }
+}
+
+
+/* ==============================
+   9. フッター
+   ============================== */
+.footer {
+  background-color: var(--color-bg-sub);
+}
+
+.footer__inner {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: var(--space-sp-l) var(--space-side-sp); /* （仮） */
+}
+
+.footer__logo {
+  display: block;
+  width: 160px; /* （仮） */
+  margin: 0 auto var(--space-sp-m);
+  color: var(--color-accent); /* 画像が出ないときの文字の色 */
+}
+
+/* 上の段 */
+.footer-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-sp-m);
+  padding-bottom: var(--space-sp-m);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.footer-nav__link {
+  display: block;
+  margin-right: -0.3em; /* 最後の文字のうしろのすき間を消す */
+  font-size: 14px;      /* （仮） */
+  line-height: 46px;
+  letter-spacing: 0.3em;
+}
+
+/* 下の段 */
+.footer-sub-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-sp-m);
+  padding-top: var(--space-sp-m);
+}
+
+.footer-sub-nav__link,
+.footer-sub-nav__text {
+  display: block;
+  margin-right: -0.3em; /* 最後の文字のうしろのすき間を消す */
+  font-size: 12px;      /* （仮） */
+  line-height: 46px;
+  letter-spacing: 0.3em;
+}
+
+/* マウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .footer-nav__link:hover,
+  .footer-sub-nav__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.5em;
+  }
+}
+
+/* コピーライト */
+.footer__copyright {
+  margin-top: var(--space-sp-m);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+/* PC：大きさとすき間を Figma に合わせる */
+@media (min-width: 768px) {
+  .footer__inner {
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+  }
+
+  .footer__logo {
+    width: 195px; /* Figma から書き出した画像の大きさ */
+    margin-bottom: var(--space-footer);
+  }
+
+  .footer-nav__list {
+    gap: 0 var(--space-card);
+    padding-bottom: var(--space-footer-line);
+  }
+
+  .footer-nav__link {
+    font-size: 18px;
+  }
+
+  .footer-sub-nav {
+    gap: 0 var(--space-footer-sub);
+    padding-top: var(--space-footer-line);
+  }
+
+  .footer-sub-nav__link,
+  .footer-sub-nav__text {
+    font-size: 14px;
+  }
+
+  .footer__copyright {
+    margin-top: var(--space-footer);
+  }
+}
+
+/* 横幅が十分あるとき：左右の余白を 120px にして、上の段を端から端まで並べる */
+@media (min-width: 1360px) {
+  .footer__inner {
+    padding-right: var(--space-side);
+    padding-left: var(--space-side);
+  }
+
+  .footer-nav__list {
+    justify-content: space-between;
+  }
+}
+
+
+/* ==============================
+   10. 動作確認用（本物のページを作るときに消す）
+   ============================== */
+
+/* メイン写真の代わりのエリア */
+.sample-hero {
+  display: flex;
+  align-items: flex-end;
+  height: 600px; /* （仮） */
+  padding: var(--space-sp-l) var(--space-side-sp);
+  background: linear-gradient(var(--color-text), var(--color-accent));
+  color: var(--color-white);
+}
+
+.sample-hero__title {
+  font-size: 22px; /* （仮） */
+  line-height: 1.6;
+}
+
+/* 下層ページの中身の代わり */
+.sample-content {
+  padding: var(--space-sp-l) var(--space-side-sp);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .sample-hero {
+    height: 900px;
+  }
+
+  .sample-hero__title {
+    font-size: 34px;
+    line-height: 1;
+  }
+}
+
+@media (min-width: 1360px) {
+  .sample-hero {
+    padding-right: var(--space-header);
+    padding-left: var(--space-header);
+  }
+}
