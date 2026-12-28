@@ -34,6 +34,8 @@
    30. ブログ一覧のページ
    31. ブログ詳細のページ（記事の箱・見つからないときの画面）
    32. 記事の本文（目次・見出し・太字・マーカー・表）
+   33. 人気記事（ブログ詳細）
+   34. こんな記事も読まれています（ブログ詳細）
 
    画面の幅の切り替え（スマホから先に書く）
    ・768px 以上  ：文字とフッターを PC 用にする
@@ -79,6 +81,7 @@
   --color-link:    #00C2FF;             /* 表の中のリンク。Figma の色。コントラストが低いのでメンターに確認中 */
   --color-page:    #B5B5B5;             /* ページ送りの、ほかのページの数字。Figma の色。コントラストが低いのでメンターに確認中 */
   --color-marker:  #FFE86D;             /* 記事の本文の、黄色いマーカー */
+  --color-image:   #D9D9D9;             /* 人気記事の写真が、読み込まれるまでの背景 */
   --color-washi:   rgba(255, 255, 255, 0.6);  /* 和紙に重ねる白（60% 重ねて、和紙を 40% の濃さに見せる） */
 
   /* ヘッダーのすき間（PC） */
@@ -323,6 +326,20 @@
   --space-post-h3-bottom-sp: 10px;  /* スマホ：h3 の下 */
   --space-post-table-sp:     20px;  /* スマホ：表の上下 */
   --space-post-cell-side-sp: 10px;  /* スマホ：表の1マスの、内側の左右の余白 */
+
+  /* 人気記事のすき間。スクショから計算 */
+  --space-popular-side:     20px;  /* 1行の左の余白 */
+  --space-popular-side-end: 12px;  /* 1行の右の余白（Figma と同じ文字数で折り返すための値） */
+  --space-popular-row:      12px;  /* 1行の上下の余白 */
+  --space-popular-image:    12px;  /* 写真とタイトルの間 */
+  --space-popular-top-sp:   50px;  /* スマホ：記事の箱と人気記事の間（仮） */
+
+  /* こんな記事も読まれています、のすき間。スクショから計算 */
+  --space-related-top:      80px;  /* PC：記事の箱との間（仮） */
+  --space-related-title:    50px;  /* PC：見出しとカードの間 */
+  --space-related-top-sp:   50px;  /* スマホ：人気記事との間（仮） */
+  --space-related-title-sp: 24px;  /* スマホ：見出しとカードの間 */
+  --space-related-card-sp:  24px;  /* スマホ：カードとカードの間 */
 
   /* スマホのすき間（仮） */
   --space-side-sp: 20px;  /* ページの左右の余白（スクショから計算） */
@@ -2749,13 +2766,23 @@ body.is-menu-open {
     padding: 0 var(--space-side) var(--space-section);
   }
 
-  /* 左に記事の箱、右に人気記事（300px）を置く。右の列は次回入れるので、今は空いている */
+  /* 左の列に記事の箱と「こんな記事も…」、右の列（300px）に人気記事を置く */
   .post-detail {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 300px;
     align-items: start; /* 左右の高さがちがっても、箱をのばさない */
-    gap: var(--space-post-detail-aside);
+    column-gap: var(--space-post-detail-aside);
     padding-top: var(--space-post-detail-breadcrumb);
+  }
+
+  .post-detail__main,
+  .related-posts {
+    grid-column: 1; /* 左の列 */
+  }
+
+  .popular-posts {
+    grid-column: 2;      /* 右の列 */
+    grid-row: 1 / span 2; /* 1段目から2段分使う（左の2つの間が、広がらないようにする） */
   }
 
   .post-detail__date,
@@ -2964,5 +2991,128 @@ body.is-menu-open {
 
   .post-body th {
     width: 230px;
+  }
+}
+
+
+/* ==============================
+   33. 人気記事（ブログ詳細）
+   PC で右の列に置く書き方は「31」にある
+   ============================== */
+.popular-posts {
+  max-width: 860px; /* タブレットでは、記事の箱と同じ幅にする（仮） */
+  margin: var(--space-popular-top-sp) auto 0;
+  border: 1px solid var(--color-border);
+}
+
+.popular-posts__title {
+  font-size: 16px;
+  line-height: 50px;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-indent: 0.3em; /* 文字を真ん中にそろえる */
+}
+
+.popular-posts__item {
+  border-top: 1px solid var(--color-border);
+}
+
+/* 1行全体がリンク。写真とタイトルを横に並べる */
+.popular-posts__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-popular-image);
+  min-height: 73px; /* 線の 1px と合わせて、1行の高さが 74px になる */
+  padding: var(--space-popular-row) var(--space-popular-side-end) var(--space-popular-row) var(--space-popular-side);
+  transition: opacity 0.3s;
+}
+
+/* マウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .popular-posts__link:hover {
+    opacity: 0.7;
+  }
+}
+
+.popular-posts__image {
+  flex-shrink: 0; /* タイトルが長くても、写真をちぢめない */
+  width: 52px;
+  height: 34px;
+  object-fit: cover;
+  background-color: var(--color-image); /* 写真が読み込まれるまでの色 */
+}
+
+/* タイトル：2行まで出す。入りきらないときは「…」にする
+   （下の display から overflow までの4行を、必ずセットで使う） */
+.popular-posts__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2; /* 出す行の数 */
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0.3em;
+}
+
+@media (min-width: 768px) {
+  .popular-posts__title {
+    font-size: 20px;
+    line-height: 53px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .popular-posts {
+    margin: 0; /* 上の端を、記事の箱とそろえる */
+  }
+}
+
+
+/* ==============================
+   34. こんな記事も読まれています（ブログ詳細）
+   カードの見た目は「15. 共通の記事カード」にある
+   ============================== */
+.related-posts {
+  max-width: 860px; /* タブレットでは、記事の箱と同じ幅にする（仮） */
+  margin: var(--space-related-top-sp) auto 0;
+}
+
+.related-posts__title {
+  margin-right: -0.3em; /* 最後の文字のうしろのすき間の分だけ、はみ出してよいことにする */
+  margin-bottom: var(--space-related-title-sp);
+  font-size: 20px;
+  line-height: 30px;
+  letter-spacing: 0.3em;
+  text-wrap: balance; /* 2行になるとき、最後の行に1文字だけ残らないようにする */
+}
+
+/* カード：スマホでは縦に並べる */
+.related-posts__cards {
+  display: grid;
+  gap: var(--space-related-card-sp);
+}
+
+/* ここだけ、カードの背景をうすいグレーにする（共通の部品は白のまま） */
+.related-posts .post-card {
+  background-color: var(--color-bg-gray);
+}
+
+@media (min-width: 768px) {
+  .related-posts__title {
+    margin-bottom: var(--space-related-title);
+    font-size: 24px;
+    line-height: 36px;
+  }
+
+  /* カード：横に2枚、同じ幅で並べる */
+  .related-posts__cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-card);
+  }
+}
+
+@media (min-width: 1360px) {
+  .related-posts {
+    margin: var(--space-related-top) 0 0;
   }
 }

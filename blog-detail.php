@@ -5,7 +5,7 @@
 // ・ない番号のときは、「記事が見つかりません」と出す
 // ==============================
 
-// ブログの記事のデータ（$posts）を読み込む
+// ブログの記事のデータ（$posts と $popular_post_ids）を読み込む
 require_once __DIR__ . '/includes/posts.php';
 
 // ---- 1. 記事を探す ----
@@ -34,6 +34,42 @@ if ($current_post === null) {
 } else {
     $page_title       = $current_post['title'];
     $page_description = '楽園雅苑のブログ「' . $current_post['title'] . '」のページです。'; // （仮）
+
+    // ---- 3. 人気記事を選ぶ（10件） ----
+
+    // id から記事をすぐに取り出せる形にする（例：$posts_by_id[3] は、id が 3 の記事）
+    $posts_by_id = array_column($posts, null, 'id');
+
+    // 番号の一覧の順に、記事を入れていく
+    $popular_posts = [];
+    foreach ($popular_post_ids as $popular_id) {
+        // 今開いている記事と、一覧にはあるのに記事がない番号は、飛ばす
+        if ($popular_id !== $post_id && isset($posts_by_id[$popular_id])) {
+            $popular_posts[] = $posts_by_id[$popular_id];
+        }
+    }
+    $popular_posts = array_slice($popular_posts, 0, 10); // 先頭から10件だけにする
+
+    // ---- 4. こんな記事も読まれています、に出す記事を選ぶ（2件） ----
+
+    // 今開いている記事のほかを、同じカテゴリーと、ちがうカテゴリーに分ける
+    // （$posts は新しい順なので、分けたあとも新しい順になる）
+    $same_category_posts  = [];
+    $other_category_posts = [];
+    foreach ($posts as $post) {
+        if ($post['id'] === $post_id) {
+            continue; // 今開いている記事は飛ばす
+        }
+        if ($post['category'] === $current_post['category']) {
+            $same_category_posts[] = $post;
+        } else {
+            $other_category_posts[] = $post;
+        }
+    }
+
+    // 同じカテゴリーのうしろに、ほかの記事をつなげて、先頭から2件だけにする
+    // （同じカテゴリーが2件に足りないときは、ほかの新しい記事が入る）
+    $related_posts = array_slice(array_merge($same_category_posts, $other_category_posts), 0, 2);
 }
 
 include __DIR__ . '/includes/header.php';
@@ -63,7 +99,7 @@ include __DIR__ . '/includes/breadcrumb.php';
 
   <div class="post-detail">
 
-    <!-- 記事の箱（次回、このうしろに人気記事を足す） -->
+    <!-- 記事の箱 -->
     <article class="post-detail__main">
       <h1 class="post-detail__title"><?php echo h($current_post['title']); ?></h1>
 
@@ -80,6 +116,38 @@ include __DIR__ . '/includes/breadcrumb.php';
         <?php include __DIR__ . '/includes/parts/post-body-sample.php'; ?>
       </div>
     </article>
+
+    <!-- 人気記事（PC では右の列、スマホでは記事の箱の下に出る） -->
+    <?php if ($popular_posts) : ?>
+      <aside class="popular-posts" aria-labelledby="popular-posts-title">
+        <h2 class="popular-posts__title" id="popular-posts-title">人気記事</h2>
+        <ol class="popular-posts__list">
+          <?php foreach ($popular_posts as $post) : ?>
+            <li class="popular-posts__item">
+              <a class="popular-posts__link" href="<?php echo h($post['url']); ?>">
+                <!-- 写真は飾りなので alt は空にする（となりにタイトルがあるため） -->
+                <img class="popular-posts__image" src="<?php echo h($post['image']); ?>" alt="" width="52" height="34" loading="lazy">
+                <span class="popular-posts__text"><?php echo h($post['title']); ?></span>
+              </a>
+            </li>
+          <?php endforeach; ?>
+        </ol>
+      </aside>
+    <?php endif; ?>
+
+    <!-- こんな記事も読まれています（カードの部品は includes/parts/post-card.php） -->
+    <?php if ($related_posts) : ?>
+      <section class="related-posts" aria-labelledby="related-posts-title">
+        <h2 class="related-posts__title" id="related-posts-title">こんな記事も読まれています</h2>
+        <div class="related-posts__cards">
+          <?php
+          foreach ($related_posts as $post) {
+              include __DIR__ . '/includes/parts/post-card.php';
+          }
+          ?>
+        </div>
+      </section>
+    <?php endif; ?>
 
   </div>
 

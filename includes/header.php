@@ -40,7 +40,7 @@ $header_class = (current_page() === 'index.php') ? 'header--top' : 'header--sub'
   <title><?php echo h($head_title); ?></title>
   <meta name="description" content="<?php echo h($head_description); ?>">
 
-  <!-- Google Fonts：Noto Serif JP（太さ 400） -->
+  <!-- Google Fonts：Noto Serif JP（太さ 400・700） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&amp;display=swap">
