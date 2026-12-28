@@ -11,7 +11,20 @@
    7. 予約ボタン
    8. パンくず
    9. フッター
-   10. 動作確認用（あとで消す）
+   10. ヒーロー（TOP のメインの写真とキャッチコピー）
+   11. 楽園雅苑の紹介（TOP）
+   12. 共通の見出し（「お部屋 ｜ room」の形。ほかのセクションでも使う）
+   13. 共通の右上の飾り（波・市松模様）
+   14. 共通のボタン（白地に金の線と「→」）
+   15. 共通の記事カード（TOP とブログ一覧で使う）
+   16. 共通のお知らせの行（TOP とお知らせ一覧で使う）
+   17. お部屋（TOP）
+   18. プラン（TOP）
+   19. 四季（TOP）
+   20. アクセス（TOP）
+   21. ブログ（TOP）
+   22. お知らせ（TOP）
+   23. 動作確認用（あとで消す）
 
    画面の幅の切り替え（スマホから先に書く）
    ・768px 以上  ：文字とフッターを PC 用にする
@@ -49,7 +62,12 @@
 /* 共通部品用に追加した変数 */
 :root {
   /* 色 */
-  --color-white: #FFFFFF;  /* 白い文字・白い線 */
+  --color-white:   #FFFFFF;             /* 白い文字・白い線 */
+  --color-overlay: rgba(0, 0, 0, 0.6);  /* 写真に重ねる暗い色（黒の 60%） */
+  --color-tab:     #EDEBD7;             /* 選ばれていないタブの背景 */
+  --color-bg-beige: #F9F4E2;            /* ベージュの背景（プランのカード・四季のセクション） */
+  --color-line:    #C9C9C9;             /* カードの中の区切り線 */
+  --color-washi:   rgba(255, 255, 255, 0.6);  /* 和紙に重ねる白（60% 重ねて、和紙を 40% の濃さに見せる） */
 
   /* ヘッダーのすき間（PC） */
   --space-header:     100px;  /* 左右の余白 */
@@ -57,13 +75,129 @@
   --space-nav:        60px;   /* メニューの項目と項目の間 */
   --space-nav-button: 80px;   /* メニューと予約ボタンの間（スクショから計算（仮）） */
 
-  /* フッターのすき間（PC）。スクショから計算（仮） */
-  --space-footer:      60px;  /* ロゴ・メニュー・コピーライトの間 */
-  --space-footer-line: 24px;  /* 区切り線の上下 */
-  --space-footer-sub:  50px;  /* 下の段の項目と項目の間 */
+  /* フッターのすき間。スクショから計算 */
+  --space-footer:              60px;  /* PC：ロゴ・メニュー・コピーライトの間 */
+  --space-footer-line:         24px;  /* PC：区切り線の上下 */
+  --space-footer-sub:          50px;  /* PC：下の段の項目と項目の間 */
+  --space-footer-top-sp:       50px;  /* スマホ：フッターの上下の余白 */
+  --space-footer-nav-sp:       25px;  /* スマホ：上の段の上下（ロゴとの間・区切り線との間） */
+  --space-footer-sub-sp:       30px;  /* スマホ：区切り線と下の段の間 */
+  --space-footer-copyright-sp: 27px;  /* スマホ：下の段とコピーライトの間 */
+
+  /* ヒーローのすき間（PC）。スクショから計算 */
+  --space-hero-title:  40px;  /* 見出しと説明文の間 */
+  --space-hero-bottom: 80px;  /* 写真の下の余白 */
+  --space-hero-scroll: 18px;  /* SCROLL の文字と線の間 */
+
+  /* ヘッダーとヒーローのすき間（スマホ）。スクショから計算 */
+  --space-header-top-sp:    16px;  /* ヘッダーの上下の余白 */
+  --space-header-button-sp: 24px;  /* 予約ボタンとハンバーガーの間 */
+  --space-hero-title-sp:    16px;  /* 見出しと説明文の間 */
+  --space-hero-bottom-sp:   20px;  /* 写真の下の余白 */
+
+  /* 楽園雅苑の紹介のすき間 */
+  --space-intro-body:      70px;  /* PC：大きな写真の上の端から「楽園雅苑」まで */
+  --space-intro-top-sp:    50px;  /* スマホ：セクションの上の余白（スクショから計算） */
+  --space-intro-bottom-sp: 80px;  /* スマホ：セクションの下の余白（スクショから計算） */
+  --space-intro-title-sp:  30px;  /* スマホ：「楽園雅苑」と説明文の間（スクショから計算） */
+  --space-intro-photos-sp: 45px;  /* スマホ：説明文と写真の間（スクショから計算） */
+
+  /* 共通の見出しのすき間。スクショから計算 */
+  --space-title-line: 24px;  /* 日本語と縦線の間 */
+  --space-title-en:   32px;  /* 縦線と英語の間 */
+  --space-title-sp:   40px;  /* スマホ：見出しの下の余白 */
+
+  /* 共通の右上の飾りの位置。スクショから計算 */
+  --space-deco-top:     100px;  /* PC：上の余白 */
+  --space-deco-side:    90px;   /* PC：右の余白 */
+  --space-deco-top-sp:  21px;   /* スマホ：上の余白 */
+  --space-deco-side-sp: 12px;   /* スマホ：右の余白 */
+
+  /* 共通のボタンのすき間。スクショから計算 */
+  --space-button-arrow:    30px;  /* PC：「→」の右の余白 */
+  --space-button-arrow-sp: 20px;  /* スマホ：「→」の右の余白 */
+
+  /* 共通の記事カードのすき間。スクショから計算 */
+  --space-post-top:         20px;  /* PC：写真と日付の間 */
+  --space-post-side:        24px;  /* PC：文字の左の余白 */
+  --space-post-side-end:    20px;  /* PC：文字の右の余白 */
+  --space-post-bottom:      26px;  /* PC：カードの下の余白 */
+  --space-post-category:    16px;  /* PC：タイトルとカテゴリーの間 */
+  --space-post-label:       12px;  /* カテゴリーの札の、文字の左右の余白 */
+  --space-post-date:        4px;   /* 日付とタイトルの間 */
+  --space-post-top-sp:      16px;  /* スマホ：写真と日付の間 */
+  --space-post-side-sp:     20px;  /* スマホ：文字の左右の余白 */
+  --space-post-bottom-sp:   20px;  /* スマホ：カードの下の余白 */
+  --space-post-category-sp: 12px;  /* スマホ：タイトルとカテゴリーの間 */
+
+  /* 共通のお知らせの行のすき間。スクショから計算 */
+  --space-news-item-top:       26px;  /* PC：線と日付の間 */
+  --space-news-item-bottom:    23px;  /* PC：タイトルと線の間 */
+  --space-news-item-date:      12px;  /* PC：日付とタイトルの間 */
+  --space-news-item-mark:      16px;  /* タイトルと丸の間（これより狭くしない） */
+  --space-news-item-top-sp:    18px;  /* スマホ：線と日付の間 */
+  --space-news-item-bottom-sp: 16px;  /* スマホ：タイトルと線の間 */
+  --space-news-item-date-sp:   6px;   /* スマホ：日付とタイトルの間 */
+
+  /* お部屋のすき間。スクショから計算 */
+  --space-room-card:         40px;   /* PC：カードの内側の余白 */
+  --space-room-card-title:   24px;   /* PC：カードの見出しと説明文の間 */
+  --space-room-tab:          12px;   /* タブの内側の上下の余白 */
+  --space-room-sp:           50px;   /* スマホ：セクションの上下の余白 */
+  --space-room-block-sp:     40px;   /* スマホ：説明文・タブ・カードの間 */
+  --space-room-tabs-sp:      20px;   /* スマホ：タブとタブの間 */
+  --space-room-card-sp:      24px;   /* スマホ：カードの内側の上下の余白 */
+  --space-room-card-side-sp: 20px;   /* スマホ：カードの内側の左右の余白 */
+  --space-room-card-title-sp: 16px;  /* スマホ：カードの見出しと説明文の間 */
+
+  /* プランのすき間。スクショから計算 */
+  --space-plan-top:       30px;  /* PC：カードの上の余白 */
+  --space-plan-bottom:    40px;  /* PC：カードの下の余白 */
+  --space-plan-name:      24px;  /* PC：部屋の名前と区切り線の間 */
+  --space-plan-list:      26px;  /* PC：区切り線と値段の間 */
+  --space-plan-item:      18px;  /* PC：値段などの行と行の間 */
+  --space-plan-button:    35px;  /* PC：最後の行と予約ボタンの間 */
+  --space-plan-sp:        50px;  /* スマホ：セクションの上下の余白 */
+  --space-plan-top-sp:    24px;  /* スマホ：カードの上の余白 */
+  --space-plan-bottom-sp: 32px;  /* スマホ：カードの下の余白 */
+  --space-plan-side-sp:   16px;  /* スマホ：カードの左右の余白（これより狭くしない） */
+  --space-plan-name-sp:   20px;  /* スマホ：部屋の名前と区切り線の間 */
+  --space-plan-list-sp:   20px;  /* スマホ：区切り線と値段の間 */
+  --space-plan-item-sp:   16px;  /* スマホ：値段などの行と行の間 */
+  --space-plan-button-sp: 26px;  /* スマホ：最後の行と予約ボタンの間 */
+
+  /* 広い画面での、写真のエリアの一番広い横幅 */
+  --content-width-max: 1920px;  /* これより広い画面では、写真を真ん中に置く */
+
+  /* 四季のすき間。スクショから計算 */
+  --space-season-photos:    60px;  /* PC：上の写真・下の列・ボタンの間 */
+  --space-season-sp:        50px;  /* スマホ：セクションの上下の余白 */
+  --space-season-block-sp:  40px;  /* スマホ：説明文と写真の間 */
+  --space-season-photos-sp: 20px;  /* スマホ：上の写真と下の列の間 */
+  --space-season-button-sp: 30px;  /* スマホ：下の列とボタンの間 */
+
+  /* アクセスのすき間。スクショから計算 */
+  --space-access-map:          80px;   /* PC：地図とロゴの間 */
+  --space-access-info:         120px;  /* PC：ロゴと住所の間（横） */
+  --space-access-text:         60px;   /* PC：ロゴと説明文の間 */
+  --space-access-sp:           50px;   /* スマホ：セクションの上下の余白 */
+  --space-access-map-sp:       40px;   /* スマホ：地図とロゴの間 */
+  --space-access-info-sp:      20px;   /* スマホ：ロゴと住所の間（縦） */
+  --space-access-text-sp:      24px;   /* スマホ：住所と説明文の間 */
+  --space-access-paragraph-sp: 30px;   /* スマホ：説明文の段落と段落の間 */
+
+  /* ブログのすき間。スクショから計算 */
+  --space-blog-button:    60px;  /* PC：カードとボタンの間 */
+  --space-blog-sp:        50px;  /* スマホ：セクションの上下の余白 */
+  --space-blog-button-sp: 30px;  /* スマホ：カードとボタンの間 */
+
+  /* お知らせのすき間。スクショから計算 */
+  --space-news-button:    60px;  /* PC：一覧とボタンの間 */
+  --space-news-sp:        50px;  /* スマホ：セクションの上下の余白 */
+  --space-news-button-sp: 30px;  /* スマホ：一覧とボタンの間 */
 
   /* スマホのすき間（仮） */
-  --space-side-sp: 20px;  /* ページの左右の余白（仮） */
+  --space-side-sp: 20px;  /* ページの左右の余白（スクショから計算） */
   --space-sp-s:    12px;  /* 小さいすき間（仮） */
   --space-sp-m:    24px;  /* ふつうのすき間（仮） */
   --space-sp-l:    64px;  /* 大きいすき間（仮） */
@@ -135,6 +269,7 @@ body {
   font-weight: 400;
   line-height: 2;        /* （仮） */
   letter-spacing: 0.1em; /* （仮） */
+  line-break: strict;    /* 「ィ」「ッ」「ー」などを、行の先頭に置かない */
 }
 
 /* メニューを開いている間、うしろのページを動かなくする（js/main.js で付ける） */
@@ -176,17 +311,18 @@ body.is-menu-open {
 .header__inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: var(--space-sp-s) var(--space-side-sp); /* （仮） */
+  gap: var(--space-header-button-sp);
+  padding: var(--space-header-top-sp) var(--space-side-sp);
 }
 
 .header__logo {
   position: relative;
+  margin-right: auto; /* ロゴだけ左に置き、残りを右に寄せる */
   z-index: 1; /* 全画面メニューより手前に出す */
 }
 
 .header__logo-image {
-  width: 100px; /* （仮） */
+  width: 103px;
 }
 
 /* スマホ：画面いっぱいのメニュー（最初はかくしておく） */
@@ -196,7 +332,6 @@ body.is-menu-open {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-sp-m);
   overflow-y: auto; /* 背の低い画面では、メニューの中をスクロールできる */
   padding: calc(var(--space-sp-l) * 2) var(--space-side-sp) var(--space-sp-l); /* （仮） */
   background-color: var(--color-text);
@@ -214,6 +349,7 @@ body.is-menu-open {
 /* PC：横並びにする */
 @media (min-width: 1360px) {
   .header__inner {
+    gap: var(--space-nav-button); /* メニューと予約ボタンの間 */
     padding: var(--space-header-top) var(--space-header);
   }
 
@@ -223,8 +359,6 @@ body.is-menu-open {
 
   .header__menu {
     position: static;
-    flex-direction: row;
-    gap: var(--space-nav-button);
     overflow: visible;
     padding: 0;
     background-color: transparent;
@@ -241,23 +375,40 @@ body.is-menu-open {
 .hamburger {
   position: relative;
   z-index: 1; /* 全画面メニューより手前に出す */
-  width: 44px;  /* 指で押しやすい大きさ（仮） */
-  height: 44px; /* （仮） */
+  order: 1;   /* 予約ボタンの右に並べる */
+  flex-shrink: 0;
+  width: 44px;  /* 指で押しやすい大きさ */
+  height: 44px;
+  margin-right: -3px; /* 「menu」の文字の右端を、余白 20px の位置にそろえる */
 }
 
 /* 3本の線 */
 .hamburger__line {
   position: absolute;
-  left: 8px;
-  width: 28px; /* （仮） */
+  left: 12px;
+  width: 20px;
   height: 1px;
   background-color: var(--color-white);
   transition: transform 0.3s, opacity 0.3s;
 }
 
-.hamburger__line:nth-child(1) { top: 13px; }
-.hamburger__line:nth-child(2) { top: 21px; }
-.hamburger__line:nth-child(3) { top: 29px; }
+.hamburger__line:nth-child(1) { top: 5px; }
+.hamburger__line:nth-child(2) { top: 13px; }
+.hamburger__line:nth-child(3) { top: 21px; }
+
+/* 線の下の「menu」の文字 */
+.hamburger__text {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: 100%;
+  color: var(--color-white);
+  font-size: 10px; /* スクショから計算（仮） */
+  line-height: 1;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-indent: 0.3em; /* 文字を真ん中にそろえる */
+}
 
 /* 開いているとき：上と下の線を「×」にして、真ん中を消す */
 .header.is-open .hamburger__line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
@@ -325,20 +476,29 @@ body.is-menu-open {
 
 
 /* ==============================
-   7. 予約ボタン（大きさはスクショから計算（仮））
+   7. 予約ボタン（大きさはスクショから計算）
    ============================== */
 .reserve-button {
+  position: relative;
+  z-index: 1; /* 全画面メニューより手前に出す（開いていても見える） */
   flex-shrink: 0; /* せまくなっても、つぶれないようにする */
-  width: 140px;
+  width: 80px;
   border-radius: 20px;
   background-color: var(--color-accent);
   color: var(--color-white);
   font-size: 16px;
-  line-height: 40px;
+  line-height: 26px;
   letter-spacing: 0.3em;
   text-align: center;
   text-indent: 0.3em; /* 文字を真ん中にそろえる */
   transition: opacity 0.3s;
+}
+
+/* 見た目はそのままで、押せる範囲だけを上下に広げる（スマホで押しやすくする） */
+.reserve-button::before {
+  content: "";
+  position: absolute;
+  inset: -9px 0;
 }
 
 /* マウスを乗せたとき（Figma にない動き（仮）） */
@@ -346,6 +506,28 @@ body.is-menu-open {
   .reserve-button:hover {
     opacity: 0.8;
   }
+}
+
+@media (min-width: 1360px) {
+  .reserve-button {
+    width: 140px;
+    line-height: 40px;
+  }
+
+  .reserve-button::before {
+    content: none; /* PC では広げない */
+  }
+}
+
+/* 横長の予約ボタン（プランのカードなどで使う。箱の幅いっぱいに広がる） */
+.reserve-button--wide {
+  display: block;
+  width: 100%;
+  line-height: 40px;
+}
+
+.reserve-button--wide::before {
+  content: none; /* もともと大きいので、押せる範囲は広げない */
 }
 
 
@@ -389,6 +571,8 @@ body.is-menu-open {
 
 /* ==============================
    9. フッター
+   ・767px まで ：メニューを縦1列に並べる
+   ・768px 以上 ：メニューを横に並べる
    ============================== */
 .footer {
   background-color: var(--color-bg-sub);
@@ -397,49 +581,47 @@ body.is-menu-open {
 .footer__inner {
   max-width: calc(var(--content-width) + var(--space-side) * 2);
   margin: 0 auto;
-  padding: var(--space-sp-l) var(--space-side-sp); /* （仮） */
+  padding: var(--space-footer-top-sp) var(--space-side-sp);
 }
 
 .footer__logo {
   display: block;
-  width: 160px; /* （仮） */
-  margin: 0 auto var(--space-sp-m);
+  width: 180px; /* スクショから計算 */
+  margin: 0 auto var(--space-footer-nav-sp);
   color: var(--color-accent); /* 画像が出ないときの文字の色 */
 }
 
-/* 上の段 */
+/* 上の段：スマホでは縦1列で、真ん中にそろえる */
 .footer-nav__list {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 var(--space-sp-m);
-  padding-bottom: var(--space-sp-m);
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: var(--space-footer-nav-sp);
   border-bottom: 1px solid var(--color-border);
 }
 
 .footer-nav__link {
   display: block;
   margin-right: -0.3em; /* 最後の文字のうしろのすき間を消す */
-  font-size: 14px;      /* （仮） */
-  line-height: 46px;
+  font-size: 16px;
+  line-height: 40px; /* 1行の間隔にもなる */
   letter-spacing: 0.3em;
 }
 
-/* 下の段 */
+/* 下の段：スマホでは縦1列で、真ん中にそろえる */
 .footer-sub-nav {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 var(--space-sp-m);
-  padding-top: var(--space-sp-m);
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--space-footer-sub-sp);
 }
 
 .footer-sub-nav__link,
 .footer-sub-nav__text {
   display: block;
   margin-right: -0.3em; /* 最後の文字のうしろのすき間を消す */
-  font-size: 12px;      /* （仮） */
-  line-height: 46px;
+  font-size: 14px;
+  line-height: 30px; /* 1行の間隔にもなる */
   letter-spacing: 0.3em;
 }
 
@@ -454,7 +636,7 @@ body.is-menu-open {
 
 /* コピーライト */
 .footer__copyright {
-  margin-top: var(--space-sp-m);
+  margin-top: var(--space-footer-copyright-sp);
   font-size: 12px;
   line-height: 1.5;
   letter-spacing: 0.3em;
@@ -469,27 +651,34 @@ body.is-menu-open {
   }
 
   .footer__logo {
-    width: 195px; /* Figma から書き出した画像の大きさ */
+    width: 230px;
     margin-bottom: var(--space-footer);
   }
 
+  /* 上の段：横に並べる。入りきらないときは折り返す */
   .footer-nav__list {
+    flex-flow: row wrap;
+    justify-content: center;
     gap: 0 var(--space-card);
     padding-bottom: var(--space-footer-line);
   }
 
   .footer-nav__link {
     font-size: 18px;
+    line-height: 46px;
   }
 
+  /* 下の段：横に並べる */
   .footer-sub-nav {
+    flex-flow: row wrap;
+    justify-content: center;
     gap: 0 var(--space-footer-sub);
     padding-top: var(--space-footer-line);
   }
 
   .footer-sub-nav__link,
   .footer-sub-nav__text {
-    font-size: 14px;
+    line-height: 46px;
   }
 
   .footer__copyright {
@@ -511,44 +700,1230 @@ body.is-menu-open {
 
 
 /* ==============================
-   10. 動作確認用（本物のページを作るときに消す）
+   10. ヒーロー（TOP のメインの写真とキャッチコピー）
+   重なる順番（下から）：写真 → 暗い膜 → 文字 → ヘッダー
    ============================== */
-
-/* メイン写真の代わりのエリア */
-.sample-hero {
+.hero {
+  position: relative; /* 写真・膜・SCROLL を置く基準にする */
   display: flex;
-  align-items: flex-end;
-  height: 600px; /* （仮） */
-  padding: var(--space-sp-l) var(--space-side-sp);
-  background: linear-gradient(var(--color-text), var(--color-accent));
+  align-items: flex-end; /* 文字を下に寄せる */
+  height: 380px;
+  padding: 0 var(--space-side-sp) var(--space-hero-bottom-sp);
+  background-color: var(--color-text); /* 写真が出るまでの色（白い文字を読めるようにする） */
   color: var(--color-white);
 }
 
-.sample-hero__title {
-  font-size: 22px; /* （仮） */
-  line-height: 1.6;
+/* 写真：画面の形に合わせて切り取る */
+.hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
+
+/* 暗い膜：写真の上に重ねて、文字を読みやすくする */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-overlay);
+}
+
+/* 文字は、膜より手前に出す */
+.hero__body {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__title {
+  margin-bottom: var(--space-hero-title-sp);
+  font-size: 24px;
+  line-height: 36px;
+  letter-spacing: 0.3em;
+}
+
+.hero__text {
+  font-size: 16px;
+  line-height: 28px;
+  letter-spacing: 0.3em;
+}
+
+/* とても小さいスマホ：文字がよぶんに折り返さないように、少し小さくする */
+@media (max-width: 339px) {
+  .hero__title {
+    font-size: 22px;
+  }
+
+  .hero__text {
+    font-size: 15px;
+  }
+}
+
+/* 縦書きの SCROLL（スマホでは出さない） */
+.hero__scroll {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    height: 600px; /* （仮） */
+    padding-bottom: var(--space-hero-bottom);
+  }
+
+  .hero__title {
+    margin-bottom: var(--space-hero-title);
+    font-size: 34px;
+    line-height: 1;
+  }
+
+  .hero__text {
+    font-size: 22px;
+    line-height: 40px;
+  }
+
+  /* スマホだけの改行を消す */
+  .hero__br-sp {
+    display: none;
+  }
+}
+
+@media (min-width: 1360px) {
+  .hero {
+    height: 100vh; /* 画面の高さに合わせる */
+    min-height: 600px;
+    max-height: 900px;
+    padding-right: var(--space-header); /* ヘッダーのロゴと左端をそろえる */
+    padding-left: var(--space-header);
+  }
+
+  .hero__scroll {
+    position: absolute;
+    right: var(--space-header);
+    bottom: var(--space-hero-bottom);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--space-hero-scroll);
+    font-size: 12px; /* （仮） */
+    line-height: 1;
+    letter-spacing: 0.3em;
+    writing-mode: vertical-rl; /* 縦書きにする（英字は右に倒れる） */
+  }
+
+  /* 文字の下の白い線 */
+  .hero__scroll::after {
+    content: "";
+    width: 1px;
+    height: 155px;
+    background-color: var(--color-white);
+  }
+}
+
+
+/* ==============================
+   11. 楽園雅苑の紹介（TOP）
+   ・1359px まで ：文字、写真の順に縦に並べる
+   ・1360px 以上 ：左に文字、右に写真を並べる
+   ============================== */
+.intro__inner {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: var(--space-intro-top-sp) var(--space-side-sp) var(--space-intro-bottom-sp);
+}
+
+.intro__body {
+  margin-bottom: var(--space-intro-photos-sp);
+  text-align: center;
+}
+
+.intro__title {
+  margin-bottom: var(--space-intro-title-sp);
+}
+
+/* 金色の「楽園雅苑」の画像 */
+.intro__title-image {
+  width: 180px;
+  margin: 0 auto; /* 真ん中に置く */
+}
+
+.intro__text {
+  padding-left: 0.3em; /* 最後の文字のうしろのすき間と同じ分だけ足して、真ん中にそろえる */
+  font-size: 18px;
+  line-height: 32px;
+  letter-spacing: 0.3em;
+}
+
+/* とても小さいスマホ：1行目が折り返さないように、文字を少し小さくする */
+@media (max-width: 339px) {
+  .intro__text {
+    font-size: 16px;
+  }
+}
+
+/* 写真2枚を入れる箱。中の大きさと位置は % で決めるので、どの幅でも同じ重なり方になる */
+.intro__photos {
+  position: relative;  /* 小さな写真を置く基準にする */
+  display: flow-root;  /* 大きな写真の下の余白を、箱の外に出さない */
+  max-width: 735px;
+  margin: 0 auto;
+}
+
+/* 大きな写真：右に寄せる（610 ÷ 735 = 83%） */
+.intro__photo--large {
+  width: 83%;
+  margin-bottom: 8.2%; /* 小さな写真が下にはみ出す分（60 ÷ 735） */
+  margin-left: auto;
+}
+
+/* 小さな写真：左下に、手前に重ねる（250 ÷ 735 = 34%） */
+.intro__photo--small {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+}
+
+@media (min-width: 768px) {
+  .intro__inner {
+    padding-top: var(--space-intro-bottom-sp); /* （仮） */
+  }
+
+  .intro__title-image {
+    width: 260px;
+  }
+
+  .intro__text {
+    font-size: 22px;
+    line-height: 46px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .intro__inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between; /* 文字は左の端、写真は右の端 */
+    padding: var(--space-section) var(--space-side);
+  }
+
+  .intro__body {
+    margin-top: var(--space-intro-body);
+    margin-bottom: 0;
+    text-align: left;
+  }
+
+  .intro__title {
+    margin-bottom: var(--space-heading);
+  }
+
+  .intro__title-image {
+    margin: 0;
+  }
+
+  .intro__text {
+    padding-left: 0;
+  }
+
+  .intro__photos {
+    flex-shrink: 0; /* せまくなっても、写真を縮めない */
+    width: 735px;
+    margin: 0;
+  }
+}
+
+
+/* ==============================
+   12. 共通の見出し（日本語 ｜ 英語）
+   使い方：
+   <h2 class="section-title">
+     <span class="section-title__ja">お部屋</span>
+     <span class="section-title__en" lang="en">room</span>
+   </h2>
+   ============================== */
+.section-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-title-sp);
+  line-height: 30px; /* 縦線の高さにもなる */
+  letter-spacing: 0.3em;
+}
+
+.section-title__ja {
+  margin-right: var(--space-title-line);
+  font-size: 22px;
+}
+
+.section-title__en {
+  padding-left: var(--space-title-en);
+  border-left: 1px solid var(--color-text); /* 縦線 */
+  font-size: 14px; /* （仮） */
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    line-height: 40px;
+  }
+
+  .section-title__ja {
+    font-size: 28px;
+  }
+
+  .section-title__en {
+    font-size: 16px; /* （仮） */
+  }
+}
+
+@media (min-width: 1360px) {
+  .section-title {
+    margin-bottom: var(--space-heading);
+  }
+}
+
+
+/* ==============================
+   13. 共通の右上の飾り（波・市松模様）
+   使い方：
+   ・画像に section-deco と、模様の名前の class を付ける
+   ・飾りを入れる箱（room__inner など）に position: relative; を付ける
+   ============================== */
+.section-deco {
+  position: absolute;
+  top: var(--space-deco-top-sp);
+  right: var(--space-deco-side-sp);
+  width: 113px;
+}
+
+/* とても小さいスマホ：見出しの英語に重ならないように、小さくする */
+@media (max-width: 339px) {
+  .section-deco {
+    width: 84px;
+  }
+}
+
+@media (min-width: 768px) {
+  .section-deco {
+    width: 160px; /* （仮） */
+  }
+}
+
+@media (min-width: 1360px) {
+  .section-deco {
+    top: var(--space-deco-top);
+    right: var(--space-deco-side);
+  }
+
+  /* PC の横幅は、模様ごとに少しちがう */
+  .section-deco--wave {
+    width: 241px;
+  }
+
+  .section-deco--ichimatsu {
+    width: 235px;
+  }
+}
+
+
+/* ==============================
+   14. 共通のボタン（白地に金の線と「→」）
+   使い方：
+   <a class="link-button" href="リンク先">
+     文字
+     <img class="link-button__arrow" src="images/arrow-gold.png" alt="" width="22" height="7">
+   </a>
+   ============================== */
+.link-button {
+  position: relative; /* 「→」を置く基準にする */
+  display: block;
+  max-width: 380px;
+  margin: 0 auto; /* 真ん中に置く */
+  border: 1px solid var(--color-accent);
+  background-color: var(--color-bg);
+  color: var(--color-accent);
+  font-size: 16px;
+  line-height: 58px; /* 上下の線と合わせて、高さ 60px になる */
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-indent: 0.3em; /* 文字を真ん中にそろえる */
+  transition: opacity 0.3s;
+}
+
+/* 「→」：右端の、上下の真ん中に置く */
+.link-button__arrow {
+  position: absolute;
+  top: 50%;
+  right: var(--space-button-arrow-sp);
+  width: 22px;
+  transform: translateY(-50%);
+}
+
+/* とても小さいスマホ：文字が「→」に近づきすぎないように、少し小さくする */
+@media (max-width: 359px) {
+  .link-button {
+    font-size: 14px;
+  }
+}
+
+/* マウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .link-button:hover {
+    opacity: 0.7;
+  }
+}
+
+@media (min-width: 768px) {
+  .link-button {
+    font-size: 18px;
+  }
+
+  .link-button__arrow {
+    right: var(--space-button-arrow);
+  }
+}
+
+
+/* ==============================
+   15. 共通の記事カード（TOP とブログ一覧で使う）
+   HTML は includes/parts/post-card.php にある
+   ============================== */
+.post-card {
+  background-color: var(--color-bg);
+}
+
+/* カード全体がリンク */
+.post-card__link {
+  display: block;
+  height: 100%; /* となりのカードのほうが長いときも、下の端まで押せるようにする */
+  transition: opacity 0.3s;
+}
+
+/* マウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .post-card__link:hover {
+    opacity: 0.7;
+  }
+}
+
+.post-card__image {
+  width: 100%;
+  aspect-ratio: 380 / 230;
+  object-fit: cover;
+}
+
+/* 文字の部分 */
+.post-card__body {
+  padding: var(--space-post-top-sp) var(--space-post-side-sp) var(--space-post-bottom-sp);
+}
+
+.post-card__date {
+  display: block;
+  margin-bottom: var(--space-post-date);
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.3em;
+}
+
+.post-card__title {
+  margin-bottom: var(--space-post-category-sp);
+  font-size: 14px;
+  line-height: 26px;
+  letter-spacing: 0.3em;
+}
+
+/* カテゴリーの札 */
+.post-card__category {
+  display: block;
+  width: fit-content; /* 文字の長さに合わせる */
+  padding: 0 var(--space-post-label);
+  border-radius: 12px;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-size: 12px;
+  line-height: 24px;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em; /* 文字を真ん中にそろえる */
+}
+
+@media (min-width: 1360px) {
+  .post-card__body {
+    padding: var(--space-post-top) var(--space-post-side-end) var(--space-post-bottom) var(--space-post-side);
+  }
+
+  .post-card__date {
+    font-size: 14px;
+  }
+
+  .post-card__title {
+    margin-bottom: var(--space-post-category);
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .post-card__category {
+    font-size: 14px;
+  }
+}
+
+
+/* ==============================
+   16. 共通のお知らせの行（TOP とお知らせ一覧で使う）
+   HTML は includes/parts/news-item.php にある
+   ============================== */
+
+/* 一番上の区切り線 */
+.news-list {
+  border-top: 1px solid var(--color-border);
+}
+
+/* 各行の下の区切り線 */
+.news-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* 行全体がリンク。右側は、丸（24px）とすき間の分だけ空けておく */
+.news-item__link {
+  position: relative; /* 丸と「＞」を置く基準にする */
+  display: block;
+  padding-top: var(--space-news-item-top-sp);
+  padding-right: calc(24px + var(--space-news-item-mark));
+  padding-bottom: var(--space-news-item-bottom-sp);
+  transition: opacity 0.3s;
+}
+
+/* マウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .news-item__link:hover {
+    opacity: 0.7;
+  }
+}
+
+/* 右の金色の丸：行の右端の、上下の真ん中に置く */
+.news-item__link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  transform: translateY(-50%);
+}
+
+/* 丸の中の「＞」：四角の上と右だけに線を引き、45度回して作る。
+   scaleX は、Figma の形に合わせて横に伸ばす指定 */
+.news-item__link::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 12.5px;
+  z-index: 1; /* 丸より手前に出す */
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid var(--color-white);
+  border-right: 1px solid var(--color-white);
+  transform: translateY(-50%) scaleX(1.64) rotate(45deg);
+}
+
+.news-item__date {
+  display: block;
+  margin-bottom: var(--space-news-item-date-sp);
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.3em;
+}
+
+.news-item__title {
+  font-size: 14px;
+  line-height: 26px;
+  letter-spacing: 0.3em;
+}
+
+@media (min-width: 768px) {
+  .news-item__link {
+    padding-top: var(--space-news-item-top);
+    padding-right: calc(40px + var(--space-news-item-mark)); /* 丸（40px）とすき間の分 */
+    padding-bottom: var(--space-news-item-bottom);
+  }
+
+  .news-item__link::after {
+    width: 40px;
+    height: 40px;
+  }
+
+  .news-item__link::before {
+    right: 21px;
+    width: 11px;
+    height: 11px;
+  }
+
+  .news-item__date {
+    margin-bottom: var(--space-news-item-date);
+    font-size: 14px;
+  }
+
+  .news-item__title {
+    font-size: 16px;
+    line-height: 28px;
+  }
+}
+
+
+/* ==============================
+   17. お部屋（TOP）
+   ============================== */
+
+/* 背景：和紙の画像の上に白を重ねて、うすくする（先に書いたほうが手前になる） */
+.room {
+  background-color: var(--color-bg-sub); /* 画像が出るまでの色 */
+  background-image:
+    linear-gradient(var(--color-washi), var(--color-washi)),
+    url("../images/bg-washi.jpg");
+  background-position: center top;
+  background-size: cover;
+}
+
+.room__inner {
+  position: relative; /* 右上の飾りを置く基準にする */
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: var(--space-room-sp) var(--space-side-sp);
+}
+
+.room__lead {
+  margin-bottom: var(--space-room-block-sp);
+  font-size: 16px;
+  line-height: 32px;
+  letter-spacing: 0.3em;
+}
+
+/* タブ：スマホでは縦に3つ並べる */
+.room__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-room-tabs-sp);
+  margin-bottom: var(--space-room-block-sp);
+}
+
+.room__tab {
+  padding: var(--space-room-tab) 0;
+  background-color: var(--color-tab);
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: 0.3em;
+  text-align: center;
+  transition: background-color 0.3s, color 0.3s, opacity 0.3s;
+}
+
+/* 選ばれているタブ（aria-selected は js/main.js で切り替える） */
+.room__tab[aria-selected="true"] {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+/* タブの1行目と2行目 */
+.room__tab-name,
+.room__tab-title {
+  display: block;
+  padding-left: 0.3em; /* 文字を真ん中にそろえる */
+}
+
+/* 選ばれていないタブにマウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .room__tab[aria-selected="false"]:hover {
+    opacity: 0.7;
+  }
+}
+
+/* カード */
+.room__card {
+  background-color: var(--color-bg);
+}
+
+/* スマホの写真は、PC より少し縦長に切り取る */
+.room__photo {
+  width: 100%;
+  aspect-ratio: 335 / 210;
+  object-fit: cover;
+}
+
+.room__body {
+  padding: var(--space-room-card-sp) var(--space-room-card-side-sp);
+}
+
+.room__card-title {
+  margin-bottom: var(--space-room-card-title-sp);
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0.3em;
+}
+
+.room__card-text {
+  font-size: 14px;
+  line-height: 30px;
+  letter-spacing: 0.3em;
+}
+
+@media (min-width: 768px) {
+  .room__lead {
+    font-size: 18px;
+    line-height: 34px;
+  }
+
+  /* タブ：横に3つ、同じ幅で並べる */
+  .room__tabs {
+    flex-direction: row;
+    gap: var(--space-card);
+  }
+
+  .room__tab {
+    flex: 1;
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .room__photo {
+    aspect-ratio: 1200 / 650;
+  }
+
+  .room__body {
+    padding: var(--space-room-card);
+  }
+
+  .room__card-title {
+    margin-bottom: var(--space-room-card-title);
+    font-size: 22px;
+  }
+
+  .room__card-text {
+    font-size: 16px;
+    line-height: 32px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .room__inner {
+    padding: var(--space-section) var(--space-side);
+  }
+
+  .room__lead {
+    margin-bottom: var(--space-heading);
+  }
+
+  .room__tabs {
+    margin-bottom: var(--space-card);
+  }
+}
+
+
+/* ==============================
+   18. プラン（TOP）
+   ・1359px まで ：カードを縦に3枚並べる
+   ・1360px 以上 ：カードを横に3枚並べる
+   ============================== */
+.plan__inner {
+  position: relative; /* 右上の飾りを置く基準にする */
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: var(--space-plan-sp) var(--space-side-sp);
+}
+
+.plan__cards {
+  display: grid;
+  gap: var(--space-card);
+}
+
+/* カード：中身の幅は最大 272px。せまいスマホでは、カードに合わせて縮む */
+.plan__card {
+  display: grid;
+  grid-template-columns: minmax(0, 272px);
+  align-content: start;
+  justify-content: center; /* 中身を真ん中に置く */
+  padding: var(--space-plan-top-sp) var(--space-plan-side-sp) var(--space-plan-bottom-sp);
+  background-color: var(--color-bg-beige);
+}
+
+/* 部屋の名前（下に区切り線を引く） */
+.plan__name {
+  padding-bottom: var(--space-plan-name-sp);
+  border-bottom: 1px solid var(--color-line);
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+/* 部屋の名前の1行目と2行目 */
+.plan__name-main,
+.plan__name-sub {
+  display: block;
+  padding-left: 0.3em; /* 文字を真ん中にそろえる */
+}
+
+/* 値段などの3行 */
+.plan__list {
+  display: grid;
+  gap: var(--space-plan-item-sp);
+  margin: var(--space-plan-list-sp) 0 var(--space-plan-button-sp);
+}
+
+.plan__item {
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0.3em;
+}
+
+/* とても小さいスマホ：値段の行が折り返さないように、文字を少し小さくする */
+@media (max-width: 339px) {
+  .plan__item {
+    font-size: 13px;
+  }
+}
+
+/* Figma にない幅：カードを広げすぎないで、真ん中に置く（仮） */
+@media (min-width: 768px) {
+  .plan__cards {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .plan__card {
+    grid-template-columns: 300px;
+    padding-top: var(--space-plan-top);
+    padding-bottom: var(--space-plan-bottom);
+  }
+
+  .plan__name {
+    padding-bottom: var(--space-plan-name);
+    font-size: 22px;
+    line-height: 32px;
+  }
+
+  .plan__list {
+    gap: var(--space-plan-item);
+    margin-top: var(--space-plan-list);
+    margin-bottom: var(--space-plan-button);
+  }
+
+  .plan__item {
+    font-size: 16px;
+    letter-spacing: 0.2em; /* 0.3em だと、値段の行がカードに入らない */
+  }
+}
+
+@media (min-width: 1360px) {
+  .plan__inner {
+    padding: var(--space-section) var(--space-side);
+  }
+
+  /* 横に3枚、同じ幅で並べる */
+  .plan__cards {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: none;
+  }
+
+  /* PC だけ、行の先頭に「・」を付ける */
+  .plan__item::before {
+    content: "・";
+  }
+}
+
+
+/* ==============================
+   19. 四季（TOP）
+   ============================== */
+.season {
+  padding: var(--space-season-sp) 0; /* 写真を画面の端まで出すので、左右の余白は付けない */
+  background-color: var(--color-bg-beige);
+}
+
+/* 見出しと説明文 */
+.season__inner {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: 0 var(--space-side-sp);
+}
+
+.season__lead {
+  margin-bottom: var(--space-season-block-sp);
+  font-size: 16px;
+  line-height: 32px;
+  letter-spacing: 0.3em;
+}
+
+/* 上の写真3枚と雲を入れる箱。
+   中の大きさと位置は箱に対する % で決めるので、画面の幅が変わっても同じ配置のまま伸び縮みする */
+.season__collage {
+  position: relative; /* 写真と雲を置く基準にする */
+  max-width: var(--content-width-max); /* 広い画面で、写真が横に伸びすぎないようにする */
+  aspect-ratio: 375 / 266; /* 箱の形（横 / 縦） */
+  margin: 0 auto var(--space-season-photos-sp); /* 左右は auto で真ん中に置く */
+}
+
+.season__photo,
+.season__cloud {
+  position: absolute;
+}
+
+/* 紅葉：左の端にくっつける */
+.season__photo--autumn {
+  top: 0;
+  left: 0;
+  width: 73.6%;
+}
+
+/* 滝：右側 */
+.season__photo--summer {
+  top: 34.6%;
+  right: var(--space-side-sp);
+  width: 16.5%;
+}
+
+/* 雪：下側 */
+.season__photo--winter {
+  bottom: 0;
+  left: 15.5%;
+  width: 47.2%;
+}
+
+/* 3段の雲：紅葉の写真の右端に重ねる */
+.season__cloud--right {
+  top: 11.3%;
+  left: 69.3%;
+  width: 18.1%;
+}
+
+/* 2段の雲：雪の写真の左端に重ねる */
+.season__cloud--left {
+  top: 82.3%;
+  left: 5.3%;
+  width: 12.5%;
+}
+
+/* 下の列の写真5枚：3枚目を画面の真ん中に合わせ、はみ出した左右を切る */
+.season__strip {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sp-s);
+  overflow: hidden;
+}
+
+/* 1枚の横幅は 125px。5枚が全部入る広い画面では、端まで埋まるように大きくなる */
+.season__strip-photo {
+  flex: 1 0 125px;
+  min-width: 0;
+  aspect-ratio: 340 / 244;
+  object-fit: cover;
+}
+
+/* ボタンを置く場所 */
+.season__button {
+  padding: var(--space-season-button-sp) var(--space-side-sp) 0;
+}
+
+@media (min-width: 768px) {
+  .season__lead {
+    font-size: 18px;
+    line-height: 34px;
+  }
+
+  /* 上の写真：PC と同じ配置のまま縮める（仮） */
+  .season__collage {
+    aspect-ratio: 1440 / 954;
+  }
+
+  .season__photo--autumn {
+    width: 70.8%;
+  }
+
+  .season__photo--summer {
+    top: 36%;
+    right: 8.3%;
+    width: 16%;
+  }
+
+  .season__photo--winter {
+    left: 18.1%;
+    width: 40.7%;
+  }
+
+  .season__cloud--right {
+    top: 11.5%;
+    left: 67%;
+    width: 14.7%;
+  }
+
+  .season__cloud--left {
+    top: 83.9%;
+    left: 9.4%;
+    width: 10.8%;
+  }
+
+  .season__strip {
+    gap: var(--space-card);
+  }
+
+  .season__strip-photo {
+    flex-basis: 240px; /* （仮） */
+  }
+}
+
+@media (min-width: 1360px) {
+  .season {
+    padding: var(--space-section) 0;
+  }
+
+  .season__inner {
+    padding: 0 var(--space-side);
+  }
+
+  .season__lead {
+    margin-bottom: var(--space-heading);
+  }
+
+  /* 上の写真：Figma の大きさにする。
+     50% は画面の真ん中のこと。真ん中からの距離で置くので、広い画面でも配置がくずれない */
+  .season__collage {
+    height: 954px;
+    aspect-ratio: auto;
+    margin-bottom: var(--space-season-photos);
+  }
+
+  /* 紅葉：画面の左端から、真ん中の 300px 右まで。広い画面では横に伸びる */
+  .season__photo--autumn {
+    width: calc(50% + 300px);
+    height: 536px;
+    object-fit: cover;
+  }
+
+  .season__photo--summer {
+    top: 344px;
+    right: auto;
+    left: calc(50% + 370px);
+    width: 230px;
+  }
+
+  .season__photo--winter {
+    left: calc(50% - 460px);
+    width: 586px;
+  }
+
+  .season__cloud--right {
+    top: 110px;
+    left: calc(50% + 245px);
+    width: 211px;
+  }
+
+  .season__cloud--left {
+    top: 800px;
+    left: calc(50% - 585px);
+    width: 155px;
+  }
+
+  /* 1枚の横幅を、画面の幅に合わせて変える（1440px のとき 340px ＝ 約 23.6%） */
+  .season__strip-photo {
+    flex: 0 0 calc(340 / 1440 * 100%);
+    max-width: 450px; /* 大きくなりすぎないようにする（仮） */
+  }
+
+  .season__button {
+    padding-top: var(--space-season-photos);
+  }
+}
+
+
+/* ==============================
+   20. アクセス（TOP）
+   ============================== */
+.access {
+  padding: var(--space-access-sp) 0; /* 地図を画面の端まで広げるので、左右の余白は付けない */
+}
+
+/* 見出しと、地図の下の部分 */
+.access__inner,
+.access__body {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: 0 var(--space-side-sp);
+}
+
+/* Google マップ：画面の左右いっぱいに広げる */
+.access__map {
+  display: block;
+  width: 100%;
+  height: 310px;
+  margin-bottom: var(--space-access-map-sp);
+  border: none; /* iframe に最初から付いている枠線を消す */
+  background-color: var(--color-bg-gray); /* 地図が出るまでの色 */
+}
+
+/* ロゴと住所：スマホでは縦に並べる */
+.access__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-access-info-sp);
+  margin-bottom: var(--space-access-text-sp);
+}
+
+.access__logo {
+  width: 170px;
+}
+
+.access__address {
+  font-size: 14px;
+  font-style: normal; /* address は最初から斜めの文字なので、普通の文字に戻す */
+  line-height: 30px;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+/* スマホ：郵便番号と住所を、2行に分ける */
+.access__address-line {
+  display: block;
+  padding-left: 0.3em; /* 文字を真ん中にそろえる */
+}
+
+/* 説明文 */
+.access__text {
+  display: grid;
+  gap: var(--space-access-paragraph-sp); /* 段落と段落の間 */
+}
+
+.access__paragraph {
+  font-size: 14px;
+  line-height: 30px;
+  letter-spacing: 0.3em;
+}
+
+@media (min-width: 768px) {
+  .access__map {
+    height: 450px; /* （仮） */
+  }
+
+  .access__address,
+  .access__paragraph {
+    font-size: 16px;
+    line-height: 32px;
+  }
+
+  .access__paragraph {
+    padding-left: 0.3em; /* 文字を真ん中にそろえる */
+    text-align: center;
+    text-wrap: balance; /* 折り返すとき、行の長さをそろえる（「ます。」だけが残らないようにする） */
+  }
+}
+
+@media (min-width: 1360px) {
+  .access {
+    padding: var(--space-section) 0;
+  }
+
+  /* 地図の下の部分は真ん中ぞろえなので、左右の余白は広げない（3つ目の文を1行に収めるため） */
+  .access__inner {
+    padding: 0 var(--space-side);
+  }
+
+  .access__map {
+    height: 600px;
+    margin-bottom: var(--space-access-map);
+  }
+
+  /* ロゴと住所：横に並べて、真ん中に置く */
+  .access__info {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-access-info);
+    margin-bottom: var(--space-access-text);
+  }
+
+  /* 郵便番号と住所を、1行につなげる */
+  .access__address-line {
+    display: inline;
+    padding-left: 0;
+  }
+
+  /* 段落の間をなくして、3行に見せる */
+  .access__text {
+    gap: 0;
+  }
+}
+
+
+/* ==============================
+   21. ブログ（TOP）
+   カードの見た目は「15. 共通の記事カード」にある。ここでは並べ方だけを決める
+   ============================== */
+.blog {
+  background-color: var(--color-bg-gray);
+}
+
+.blog__inner {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: var(--space-blog-sp) var(--space-side-sp);
+}
+
+/* カード：スマホでは縦に並べる */
+.blog__cards {
+  display: grid;
+  gap: var(--space-card);
+}
+
+.blog__button {
+  margin-top: var(--space-blog-button-sp);
+}
+
+/* 横に3枚、同じ幅で並べる */
+@media (min-width: 768px) {
+  .blog__cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1360px) {
+  .blog__inner {
+    padding: var(--space-section) var(--space-side);
+  }
+
+  .blog__button {
+    margin-top: var(--space-blog-button);
+  }
+}
+
+
+/* ==============================
+   22. お知らせ（TOP）
+   行の見た目は「16. 共通のお知らせの行」にある
+   ============================== */
+.news__inner {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: var(--space-news-sp) var(--space-side-sp);
+}
+
+.news__button {
+  margin-top: var(--space-news-button-sp);
+}
+
+@media (min-width: 1360px) {
+  .news__inner {
+    padding: var(--space-section) var(--space-side);
+  }
+
+  .news__button {
+    margin-top: var(--space-news-button);
+  }
+}
+
+
+/* ==============================
+   23. 動作確認用（本物のページを作るときに消す）
+   ============================== */
 
 /* 下層ページの中身の代わり */
 .sample-content {
   padding: var(--space-sp-l) var(--space-side-sp);
   text-align: center;
-}
-
-@media (min-width: 768px) {
-  .sample-hero {
-    height: 900px;
-  }
-
-  .sample-hero__title {
-    font-size: 34px;
-    line-height: 1;
-  }
-}
-
-@media (min-width: 1360px) {
-  .sample-hero {
-    padding-right: var(--space-header);
-    padding-left: var(--space-header);
-  }
 }
