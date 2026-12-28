@@ -242,4 +242,40 @@ $rooms = [
   </div>
 </section>
 
+<?php
+// ブログの記事のデータ（$posts）を読み込む
+require_once __DIR__ . '/includes/posts.php';
+?>
+
+<!-- ブログ（新しい記事を3件だけ出す） -->
+<section class="blog">
+  <div class="blog__inner">
+
+    <!-- 共通の見出し -->
+    <h2 class="section-title">
+      <span class="section-title__ja">ブログ</span>
+      <span class="section-title__en" lang="en">blog</span>
+    </h2>
+
+    <!-- 記事カード（部品は includes/parts/post-card.php） -->
+    <div class="blog__cards">
+      <?php
+      // array_slice($posts, 0, 3)：配列の最初から3件だけを取り出す
+      foreach (array_slice($posts, 0, 3) as $post) {
+          include __DIR__ . '/includes/parts/post-card.php';
+      }
+      ?>
+    </div>
+
+    <!-- 共通のボタン -->
+    <div class="blog__button">
+      <a class="link-button" href="blog.php">
+        ブログ一覧はこちら
+        <img class="link-button__arrow" src="images/arrow-gold.png" alt="" width="22" height="7" loading="lazy">
+      </a>
+    </div>
+
+  </div>
+</section>
+
 <?php include __DIR__ . '/includes/footer.php'; ?>

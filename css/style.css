@@ -16,11 +16,13 @@
    12. 共通の見出し（「お部屋 ｜ room」の形。ほかのセクションでも使う）
    13. 共通の右上の飾り（波・市松模様）
    14. 共通のボタン（白地に金の線と「→」）
-   15. お部屋（TOP）
-   16. プラン（TOP）
-   17. 四季（TOP）
-   18. アクセス（TOP）
-   19. 動作確認用（あとで消す）
+   15. 共通の記事カード（TOP とブログ一覧で使う）
+   16. お部屋（TOP）
+   17. プラン（TOP）
+   18. 四季（TOP）
+   19. アクセス（TOP）
+   20. ブログ（TOP）
+   21. 動作確認用（あとで消す）
 
    画面の幅の切り替え（スマホから先に書く）
    ・768px 以上  ：文字とフッターを PC 用にする
@@ -109,6 +111,19 @@
   --space-button-arrow:    30px;  /* PC：「→」の右の余白 */
   --space-button-arrow-sp: 20px;  /* スマホ：「→」の右の余白 */
 
+  /* 共通の記事カードのすき間。スクショから計算 */
+  --space-post-top:         20px;  /* PC：写真と日付の間 */
+  --space-post-side:        24px;  /* PC：文字の左の余白 */
+  --space-post-side-end:    20px;  /* PC：文字の右の余白 */
+  --space-post-bottom:      26px;  /* PC：カードの下の余白 */
+  --space-post-category:    16px;  /* PC：タイトルとカテゴリーの間 */
+  --space-post-label:       12px;  /* カテゴリーの札の、文字の左右の余白 */
+  --space-post-date:        4px;   /* 日付とタイトルの間 */
+  --space-post-top-sp:      16px;  /* スマホ：写真と日付の間 */
+  --space-post-side-sp:     20px;  /* スマホ：文字の左右の余白 */
+  --space-post-bottom-sp:   20px;  /* スマホ：カードの下の余白 */
+  --space-post-category-sp: 12px;  /* スマホ：タイトルとカテゴリーの間 */
+
   /* お部屋のすき間。スクショから計算 */
   --space-room-card:         40px;   /* PC：カードの内側の余白 */
   --space-room-card-title:   24px;   /* PC：カードの見出しと説明文の間 */
@@ -155,6 +170,11 @@
   --space-access-info-sp:      20px;   /* スマホ：ロゴと住所の間（縦） */
   --space-access-text-sp:      24px;   /* スマホ：住所と説明文の間 */
   --space-access-paragraph-sp: 30px;   /* スマホ：説明文の段落と段落の間 */
+
+  /* ブログのすき間。スクショから計算 */
+  --space-blog-button:    60px;  /* PC：カードとボタンの間 */
+  --space-blog-sp:        50px;  /* スマホ：セクションの上下の余白 */
+  --space-blog-button-sp: 30px;  /* スマホ：カードとボタンの間 */
 
   /* スマホのすき間（仮） */
   --space-side-sp: 20px;  /* ページの左右の余白（スクショから計算） */
@@ -1036,7 +1056,90 @@ body.is-menu-open {
 
 
 /* ==============================
-   15. お部屋（TOP）
+   15. 共通の記事カード（TOP とブログ一覧で使う）
+   HTML は includes/parts/post-card.php にある
+   ============================== */
+.post-card {
+  background-color: var(--color-bg);
+}
+
+/* カード全体がリンク */
+.post-card__link {
+  display: block;
+  height: 100%; /* となりのカードのほうが長いときも、下の端まで押せるようにする */
+  transition: opacity 0.3s;
+}
+
+/* マウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .post-card__link:hover {
+    opacity: 0.7;
+  }
+}
+
+.post-card__image {
+  width: 100%;
+  aspect-ratio: 380 / 230;
+  object-fit: cover;
+}
+
+/* 文字の部分 */
+.post-card__body {
+  padding: var(--space-post-top-sp) var(--space-post-side-sp) var(--space-post-bottom-sp);
+}
+
+.post-card__date {
+  display: block;
+  margin-bottom: var(--space-post-date);
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.3em;
+}
+
+.post-card__title {
+  margin-bottom: var(--space-post-category-sp);
+  font-size: 14px;
+  line-height: 26px;
+  letter-spacing: 0.3em;
+}
+
+/* カテゴリーの札 */
+.post-card__category {
+  display: block;
+  width: fit-content; /* 文字の長さに合わせる */
+  padding: 0 var(--space-post-label);
+  border-radius: 12px;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-size: 12px;
+  line-height: 24px;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em; /* 文字を真ん中にそろえる */
+}
+
+@media (min-width: 1360px) {
+  .post-card__body {
+    padding: var(--space-post-top) var(--space-post-side-end) var(--space-post-bottom) var(--space-post-side);
+  }
+
+  .post-card__date {
+    font-size: 14px;
+  }
+
+  .post-card__title {
+    margin-bottom: var(--space-post-category);
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .post-card__category {
+    font-size: 14px;
+  }
+}
+
+
+/* ==============================
+   16. お部屋（TOP）
    ============================== */
 
 /* 背景：和紙の画像の上に白を重ねて、うすくする（先に書いたほうが手前になる） */
@@ -1184,7 +1287,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   16. プラン（TOP）
+   17. プラン（TOP）
    ・1359px まで ：カードを縦に3枚並べる
    ・1360px 以上 ：カードを横に3枚並べる
    ============================== */
@@ -1297,7 +1400,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   17. 四季（TOP）
+   18. 四季（TOP）
    ============================== */
 .season {
   padding: var(--space-season-sp) 0; /* 写真を画面の端まで出すので、左右の余白は付けない */
@@ -1500,7 +1603,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   18. アクセス（TOP）
+   19. アクセス（TOP）
    ============================== */
 .access {
   padding: var(--space-access-sp) 0; /* 地図を画面の端まで広げるので、左右の余白は付けない */
@@ -1618,7 +1721,49 @@ body.is-menu-open {
 
 
 /* ==============================
-   19. 動作確認用（本物のページを作るときに消す）
+   20. ブログ（TOP）
+   カードの見た目は「15. 共通の記事カード」にある。ここでは並べ方だけを決める
+   ============================== */
+.blog {
+  background-color: var(--color-bg-gray);
+}
+
+.blog__inner {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: var(--space-blog-sp) var(--space-side-sp);
+}
+
+/* カード：スマホでは縦に並べる */
+.blog__cards {
+  display: grid;
+  gap: var(--space-card);
+}
+
+.blog__button {
+  margin-top: var(--space-blog-button-sp);
+}
+
+/* 横に3枚、同じ幅で並べる */
+@media (min-width: 768px) {
+  .blog__cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1360px) {
+  .blog__inner {
+    padding: var(--space-section) var(--space-side);
+  }
+
+  .blog__button {
+    margin-top: var(--space-blog-button);
+  }
+}
+
+
+/* ==============================
+   21. 動作確認用（本物のページを作るときに消す）
    ============================== */
 
 /* 下層ページの中身の代わり */
