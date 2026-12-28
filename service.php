@@ -128,6 +128,28 @@ include __DIR__ . '/includes/breadcrumb.php';
 
   </section>
 
+  <!-- その他施設・サービス -->
+  <section class="service__section">
+    <h2 class="line-title">その他施設・サービス</h2>
+
+    <!-- 会議室、イベントスペース -->
+    <h3 class="sub-title">会議室、イベントスペース</h3>
+    <div class="service__photos">
+      <img class="service__photo" src="images/service-hall-1.jpg" alt="座椅子と座卓が並ぶ大広間" width="580" height="368" loading="lazy">
+      <img class="service__photo" src="images/service-hall-2.jpg" alt="和風の照明と丸窓がある広い和室" width="580" height="368" loading="lazy">
+    </div>
+
+    <!-- マッサージ -->
+    <div class="service__block">
+      <h3 class="sub-title">マッサージ</h3>
+      <div class="service__photos">
+        <img class="service__photo" src="images/service-massage-1.jpg" alt="マッサージチェアが並ぶ部屋" width="580" height="368" loading="lazy">
+        <img class="service__photo" src="images/service-massage-2.jpg" alt="緑の見える窓辺に施術用のベッドが2台並ぶ部屋" width="580" height="368" loading="lazy">
+      </div>
+    </div>
+
+  </section>
+
 </div>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

@@ -29,7 +29,7 @@
    25. ブログ（TOP）
    26. お知らせ（TOP）
    27. サービスのページ
-   28. 動作確認用（あとで消す）
+   28. 運営会社情報のページ
 
    画面の幅の切り替え（スマホから先に書く）
    ・768px 以上  ：文字とフッターを PC 用にする
@@ -72,6 +72,7 @@
   --color-tab:     #EDEBD7;             /* 選ばれていないタブの背景 */
   --color-bg-beige: #F9F4E2;            /* ベージュの背景（プランのカード・四季のセクション） */
   --color-line:    #C9C9C9;             /* カードの中の区切り線 */
+  --color-link:    #00C2FF;             /* 表の中のリンク。Figma の色。コントラストが低いのでメンターに確認中 */
   --color-washi:   rgba(255, 255, 255, 0.6);  /* 和紙に重ねる白（60% 重ねて、和紙を 40% の濃さに見せる） */
 
   /* ヘッダーのすき間（PC） */
@@ -237,8 +238,9 @@
   --space-service-block-sp:  40px;  /* スマホ：説明文・写真・表の間 */
   --space-service-photos-sp: 20px;  /* スマホ：写真と写真の間 */
   --space-service-button-sp: 30px;  /* スマホ：写真とボタンの間 */
-  --space-service-sub:       80px;  /* PC：施設情報の中の、小見出しごとの間（仮） */
-  --space-service-sub-sp:    60px;  /* スマホ：施設情報の中の、小見出しごとの間（仮） */
+  --space-service-sub:       80px;  /* PC：小見出しごとの間 */
+  --space-service-sub-sp:    40px;  /* スマホ：小見出しごとの間 */
+  --space-service-sub-photo-sp: 30px;  /* スマホ：小見出しのすぐ下に写真が来るときの間 */
   --space-service-hours:     30px;  /* PC：写真と営業時間の間 */
   --space-service-hours-sp:  20px;  /* スマホ：写真と営業時間の間 */
   --space-service-meal-sp:   24px;  /* スマホ：食事と食事の間 */
@@ -246,7 +248,12 @@
   --space-service-note-sp:   20px;  /* スマホ：営業時間と注意書きの間 */
   --space-service-section:   120px; /* PC：セクションとセクションの間（仮） */
   --space-service-section-sp: 80px; /* スマホ：セクションとセクションの間（仮） */
-  --space-service-bottom-sp: 80px;  /* スマホ：ページの一番下の余白（仮） */
+  --space-service-bottom-sp: 50px;  /* スマホ：ページの一番下の余白 */
+
+  /* 運営会社情報のページのすき間。スクショから計算 */
+  --space-about-table:     10px;  /* 見出しと表の間に足す分 */
+  --space-about-row-sp:    10px;  /* スマホ：表の1行の内側の上下の余白 */
+  --space-about-bottom-sp: 50px;  /* スマホ：ページの一番下の余白 */
 
   /* スマホのすき間（仮） */
   --space-side-sp: 20px;  /* ページの左右の余白（スクショから計算） */
@@ -1458,6 +1465,21 @@ body.is-menu-open {
   margin-bottom: var(--space-info-name-sp);
 }
 
+/* 表の中のリンク（メールアドレスなど） */
+.info-table__link {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere; /* 長いメールアドレスが、表からはみ出さないようにする */
+}
+
+/* マウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .info-table__link:hover {
+    text-decoration: none;
+  }
+}
+
 /* 箇条書き：「・」の分だけ下げて、2行目からも文字の頭をそろえる */
 .info-table__item {
   position: relative; /* 「・」を置く基準にする */
@@ -2275,7 +2297,7 @@ body.is-menu-open {
 
 /* ---- レストラン・ダイニング ---- */
 
-/* 施設情報の中の、小見出しごとの箱（上の部分との間をあける） */
+/* 小見出しごとの箱（上の部分との間をあける） */
 .service__block {
   margin-top: var(--space-service-sub-sp);
 }
@@ -2344,12 +2366,60 @@ body.is-menu-open {
 }
 
 
-/* ==============================
-   28. 動作確認用（本物のページを作るときに消す）
-   ============================== */
+/* ---- その他施設・サービス ---- */
 
-/* 下層ページの中身の代わり */
-.sample-content {
-  padding: var(--space-sp-l) var(--space-side-sp);
-  text-align: center;
+/* 小見出しのすぐ下に写真が来るとき：すき間を広げる
+   「+」は「すぐ次にある部品」という意味。間に説明文がある客室やレストランには効かない */
+.sub-title + .service__photos {
+  margin-top: var(--space-service-sub-photo-sp);
+}
+
+/* 箱の最後にある写真：下のすき間をなくす（ページの一番下の余白と足されて、広がりすぎないようにする） */
+.service__photos:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 1360px) {
+  .sub-title + .service__photos {
+    margin-top: var(--space-service-block);
+  }
+}
+
+
+/* ==============================
+   28. 運営会社情報のページ
+   見出しは「17」、表は「20」の共通の部品にある
+   ============================== */
+.about {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: 0 var(--space-side-sp) var(--space-about-bottom-sp);
+}
+
+/* 見出しと表の間を、少し広げる */
+.about .info-table {
+  margin-top: var(--space-about-table);
+}
+
+/* スマホだけ：会社概要の行の高さを、Figma に合わせて広げる。
+   PC は共通の表のままでよいので、max-width でスマホのときだけに効かせる */
+@media (max-width: 767px) {
+  .about .info-table {
+    line-height: 30px;
+  }
+
+  .about .info-table__row {
+    padding-top: var(--space-about-row-sp);
+    padding-bottom: var(--space-about-row-sp);
+  }
+
+  .about .info-table__name {
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 1360px) {
+  .about {
+    padding: 0 var(--space-side) var(--space-section);
+  }
 }
