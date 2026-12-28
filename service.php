@@ -93,6 +93,39 @@ include __DIR__ . '/includes/breadcrumb.php';
       <img class="link-button__arrow" src="images/arrow-gold.png" alt="" width="22" height="7" loading="lazy">
     </a>
 
+    <!-- レストラン・ダイニング（service__block は、上の部分との間をあける箱） -->
+    <div class="service__block">
+      <h3 class="sub-title">レストラン・ダイニング</h3>
+
+      <!-- 客室の説明文と同じく、span と span はつなげて書く -->
+      <p class="service__text service__text--center"><span class="service__line">地元の食材を使用した料理を楽しめるレストラン。</span><span class="service__line">お部屋食や個室も用意され、贅沢な食体験を提供。</span></p>
+
+      <!-- 写真2枚（service__photos--short は、写真の下のすき間を短くする印） -->
+      <div class="service__photos service__photos--short">
+        <img class="service__photo" src="images/service-restaurant-1.jpg" alt="座卓が並ぶ和風の個室" width="580" height="368" loading="lazy">
+        <img class="service__photo" src="images/service-restaurant-2.jpg" alt="お造りや天ぷら、すき焼きなどが並ぶ和食の膳" width="580" height="368" loading="lazy">
+      </div>
+
+      <!-- 営業時間（スマホでは、ラストオーダーを次の行に送る） -->
+      <ul class="service__hours">
+        <li class="service__hours-item">
+          <span class="service__hours-part">朝食7:00 ~ 10:00</span>
+          <span class="service__hours-part">(ラストオーダー 9:30)</span>
+        </li>
+        <li class="service__hours-item">
+          <span class="service__hours-part">ランチ11:30 ~ 14:00</span>
+          <span class="service__hours-part">(ラストオーダー 13:30)</span>
+        </li>
+        <li class="service__hours-item">
+          <span class="service__hours-part">ディナー18:00 ~ 21:00</span>
+          <span class="service__hours-part">(ラストオーダー 20:30)</span>
+        </li>
+      </ul>
+
+      <!-- 注意書き -->
+      <p class="service__note">※ 営業時間は季節や施設の状況によって変更される場合がございますので、事前にご確認ください。</p>
+    </div>
+
   </section>
 
 </div>

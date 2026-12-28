@@ -237,6 +237,13 @@
   --space-service-block-sp:  40px;  /* スマホ：説明文・写真・表の間 */
   --space-service-photos-sp: 20px;  /* スマホ：写真と写真の間 */
   --space-service-button-sp: 30px;  /* スマホ：写真とボタンの間 */
+  --space-service-sub:       80px;  /* PC：施設情報の中の、小見出しごとの間（仮） */
+  --space-service-sub-sp:    60px;  /* スマホ：施設情報の中の、小見出しごとの間（仮） */
+  --space-service-hours:     30px;  /* PC：写真と営業時間の間 */
+  --space-service-hours-sp:  20px;  /* スマホ：写真と営業時間の間 */
+  --space-service-meal-sp:   24px;  /* スマホ：食事と食事の間 */
+  --space-service-note:      36px;  /* PC：営業時間と注意書きの間 */
+  --space-service-note-sp:   20px;  /* スマホ：営業時間と注意書きの間 */
   --space-service-section:   120px; /* PC：セクションとセクションの間（仮） */
   --space-service-section-sp: 80px; /* スマホ：セクションとセクションの間（仮） */
   --space-service-bottom-sp: 80px;  /* スマホ：ページの一番下の余白（仮） */
@@ -2262,6 +2269,77 @@ body.is-menu-open {
   .service__rooms {
     gap: var(--space-card);
     margin-bottom: var(--space-service-block);
+  }
+}
+
+
+/* ---- レストラン・ダイニング ---- */
+
+/* 施設情報の中の、小見出しごとの箱（上の部分との間をあける） */
+.service__block {
+  margin-top: var(--space-service-sub-sp);
+}
+
+/* 写真の下のすき間を短くする */
+.service__photos--short {
+  margin-bottom: var(--space-service-hours-sp);
+}
+
+/* 営業時間 */
+.service__hours {
+  display: grid;
+  gap: var(--space-service-meal-sp); /* 食事と食事の間 */
+}
+
+.service__hours-item {
+  padding-left: 0.3em; /* 文字を真ん中にそろえる */
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+/* スマホ：時間とラストオーダーを、2行に分ける */
+.service__hours-part {
+  display: block;
+}
+
+/* 注意書き */
+.service__note {
+  margin-top: var(--space-service-note-sp);
+  font-size: 12px;
+  line-height: 24px;
+  letter-spacing: 0.3em;
+}
+
+@media (min-width: 768px) {
+  .service__photos--short {
+    margin-bottom: var(--space-service-hours);
+  }
+
+  .service__hours {
+    gap: 0;
+  }
+
+  .service__hours-item {
+    font-size: 16px;
+    line-height: 32px;
+  }
+
+  /* 時間とラストオーダーを、1行につなげる */
+  .service__hours-part {
+    display: inline;
+  }
+
+  .service__note {
+    margin-top: var(--space-service-note);
+    text-align: center;
+  }
+}
+
+@media (min-width: 1360px) {
+  .service__block {
+    margin-top: var(--space-service-sub);
   }
 }
 
