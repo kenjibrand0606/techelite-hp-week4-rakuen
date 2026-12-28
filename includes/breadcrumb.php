@@ -1,10 +1,10 @@
 <?php
 // ==============================
-// パンくず（今いる場所を「TOP ＞ 運営会社」のように見せる部品）
+// パンくず（今いる場所を「トップ ＞ 運営会社」のように見せる部品）
 //
 // 使い方：header.php のあとで、$breadcrumbs を決めてから読み込む
 //   $breadcrumbs = [
-//       ['label' => 'TOP',      'url' => 'index.php'],
+//       ['label' => 'トップ',   'url' => 'index.php'],
 //       ['label' => '運営会社', 'url' => ''], // 最後（今のページ）は url を空にする
 //   ];
 //   include __DIR__ . '/includes/breadcrumb.php';

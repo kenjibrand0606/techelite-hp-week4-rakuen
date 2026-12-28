@@ -18,13 +18,18 @@
    14. 共通のボタン（白地に金の線と「→」）
    15. 共通の記事カード（TOP とブログ一覧で使う）
    16. 共通のお知らせの行（TOP とお知らせ一覧で使う）
-   17. お部屋（TOP）
-   18. プラン（TOP）
-   19. 四季（TOP）
-   20. アクセス（TOP）
-   21. ブログ（TOP）
-   22. お知らせ（TOP）
-   23. 動作確認用（あとで消す）
+   17. 共通の下層ページの見出し（h1）
+   18. 共通の線つきの見出し（h2）
+   19. 共通の小見出し（h3）
+   20. 共通の項目の表（左に項目名、右に中身）
+   21. お部屋（TOP）
+   22. プラン（TOP）
+   23. 四季（TOP）
+   24. アクセス（TOP）
+   25. ブログ（TOP）
+   26. お知らせ（TOP）
+   27. サービスのページ
+   28. 運営会社情報のページ
 
    画面の幅の切り替え（スマホから先に書く）
    ・768px 以上  ：文字とフッターを PC 用にする
@@ -67,6 +72,7 @@
   --color-tab:     #EDEBD7;             /* 選ばれていないタブの背景 */
   --color-bg-beige: #F9F4E2;            /* ベージュの背景（プランのカード・四季のセクション） */
   --color-line:    #C9C9C9;             /* カードの中の区切り線 */
+  --color-link:    #00C2FF;             /* 表の中のリンク。Figma の色。コントラストが低いのでメンターに確認中 */
   --color-washi:   rgba(255, 255, 255, 0.6);  /* 和紙に重ねる白（60% 重ねて、和紙を 40% の濃さに見せる） */
 
   /* ヘッダーのすき間（PC） */
@@ -74,6 +80,12 @@
   --space-header-top: 60px;   /* 上下の余白（下はスクショから計算（仮）） */
   --space-nav:        60px;   /* メニューの項目と項目の間 */
   --space-nav-button: 80px;   /* メニューと予約ボタンの間（スクショから計算（仮）） */
+
+  /* パンくずのすき間。スクショから計算 */
+  --space-breadcrumb-top:     72px;  /* PC：ヘッダーとパンくずの間 */
+  --space-breadcrumb-mark:    18px;  /* PC：「＞」の左右 */
+  --space-breadcrumb-top-sp:  18px;  /* スマホ：ヘッダーとパンくずの間 */
+  --space-breadcrumb-mark-sp: 16px;  /* スマホ：「＞」の左右 */
 
   /* フッターのすき間。スクショから計算 */
   --space-footer:              60px;  /* PC：ロゴ・メニュー・コピーライトの間 */
@@ -139,6 +151,28 @@
   --space-news-item-bottom-sp: 16px;  /* スマホ：タイトルと線の間 */
   --space-news-item-date-sp:   6px;   /* スマホ：日付とタイトルの間 */
 
+  /* 共通の下層ページの見出しのすき間。スクショから計算 */
+  --space-page-title-top:       90px;  /* PC：パンくずと見出しの間 */
+  --space-page-title-bottom:    60px;  /* PC：見出しの下 */
+  --space-page-title-top-sp:    40px;  /* スマホ：パンくずと見出しの間 */
+  --space-page-title-bottom-sp: 26px;  /* スマホ：見出しの下 */
+
+  /* 共通の線つきの見出しのすき間。スクショから計算 */
+  --space-line-title:           19px;  /* PC：文字と線の間 */
+  --space-line-title-bottom:    54px;  /* PC：線の下 */
+  --space-line-title-sp:        13px;  /* スマホ：文字と線の間 */
+  --space-line-title-bottom-sp: 32px;  /* スマホ：線の下 */
+
+  /* 共通の小見出しのすき間。スクショから計算 */
+  --space-sub-title-bottom:    40px;  /* PC：小見出しの下 */
+  --space-sub-title-bottom-sp: 18px;  /* スマホ：小見出しの下 */
+
+  /* 共通の項目の表のすき間。スクショから計算 */
+  --space-info-row:     8px;   /* PC：1行の内側の上下の余白 */
+  --space-info-side:    20px;  /* 1行の内側の左右の余白 */
+  --space-info-row-sp:  12px;  /* スマホ：1行の内側の上下の余白 */
+  --space-info-name-sp: 6px;   /* スマホ：項目名と中身の間 */
+
   /* お部屋のすき間。スクショから計算 */
   --space-room-card:         40px;   /* PC：カードの内側の余白 */
   --space-room-card-title:   24px;   /* PC：カードの見出しと説明文の間 */
@@ -195,6 +229,31 @@
   --space-news-button:    60px;  /* PC：一覧とボタンの間 */
   --space-news-sp:        50px;  /* スマホ：セクションの上下の余白 */
   --space-news-button-sp: 30px;  /* スマホ：一覧とボタンの間 */
+
+  /* サービスのページのすき間。スクショから計算 */
+  --space-service-catch:     40px;  /* PC：キャッチコピーと説明文の間 */
+  --space-service-block:     60px;  /* PC：説明文・写真・表の間 */
+  --space-service-photos:    40px;  /* PC：写真と写真の間 */
+  --space-service-catch-sp:  18px;  /* スマホ：キャッチコピーと説明文の間 */
+  --space-service-block-sp:  40px;  /* スマホ：説明文・写真・表の間 */
+  --space-service-photos-sp: 20px;  /* スマホ：写真と写真の間 */
+  --space-service-button-sp: 30px;  /* スマホ：写真とボタンの間 */
+  --space-service-sub:       80px;  /* PC：小見出しごとの間 */
+  --space-service-sub-sp:    40px;  /* スマホ：小見出しごとの間 */
+  --space-service-sub-photo-sp: 30px;  /* スマホ：小見出しのすぐ下に写真が来るときの間 */
+  --space-service-hours:     30px;  /* PC：写真と営業時間の間 */
+  --space-service-hours-sp:  20px;  /* スマホ：写真と営業時間の間 */
+  --space-service-meal-sp:   24px;  /* スマホ：食事と食事の間 */
+  --space-service-note:      36px;  /* PC：営業時間と注意書きの間 */
+  --space-service-note-sp:   20px;  /* スマホ：営業時間と注意書きの間 */
+  --space-service-section:   120px; /* PC：セクションとセクションの間（仮） */
+  --space-service-section-sp: 80px; /* スマホ：セクションとセクションの間（仮） */
+  --space-service-bottom-sp: 50px;  /* スマホ：ページの一番下の余白 */
+
+  /* 運営会社情報のページのすき間。スクショから計算 */
+  --space-about-table:     10px;  /* 見出しと表の間に足す分 */
+  --space-about-row-sp:    10px;  /* スマホ：表の1行の内側の上下の余白 */
+  --space-about-bottom-sp: 50px;  /* スマホ：ページの一番下の余白 */
 
   /* スマホのすき間（仮） */
   --space-side-sp: 20px;  /* ページの左右の余白（スクショから計算） */
@@ -532,12 +591,12 @@ body.is-menu-open {
 
 
 /* ==============================
-   8. パンくず（Figma にないので、見た目はすべて（仮））
+   8. パンくず
    ============================== */
 .breadcrumb {
   max-width: calc(var(--content-width) + var(--space-side) * 2);
   margin: 0 auto;
-  padding: var(--space-sp-s) var(--space-side-sp);
+  padding: var(--space-breadcrumb-top-sp) var(--space-side-sp) 0;
 }
 
 .breadcrumb__list {
@@ -546,25 +605,42 @@ body.is-menu-open {
 }
 
 .breadcrumb__item {
-  font-size: 14px;
-  line-height: 2;
-  letter-spacing: 0.1em;
+  display: flex; /* 「＞」と文字の間に、よぶんな空白が入らないようにする */
+  font-size: 12px;
+  line-height: 24px;
+  letter-spacing: 0.3em;
 }
 
 /* 2つ目からあとの項目の前に「＞」を付ける */
 .breadcrumb__item + .breadcrumb__item::before {
   content: "＞";
-  margin: 0 var(--space-sp-s);
+  margin: 0 var(--space-breadcrumb-mark-sp);
 }
 
 .breadcrumb__link {
   text-decoration: underline;
-  text-underline-offset: 0.3em;
+  text-underline-offset: 0.2em;
+}
+
+/* 今のページ：金色 */
+.breadcrumb__current {
+  color: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .breadcrumb__item {
+    font-size: 14px;
+    line-height: 28px;
+  }
+
+  .breadcrumb__item + .breadcrumb__item::before {
+    margin: 0 var(--space-breadcrumb-mark);
+  }
 }
 
 @media (min-width: 1360px) {
   .breadcrumb {
-    padding: var(--space-sp-m) var(--space-side);
+    padding: var(--space-breadcrumb-top) var(--space-side) 0;
   }
 }
 
@@ -1270,7 +1346,179 @@ body.is-menu-open {
 
 
 /* ==============================
-   17. お部屋（TOP）
+   17. 共通の下層ページの見出し（h1）
+   使い方：<h1 class="page-title">楽園雅苑のサービス</h1>
+   ============================== */
+.page-title {
+  padding: var(--space-page-title-top-sp) 0 var(--space-page-title-bottom-sp);
+  font-size: 22px;
+  line-height: 30px;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-indent: 0.3em; /* 文字を真ん中にそろえる */
+}
+
+@media (min-width: 768px) {
+  .page-title {
+    font-size: 28px;
+    line-height: 40px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .page-title {
+    padding: var(--space-page-title-top) 0 var(--space-page-title-bottom);
+  }
+}
+
+
+/* ==============================
+   18. 共通の線つきの見出し（h2）
+   使い方：<h2 class="line-title">温泉</h2>
+   ============================== */
+.line-title {
+  margin-bottom: var(--space-line-title-bottom-sp);
+  font-size: 20px;
+  line-height: 30px;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-indent: 0.3em; /* 文字を真ん中にそろえる */
+}
+
+/* 文字の下の、金色の短い線 */
+.line-title::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 2px;
+  margin: var(--space-line-title-sp) auto 0;
+  background-color: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .line-title {
+    margin-bottom: var(--space-line-title-bottom);
+    font-size: 24px;
+    line-height: 36px;
+  }
+
+  .line-title::after {
+    width: 90px;
+    margin-top: var(--space-line-title);
+  }
+}
+
+
+/* ==============================
+   19. 共通の小見出し（h3）
+   使い方：<h3 class="sub-title">客室</h3>
+   ============================== */
+.sub-title {
+  margin-bottom: var(--space-sub-title-bottom-sp);
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-indent: 0.3em; /* 文字を真ん中にそろえる */
+}
+
+@media (min-width: 768px) {
+  .sub-title {
+    margin-bottom: var(--space-sub-title-bottom);
+    font-size: 22px;
+    line-height: 34px;
+  }
+}
+
+
+/* ==============================
+   20. 共通の項目の表（左に項目名、右に中身）
+   使い方：
+   <dl class="info-table">
+     <div class="info-table__row">
+       <dt class="info-table__name">項目名</dt>
+       <dd class="info-table__body">中身</dd>
+     </div>
+   </dl>
+   ・767px まで ：項目名の下に中身を置く
+   ・768px 以上 ：左に項目名、右に中身を置く
+   ============================== */
+.info-table {
+  max-width: 900px;
+  margin: 0 auto; /* 真ん中に置く */
+  border: 1px solid var(--color-border);
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0.3em;
+}
+
+.info-table__row {
+  padding: var(--space-info-row-sp) var(--space-info-side);
+}
+
+/* 行と行の間の線 */
+.info-table__row + .info-table__row {
+  border-top: 1px solid var(--color-border);
+}
+
+.info-table__name {
+  margin-bottom: var(--space-info-name-sp);
+}
+
+/* 表の中のリンク（メールアドレスなど） */
+.info-table__link {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere; /* 長いメールアドレスが、表からはみ出さないようにする */
+}
+
+/* マウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .info-table__link:hover {
+    text-decoration: none;
+  }
+}
+
+/* 箇条書き：「・」の分だけ下げて、2行目からも文字の頭をそろえる */
+.info-table__item {
+  position: relative; /* 「・」を置く基準にする */
+  padding-left: 1.5em;
+}
+
+.info-table__item::before {
+  content: "・";
+  position: absolute;
+  left: 0.25em;
+}
+
+@media (min-width: 768px) {
+  .info-table {
+    font-size: 16px;
+    line-height: 34px;
+  }
+
+  .info-table__row {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    padding: 0;
+  }
+
+  .info-table__name,
+  .info-table__body {
+    margin-bottom: 0;
+    padding: var(--space-info-row) var(--space-info-side);
+  }
+
+  /* 左と右の間の線 */
+  .info-table__name {
+    border-right: 1px solid var(--color-border);
+  }
+}
+
+
+/* ==============================
+   21. お部屋（TOP）
    ============================== */
 
 /* 背景：和紙の画像の上に白を重ねて、うすくする（先に書いたほうが手前になる） */
@@ -1418,7 +1666,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   18. プラン（TOP）
+   22. プラン（TOP）
    ・1359px まで ：カードを縦に3枚並べる
    ・1360px 以上 ：カードを横に3枚並べる
    ============================== */
@@ -1531,7 +1779,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   19. 四季（TOP）
+   23. 四季（TOP）
    ============================== */
 .season {
   padding: var(--space-season-sp) 0; /* 写真を画面の端まで出すので、左右の余白は付けない */
@@ -1734,7 +1982,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   20. アクセス（TOP）
+   24. アクセス（TOP）
    ============================== */
 .access {
   padding: var(--space-access-sp) 0; /* 地図を画面の端まで広げるので、左右の余白は付けない */
@@ -1852,7 +2100,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   21. ブログ（TOP）
+   25. ブログ（TOP）
    カードの見た目は「15. 共通の記事カード」にある。ここでは並べ方だけを決める
    ============================== */
 .blog {
@@ -1894,7 +2142,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   22. お知らせ（TOP）
+   26. お知らせ（TOP）
    行の見た目は「16. 共通のお知らせの行」にある
    ============================== */
 .news__inner {
@@ -1919,11 +2167,259 @@ body.is-menu-open {
 
 
 /* ==============================
-   23. 動作確認用（本物のページを作るときに消す）
+   27. サービスのページ
+   見出しと表の見た目は「17」〜「20」の共通の部品にある
    ============================== */
+.service {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: 0 var(--space-side-sp) var(--space-service-bottom-sp);
+}
 
-/* 下層ページの中身の代わり */
-.sample-content {
-  padding: var(--space-sp-l) var(--space-side-sp);
+/* セクションとセクションの間 */
+.service__section + .service__section {
+  margin-top: var(--space-service-section-sp);
+}
+
+/* キャッチコピー */
+.service__catch {
+  margin-bottom: var(--space-service-catch-sp);
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0.3em;
   text-align: center;
+}
+
+/* 375px より小さいスマホ：2行目が折り返さないように、文字を少し小さくする */
+@media (max-width: 374px) {
+  .service__catch {
+    font-size: 15px;
+  }
+}
+
+/* 説明文 */
+.service__text {
+  margin-bottom: var(--space-service-block-sp);
+  font-size: 16px;
+  line-height: 32px;
+  letter-spacing: 0.3em;
+}
+
+/* 写真：スマホでは縦に並べる */
+.service__photos {
+  display: grid;
+  gap: var(--space-service-photos-sp);
+  margin-bottom: var(--space-service-block-sp);
+}
+
+.service__photo {
+  width: 100%;
+  aspect-ratio: 580 / 368;
+  object-fit: cover;
+}
+
+/* 部屋の写真：スマホでは縦に並べる */
+.service__rooms {
+  display: grid;
+  gap: var(--space-service-photos-sp);
+  margin-bottom: var(--space-service-button-sp);
+}
+
+/* もとの写真は横長なので、左右を切って 380:280 の形にする */
+.service__room-photo {
+  width: 100%;
+  aspect-ratio: 380 / 280;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .service__catch {
+    margin-bottom: var(--space-service-catch);
+    font-size: 22px;
+    line-height: 34px;
+  }
+
+  /* スマホだけの改行を消す */
+  .service__br-sp {
+    display: none;
+  }
+
+  .service__text {
+    font-size: 18px;
+    line-height: 34px;
+  }
+
+  /* 真ん中ぞろえの説明文：1文ずつ改行する */
+  .service__text--center {
+    text-align: center;
+  }
+
+  .service__line {
+    display: block;
+    text-wrap: balance; /* 1行に入らないときは、2行の長さをそろえる */
+  }
+
+  /* 写真：横に2枚、同じ幅で並べる */
+  .service__photos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 部屋の写真：横に3枚、同じ幅で並べる */
+  .service__rooms {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1360px) {
+  .service {
+    padding: 0 var(--space-side) var(--space-section); /* 下の余白は（仮） */
+  }
+
+  .service__text {
+    margin-bottom: var(--space-service-block);
+  }
+
+  .service__photos {
+    gap: var(--space-service-photos);
+    margin-bottom: var(--space-service-block);
+  }
+
+  .service__section + .service__section {
+    margin-top: var(--space-service-section);
+  }
+
+  .service__rooms {
+    gap: var(--space-card);
+    margin-bottom: var(--space-service-block);
+  }
+}
+
+
+/* ---- レストラン・ダイニング ---- */
+
+/* 小見出しごとの箱（上の部分との間をあける） */
+.service__block {
+  margin-top: var(--space-service-sub-sp);
+}
+
+/* 写真の下のすき間を短くする */
+.service__photos--short {
+  margin-bottom: var(--space-service-hours-sp);
+}
+
+/* 営業時間 */
+.service__hours {
+  display: grid;
+  gap: var(--space-service-meal-sp); /* 食事と食事の間 */
+}
+
+.service__hours-item {
+  padding-left: 0.3em; /* 文字を真ん中にそろえる */
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+/* スマホ：時間とラストオーダーを、2行に分ける */
+.service__hours-part {
+  display: block;
+}
+
+/* 注意書き */
+.service__note {
+  margin-top: var(--space-service-note-sp);
+  font-size: 12px;
+  line-height: 24px;
+  letter-spacing: 0.3em;
+}
+
+@media (min-width: 768px) {
+  .service__photos--short {
+    margin-bottom: var(--space-service-hours);
+  }
+
+  .service__hours {
+    gap: 0;
+  }
+
+  .service__hours-item {
+    font-size: 16px;
+    line-height: 32px;
+  }
+
+  /* 時間とラストオーダーを、1行につなげる */
+  .service__hours-part {
+    display: inline;
+  }
+
+  .service__note {
+    margin-top: var(--space-service-note);
+    text-align: center;
+  }
+}
+
+@media (min-width: 1360px) {
+  .service__block {
+    margin-top: var(--space-service-sub);
+  }
+}
+
+
+/* ---- その他施設・サービス ---- */
+
+/* 小見出しのすぐ下に写真が来るとき：すき間を広げる
+   「+」は「すぐ次にある部品」という意味。間に説明文がある客室やレストランには効かない */
+.sub-title + .service__photos {
+  margin-top: var(--space-service-sub-photo-sp);
+}
+
+/* 箱の最後にある写真：下のすき間をなくす（ページの一番下の余白と足されて、広がりすぎないようにする） */
+.service__photos:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 1360px) {
+  .sub-title + .service__photos {
+    margin-top: var(--space-service-block);
+  }
+}
+
+
+/* ==============================
+   28. 運営会社情報のページ
+   見出しは「17」、表は「20」の共通の部品にある
+   ============================== */
+.about {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: 0 var(--space-side-sp) var(--space-about-bottom-sp);
+}
+
+/* 見出しと表の間を、少し広げる */
+.about .info-table {
+  margin-top: var(--space-about-table);
+}
+
+/* スマホだけ：会社概要の行の高さを、Figma に合わせて広げる。
+   PC は共通の表のままでよいので、max-width でスマホのときだけに効かせる */
+@media (max-width: 767px) {
+  .about .info-table {
+    line-height: 30px;
+  }
+
+  .about .info-table__row {
+    padding-top: var(--space-about-row-sp);
+    padding-bottom: var(--space-about-row-sp);
+  }
+
+  .about .info-table__name {
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 1360px) {
+  .about {
+    padding: 0 var(--space-side) var(--space-section);
+  }
 }
