@@ -9,6 +9,9 @@
 $page_title       = 'ブログ一覧';
 $page_description = '楽園雅苑のブログの一覧です。観光地や温泉の豆知識、料理についてご紹介します。'; // （仮）
 
+// ページ送りの関数（get_page_number() と page_url()）を、header.php より先に使うので、ここで読み込む
+require_once __DIR__ . '/includes/functions.php';
+
 // ブログの記事のデータ（$posts）を読み込む
 require_once __DIR__ . '/includes/posts.php';
 
@@ -40,39 +43,12 @@ if ($current_category !== '') {
 $total_pages = (int) ceil(count($filtered_posts) / $posts_per_page);
 $total_pages = max(1, $total_pages); // 記事が0件でも、1ページとして数える
 
-// URL の ?page= の値を数字に変える。数字でなければ 1 にする
-$current_page_number = filter_var($_GET['page'] ?? 1, FILTER_VALIDATE_INT);
-if ($current_page_number === false) {
-    $current_page_number = 1;
-}
-
-// 1〜最後のページの間に入れる（0 なら 1、99 なら最後のページになる）
-$current_page_number = max(1, min($current_page_number, $total_pages));
+// URL の ?page= を確かめて、今のページの番号を決める（0 や abc なら 1、99 なら最後のページになる）
+$current_page_number = get_page_number($total_pages);
 
 // このページに出す記事だけを取り出す（2ページ目なら、10件目から9件）
 $start         = ($current_page_number - 1) * $posts_per_page;
 $visible_posts = array_slice($filtered_posts, $start, $posts_per_page);
-
-// ---- 3. リンク先を作る ----
-
-/**
- * ブログ一覧の URL を作る
- * 例：blog_list_url('料理', 2) → 'blog.php?category=（URL 用に変えた「料理」）&page=2'
- */
-function blog_list_url($category, $page = 1)
-{
-    $params = [];
-
-    if ($category !== '') {
-        $params['category'] = $category;
-    }
-    if ($page > 1) {
-        $params['page'] = $page; // 1ページ目には ?page= を付けない
-    }
-
-    // http_build_query()：日本語などを、URL で使える形に変えてつなげる
-    return $params ? 'blog.php?' . http_build_query($params) : 'blog.php';
-}
 
 include __DIR__ . '/includes/header.php';
 
@@ -93,11 +69,11 @@ include __DIR__ . '/includes/breadcrumb.php';
   <nav class="blog-list__categories" aria-label="ブログのカテゴリー">
     <ul class="blog-list__category-list">
       <li>
-        <a class="blog-list__category" href="<?php echo h(blog_list_url('')); ?>"<?php echo $current_category === '' ? ' aria-current="true"' : ''; ?>>ALL</a>
+        <a class="blog-list__category" href="<?php echo h(page_url('blog.php')); ?>"<?php echo $current_category === '' ? ' aria-current="true"' : ''; ?>>ALL</a>
       </li>
       <?php foreach ($categories as $category) : ?>
         <li>
-          <a class="blog-list__category" href="<?php echo h(blog_list_url($category)); ?>"<?php echo $category === $current_category ? ' aria-current="true"' : ''; ?>><?php echo h($category); ?></a>
+          <a class="blog-list__category" href="<?php echo h(page_url('blog.php', ['category' => $category])); ?>"<?php echo $category === $current_category ? ' aria-current="true"' : ''; ?>><?php echo h($category); ?></a>
         </li>
       <?php endforeach; ?>
     </ul>
@@ -115,18 +91,12 @@ include __DIR__ . '/includes/breadcrumb.php';
     ?>
   </div>
 
-  <!-- ページ送り（ページが2つ以上あるときだけ出す） -->
-  <?php if ($total_pages > 1) : ?>
-    <nav class="pagination" aria-label="ページ送り">
-      <ul class="pagination__list">
-        <?php for ($page = 1; $page <= $total_pages; $page++) : ?>
-          <li>
-            <a class="pagination__link" href="<?php echo h(blog_list_url($current_category, $page)); ?>" aria-label="<?php echo h($page); ?>ページ目"<?php echo $page === $current_page_number ? ' aria-current="page"' : ''; ?>><?php echo h($page); ?></a>
-          </li>
-        <?php endfor; ?>
-      </ul>
-    </nav>
-  <?php endif; ?>
+  <!-- ページ送り（部品は includes/parts/pagination.php。ページが2つ以上あるときだけ出る） -->
+  <?php
+  $pagination_file   = 'blog.php';
+  $pagination_params = ['category' => $current_category]; // ページを送っても、カテゴリーを残す
+  include __DIR__ . '/includes/parts/pagination.php';
+  ?>
 
 </div>
 

@@ -36,6 +36,7 @@
    32. 記事の本文（目次・見出し・太字・マーカー・表）
    33. 人気記事（ブログ詳細）
    34. こんな記事も読まれています（ブログ詳細）
+   35. お知らせ一覧のページ
 
    画面の幅の切り替え（スマホから先に書く）
    ・768px 以上  ：文字とフッターを PC 用にする
@@ -340,6 +341,12 @@
   --space-related-top-sp:   50px;  /* スマホ：人気記事との間（仮） */
   --space-related-title-sp: 24px;  /* スマホ：見出しとカードの間 */
   --space-related-card-sp:  24px;  /* スマホ：カードとカードの間 */
+
+  /* お知らせ一覧のページのすき間。PC はスクショから計算、スマホはブログ一覧に合わせる */
+  --space-news-page-top:         10px;  /* 見出しと一覧の間に足す分 */
+  --space-news-page-pagination:  60px;  /* PC：一覧とページ送りの間 */
+  --space-news-page-pagination-sp: 40px;  /* スマホ：一覧とページ送りの間（仮） */
+  --space-news-page-bottom-sp:     50px;  /* スマホ：ページの一番下の余白（仮） */
 
   /* スマホのすき間（仮） */
   --space-side-sp: 20px;  /* ページの左右の余白（スクショから計算） */
@@ -3114,5 +3121,35 @@ body.is-menu-open {
 @media (min-width: 1360px) {
   .related-posts {
     margin: var(--space-related-top) 0 0;
+  }
+}
+
+
+/* ==============================
+   35. お知らせ一覧のページ
+   お知らせの行は「16」、見出しは「17」、ページ送りは「21」の共通の部品にある
+   （行の見た目は TOP と同じなので、ここでは上書きしない）
+   ============================== */
+.news-page {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: 0 var(--space-side-sp) var(--space-news-page-bottom-sp);
+}
+
+.news-page .news-list {
+  margin-top: var(--space-news-page-top);
+}
+
+.news-page .pagination {
+  margin-top: var(--space-news-page-pagination-sp);
+}
+
+@media (min-width: 1360px) {
+  .news-page {
+    padding: 0 var(--space-side) var(--space-section);
+  }
+
+  .news-page .pagination {
+    margin-top: var(--space-news-page-pagination);
   }
 }
