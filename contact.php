@@ -24,6 +24,13 @@ $values = $_SESSION['contact_values'] ?? array_fill_keys(array_keys($contact_lab
 $errors = $_SESSION['contact_errors'] ?? [];
 unset($_SESSION['contact_errors']);
 
+// 「もう一度入力してください」の印：トークンが合わずに戻ってきたときだけ付いている。これも1回出したら消す
+$is_retry = !empty($_SESSION['contact_retry']);
+unset($_SESSION['contact_retry']);
+
+// 前の予約の「完了した」という印を消す（ここから、新しい予約が始まるため）
+unset($_SESSION['contact_done']);
+
 include __DIR__ . '/includes/header.php';
 
 // パンくず：トップ ＞ ご予約
@@ -42,6 +49,10 @@ include __DIR__ . '/includes/breadcrumb.php';
   <p class="contact__lead">「楽園雅苑 - 桜庭温泉の隠れ家 -」へのご予約、心よりお待ちしております。お手数をおかけいたしますが、以下のフォームに必要事項をご記入の上、ご送信ください。</p>
 
   <hr class="contact__line">
+
+  <?php if ($is_retry) : // Figma にない文（仮） ?>
+    <p class="contact__retry" role="alert">お手数ですが、もう一度入力してください。</p>
+  <?php endif; ?>
 
   <?php if ($errors) : // 目で見る人には赤い欄で分かるので、読み上げソフトにだけ伝える ?>
     <p class="visually-hidden" role="alert">入力内容に誤りがあります。エラーの欄をご確認ください。</p>

@@ -10,6 +10,7 @@
 // 3. is_valid_csrf_token()     ：送られてきたトークンが合っているか確かめる
 // 4. clean_contact_values()    ：送られてきた値を整える
 // 5. check_contact_values()    ：値をチェックして、エラーの文を返す
+// 6. finish_contact()          ：送信が終わったあと、セッションを片付ける
 //
 // セッション：サーバーが、見ている人ごとに値を預かる場所。$_SESSION に入れると、次の画面でも使える
 // ==============================
@@ -195,4 +196,21 @@ function check_contact_values($values, $select_options)
     }
 
     return $errors;
+}
+
+/**
+ * 6. 送信が終わったあと、セッションを片付ける（thanks.php で使う）
+ * ・入力した値・エラー・トークンを消す（同じ予約が2回送られないようにする。名前や住所も残さない）
+ * ・「完了した」という印だけを残す（完了の画面を、読み込み直しても出せるようにする）
+ * ※ 印は、次に contact.php を開いたときに消す
+ */
+function finish_contact()
+{
+    unset(
+        $_SESSION['contact_values'],
+        $_SESSION['contact_errors'],
+        $_SESSION['csrf_token']
+    );
+
+    $_SESSION['contact_done'] = true;
 }

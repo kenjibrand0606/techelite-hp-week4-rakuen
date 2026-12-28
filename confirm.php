@@ -10,23 +10,17 @@
 // 3. GET で開いたときに、確認の画面を出す
 // ==============================
 
-// 項目名（$contact_labels）・選ぶ欄の中身・チェックの関数を読み込む
+// 項目名（$contact_labels）・選ぶ欄の中身（$select_options など）・チェックの関数を読み込む
 require_once __DIR__ . '/includes/contact-data.php';
 require_once __DIR__ . '/includes/contact-check.php';
 start_contact_session();
-
-// チェックで使う、選ぶ欄の中身
-$select_options = [
-    'plan'     => $plan_options,
-    'adults'   => $adult_options,
-    'children' => $child_options,
-];
 
 // ---- 1. contact.php から届いたとき（POST） ----
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // トークンが合わないときは、値を受け取らずに、入力の画面へ戻す
     if (!is_valid_csrf_token()) {
+        $_SESSION['contact_retry'] = true; // 「もう一度入力してください」と出すための印
         header('Location: contact.php', true, 303);
         exit; // ここで終わりにする（書き忘れると、下の処理も動いてしまう）
     }

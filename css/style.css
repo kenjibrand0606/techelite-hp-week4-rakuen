@@ -40,6 +40,7 @@
    36. 共通のフォームの部品（欄と、丸いボタン）
    37. ご予約のページ
    38. ご予約の確認のページ
+   39. ご予約の送信完了のページ
 
    画面の幅の切り替え（スマホから先に書く）
    ・768px 以上  ：文字とフッターを PC 用にする
@@ -371,6 +372,7 @@
   --space-contact-line-sp:        40px;  /* スマホ：区切り線の上下 */
   --space-contact-button-sp:      26px;  /* スマホ：下の説明文とボタンの間 */
   --space-contact-bottom-sp:      50px;  /* スマホ：ページの一番下の余白 */
+  --space-contact-retry:          30px;  /* 「もう一度入力してください」とフォームの間（仮） */
 
   /* ご予約の確認のページのすき間。スクショから計算 */
   --space-confirm-top:       10px;  /* PC：見出しと上の線の間に足す分 */
@@ -384,6 +386,14 @@
   --space-confirm-note-sp:   40px;  /* スマホ：下の線と文の間 */
   --space-confirm-button-sp: 28px;  /* スマホ：文とボタンの間 */
   --space-confirm-bottom-sp: 50px;  /* スマホ：ページの一番下の余白 */
+
+  /* ご予約の送信完了のページのすき間。スクショから計算 */
+  --space-thanks-top:         10px;  /* 見出しと文の間に足す分 */
+  --space-thanks-text:        34px;  /* PC：1つ目と2つ目の段落の間 */
+  --space-thanks-last:        80px;  /* PC：2つ目と3つ目の段落の間 */
+  --space-thanks-text-sp:     32px;  /* スマホ：1つ目と2つ目の段落の間 */
+  --space-thanks-last-sp:     42px;  /* スマホ：2つ目と3つ目の段落の間 */
+  --space-thanks-bottom-sp:   50px;  /* スマホ：ページの一番下の余白 */
 
   /* スマホのすき間（仮） */
   --space-side-sp: 20px;  /* ページの左右の余白（スクショから計算） */
@@ -3497,6 +3507,17 @@ body.is-menu-open {
   border-top: 1px solid var(--color-border);
 }
 
+/* 「もう一度入力してください」（Figma にない文（仮）） */
+.contact__retry {
+  max-width: 900px;
+  margin: 0 auto var(--space-contact-retry);
+  color: var(--color-required);
+  font-size: 16px;
+  line-height: 28px;
+  letter-spacing: 0.1em;
+  text-wrap: balance; /* 最後の行に1文字だけ残らないようにする */
+}
+
 /* 下の説明文 */
 .contact__note {
   max-width: 900px;
@@ -3637,5 +3658,71 @@ body.is-menu-open {
 
   .confirm__note {
     margin: var(--space-confirm-note) 0 var(--space-confirm-button);
+  }
+}
+
+
+/* ==============================
+   39. ご予約の送信完了のページ
+   見出しは「17」の共通の部品にある
+   ============================== */
+.thanks {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: 0 var(--space-side-sp) var(--space-thanks-bottom-sp);
+}
+
+.thanks__text {
+  margin-top: var(--space-thanks-top);
+  font-size: 16px;
+  line-height: 32px;
+  letter-spacing: 0.3em;
+}
+
+.thanks__text + .thanks__text {
+  margin-top: var(--space-thanks-text-sp);
+}
+
+/* 最後の段落の上だけ、広く空ける（上の指定より強くするために、同じ形で書く） */
+.thanks__text + .thanks__text:last-child {
+  margin-top: var(--space-thanks-last-sp);
+}
+
+/* PC だけの改行：スマホでは消して、文をつなげる */
+.thanks__br {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .thanks__text {
+    font-size: 18px;
+    line-height: 34px;
+    text-align: center;
+    text-wrap: balance; /* 1行に入りきらないとき、最後の行に1文字だけ残らないようにする */
+  }
+
+  .thanks__text + .thanks__text {
+    margin-top: var(--space-thanks-text);
+  }
+
+  .thanks__text + .thanks__text:last-child {
+    margin-top: var(--space-thanks-last);
+  }
+
+  .thanks__br {
+    display: inline;
+  }
+}
+
+@media (min-width: 1360px) {
+  .thanks {
+    padding: 0 var(--space-side) var(--space-section);
+  }
+
+  /* 1360〜1439px では、文の幅が 1200px より少しせまくなり、改行が Figma とずれる。
+     足りない分だけ左右に広げて、いつも 1200px にする（1440px 以上では 0 になる） */
+  .thanks__text {
+    margin-right: min(0px, (100% - var(--content-width)) / 2);
+    margin-left: min(0px, (100% - var(--content-width)) / 2);
   }
 }

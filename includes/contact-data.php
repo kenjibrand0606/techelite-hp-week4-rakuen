@@ -1,6 +1,6 @@
 <?php
 // ==============================
-// ご予約のフォームのデータ（入力の画面と、確認の画面で使う）
+// ご予約のフォームのデータ（contact.php・confirm.php・thanks.php で使う）
 //
 // 使い方：
 //   require_once __DIR__ . '/includes/contact-data.php';
@@ -54,4 +54,12 @@ $child_options = [
     3 => '3名',
     4 => '4名',
     5 => '5名',
+];
+
+// ---- 3. 選ぶ欄のまとめ ----
+// 選択肢にある値かどうかを、check_contact_values() で確かめるときに使う（confirm.php と thanks.php）
+$select_options = [
+    'plan'     => $plan_options,
+    'adults'   => $adult_options,
+    'children' => $child_options,
 ];
