@@ -9,9 +9,9 @@ $page_description = '楽園雅苑の運営会社のご案内です。'; // （�
 
 include __DIR__ . '/includes/header.php';
 
-// パンくず：TOP ＞ 運営会社
+// パンくず：トップ ＞ 運営会社
 $breadcrumbs = [
-    ['label' => 'TOP',      'url' => 'index.php'],
+    ['label' => 'トップ',   'url' => 'index.php'],
     ['label' => '運営会社', 'url' => ''], // 最後（今のページ）は空にする
 ];
 include __DIR__ . '/includes/breadcrumb.php';
