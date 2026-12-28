@@ -2,6 +2,7 @@
 // ==============================
 // ご予約のページ（入力の画面）
 // 「送信する」を押すと、confirm.php へ送る
+// まちがいがあると、confirm.php からこの画面に戻ってくる（入力した値とエラーを出す）
 // ==============================
 
 // ページのタイトルと説明文（header.php で使う）
@@ -11,12 +12,17 @@ $page_description = '楽園雅苑のご予約のフォームです。宿泊プ�
 // 項目名（$contact_labels）と、選ぶ欄の中身（$plan_options など）を読み込む
 require_once __DIR__ . '/includes/contact-data.php';
 
-// 欄に入れておく値と、エラーの文
-// 今はどちらも空。次回、まちがいがあったときに、入力した値とエラーの文をここに入れる
-//   例：$values['email'] = 'abc';
-//   例：$errors['email'] = 'メールアドレスの形が正しくありません。';
-$values = array_fill_keys(array_keys($contact_labels), ''); // 全部の欄を空にする
-$errors = [];
+// セッションとトークンの関数を読み込んで、セッションを始める
+// ※ 画面に何かを出す前に始めるので、header.php より先に書く
+require_once __DIR__ . '/includes/contact-check.php';
+start_contact_session();
+
+// 欄に入れておく値：前に入力した値がセッションにあれば使い、なければ空にする
+$values = $_SESSION['contact_values'] ?? array_fill_keys(array_keys($contact_labels), '');
+
+// エラーの文：1回出したら、セッションから消す（読み込み直すと、エラーが消えるようにする）
+$errors = $_SESSION['contact_errors'] ?? [];
+unset($_SESSION['contact_errors']);
 
 include __DIR__ . '/includes/header.php';
 
@@ -37,8 +43,16 @@ include __DIR__ . '/includes/breadcrumb.php';
 
   <hr class="contact__line">
 
+  <?php if ($errors) : // 目で見る人には赤い欄で分かるので、読み上げソフトにだけ伝える ?>
+    <p class="visually-hidden" role="alert">入力内容に誤りがあります。エラーの欄をご確認ください。</p>
+  <?php endif; ?>
+
   <!-- 入力欄の部品は includes/parts/form-input.php、選ぶ欄の部品は includes/parts/form-select.php -->
-  <form class="form" action="confirm.php" method="post">
+  <!-- novalidate：ブラウザのチェックを止める（confirm.php でまとめてチェックするため） -->
+  <form class="form" action="confirm.php" method="post" novalidate>
+    <!-- トークン（合い言葉）：この画面から送られたことを、confirm.php で確かめる -->
+    <input type="hidden" name="csrf_token" value="<?php echo h(get_csrf_token()); ?>">
+
     <div class="form__body">
 
       <?php

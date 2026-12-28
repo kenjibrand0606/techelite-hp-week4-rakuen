@@ -39,6 +39,7 @@
    35. お知らせ一覧のページ
    36. 共通のフォームの部品（欄と、丸いボタン）
    37. ご予約のページ
+   38. ご予約の確認のページ
 
    画面の幅の切り替え（スマホから先に書く）
    ・768px 以上  ：文字とフッターを PC 用にする
@@ -370,6 +371,19 @@
   --space-contact-line-sp:        40px;  /* スマホ：区切り線の上下 */
   --space-contact-button-sp:      26px;  /* スマホ：下の説明文とボタンの間 */
   --space-contact-bottom-sp:      50px;  /* スマホ：ページの一番下の余白 */
+
+  /* ご予約の確認のページのすき間。スクショから計算 */
+  --space-confirm-top:       10px;  /* PC：見出しと上の線の間に足す分 */
+  --space-confirm-list:      70px;  /* PC：線と項目の間 */
+  --space-confirm-row:       3px;   /* PC：項目と項目の間 */
+  --space-confirm-note:      80px;  /* PC：下の線と文の間 */
+  --space-confirm-button:    40px;  /* PC：文とボタンの間 */
+  --space-confirm-back:      24px;  /* ボタンと「入力画面に戻る」の間（仮） */
+  --space-confirm-top-sp:    28px;  /* スマホ：見出しと上の線の間に足す分 */
+  --space-confirm-row-sp:    10px;  /* スマホ：1項目の内側の上下の余白 */
+  --space-confirm-note-sp:   40px;  /* スマホ：下の線と文の間 */
+  --space-confirm-button-sp: 28px;  /* スマホ：文とボタンの間 */
+  --space-confirm-bottom-sp: 50px;  /* スマホ：ページの一番下の余白 */
 
   /* スマホのすき間（仮） */
   --space-side-sp: 20px;  /* ページの左右の余白（スクショから計算） */
@@ -3316,7 +3330,14 @@ body.is-menu-open {
 .form__input[aria-invalid="true"],
 .form__select[aria-invalid="true"],
 .form__textarea[aria-invalid="true"] {
-  border-color: var(--color-required);
+  border: 2px solid var(--color-required); /* 太さは（仮） */
+}
+
+/* 空の欄の中に出すエラーの文（placeholder） */
+.form__input[aria-invalid="true"]::placeholder {
+  color: var(--color-required);
+  letter-spacing: 0.3em;
+  opacity: 1; /* Firefox がうすくするのをやめる */
 }
 
 .form__error {
@@ -3510,5 +3531,111 @@ body.is-menu-open {
   /* 下の説明文の上だけ、少しせまい */
   .form .contact__line {
     margin-bottom: var(--space-contact-note);
+  }
+}
+
+
+/* ==============================
+   38. ご予約の確認のページ
+   見出しは「17」、丸いボタンは「36」の共通の部品にある
+   ・767px まで ：項目名の下に値を置き、項目ごとに線を引く
+   ・768px 以上 ：左に項目名、右に値を置き、線は一番上と一番下だけにする
+   ============================== */
+.confirm {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: 0 var(--space-side-sp) var(--space-confirm-bottom-sp);
+}
+
+.confirm__list {
+  margin-top: var(--space-confirm-top-sp);
+  border-top: 1px solid var(--color-border);
+  font-size: 16px;
+  line-height: 32px;
+  letter-spacing: 0.3em;
+}
+
+.confirm__row {
+  padding: var(--space-confirm-row-sp) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.confirm__value {
+  overflow-wrap: anywhere; /* 長いメールアドレスが、はみ出さないようにする */
+}
+
+.confirm__note {
+  margin: var(--space-confirm-note-sp) 0 var(--space-confirm-button-sp);
+  font-size: 14px;
+  line-height: 30px;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+/* 「入力画面に戻る」（Figma にないリンク（仮）） */
+.confirm__back {
+  display: block;
+  width: fit-content; /* 文字の所だけを押せるようにする */
+  margin: var(--space-confirm-back) auto 0;
+  font-size: 14px;
+  line-height: 30px;
+  letter-spacing: 0.3em;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* マウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .confirm__back:hover {
+    text-decoration: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .confirm__list {
+    padding: var(--space-confirm-list) 0;
+    border-bottom: 1px solid var(--color-border);
+    line-height: 34px;
+  }
+
+  /* 項目名の列は、入力の画面のフォームと同じ幅にする */
+  .confirm__row {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .confirm__row + .confirm__row {
+    margin-top: var(--space-confirm-row);
+  }
+
+  .confirm__name {
+    font-size: 18px;
+  }
+
+  .confirm__note {
+    font-size: 16px;
+    line-height: 32px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .confirm {
+    padding: 0 var(--space-side) var(--space-section);
+  }
+
+  .confirm__list {
+    margin-top: var(--space-confirm-top);
+  }
+
+  .confirm__row {
+    grid-template-columns: 330px minmax(0, 1fr);
+  }
+
+  .confirm__note {
+    margin: var(--space-confirm-note) 0 var(--space-confirm-button);
   }
 }
