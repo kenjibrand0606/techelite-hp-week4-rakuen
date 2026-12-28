@@ -22,14 +22,16 @@
    18. 共通の線つきの見出し（h2）
    19. 共通の小見出し（h3）
    20. 共通の項目の表（左に項目名、右に中身）
-   21. お部屋（TOP）
-   22. プラン（TOP）
-   23. 四季（TOP）
-   24. アクセス（TOP）
-   25. ブログ（TOP）
-   26. お知らせ（TOP）
-   27. サービスのページ
-   28. 運営会社情報のページ
+   21. 共通のページ送り
+   22. お部屋（TOP）
+   23. プラン（TOP）
+   24. 四季（TOP）
+   25. アクセス（TOP）
+   26. ブログ（TOP）
+   27. お知らせ（TOP）
+   28. サービスのページ
+   29. 運営会社情報のページ
+   30. ブログ一覧のページ
 
    画面の幅の切り替え（スマホから先に書く）
    ・768px 以上  ：文字とフッターを PC 用にする
@@ -73,6 +75,7 @@
   --color-bg-beige: #F9F4E2;            /* ベージュの背景（プランのカード・四季のセクション） */
   --color-line:    #C9C9C9;             /* カードの中の区切り線 */
   --color-link:    #00C2FF;             /* 表の中のリンク。Figma の色。コントラストが低いのでメンターに確認中 */
+  --color-page:    #B5B5B5;             /* ページ送りの、ほかのページの数字。Figma の色。コントラストが低いのでメンターに確認中 */
   --color-washi:   rgba(255, 255, 255, 0.6);  /* 和紙に重ねる白（60% 重ねて、和紙を 40% の濃さに見せる） */
 
   /* ヘッダーのすき間（PC） */
@@ -173,6 +176,9 @@
   --space-info-row-sp:  12px;  /* スマホ：1行の内側の上下の余白 */
   --space-info-name-sp: 6px;   /* スマホ：項目名と中身の間 */
 
+  /* 共通のページ送りのすき間。スクショから計算 */
+  --space-pagination: 8px;  /* 数字と数字の間 */
+
   /* お部屋のすき間。スクショから計算 */
   --space-room-card:         40px;   /* PC：カードの内側の余白 */
   --space-room-card-title:   24px;   /* PC：カードの見出しと説明文の間 */
@@ -254,6 +260,17 @@
   --space-about-table:     10px;  /* 見出しと表の間に足す分 */
   --space-about-row-sp:    10px;  /* スマホ：表の1行の内側の上下の余白 */
   --space-about-bottom-sp: 50px;  /* スマホ：ページの一番下の余白 */
+
+  /* ブログ一覧のページのすき間。スクショから計算 */
+  --space-blog-list-top:       8px;   /* 見出しとカテゴリーのボタンの間に足す分 */
+  --space-blog-list-category:  16px;  /* PC：カテゴリーのボタンの間 */
+  --space-blog-list-label:     14px;  /* PC：ボタンの文字の左右の余白 */
+  --space-blog-list-cards:     50px;  /* PC：ボタンと記事カードの間 */
+  --space-blog-list-page:      60px;  /* PC：記事カードとページ送りの間 */
+  --space-blog-list-category-sp: 8px;   /* スマホ：カテゴリーのボタンの間 */
+  --space-blog-list-cards-sp:    45px;  /* スマホ：ボタンと記事カードの間（仮） */
+  --space-blog-list-page-sp:     40px;  /* スマホ：記事カードとページ送りの間（仮） */
+  --space-blog-list-bottom-sp:   50px;  /* スマホ：ページの一番下の余白（仮） */
 
   /* スマホのすき間（仮） */
   --space-side-sp: 20px;  /* ページの左右の余白（スクショから計算） */
@@ -342,6 +359,18 @@ body.is-menu-open {
     line-height: 46px;
     letter-spacing: 0.3em;
   }
+}
+
+
+/* 画面には出さず、読み上げソフトにだけ伝える文字（見えない見出しなど）
+   display: none だと読み上げソフトにも伝わらないので、とても小さくして見えなくする */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 
@@ -1518,7 +1547,48 @@ body.is-menu-open {
 
 
 /* ==============================
-   21. お部屋（TOP）
+   21. 共通のページ送り
+   使い方：
+   <nav class="pagination" aria-label="ページ送り">
+     <ul class="pagination__list">
+       <li><a class="pagination__link" href="リンク先" aria-current="page">1</a></li>
+     </ul>
+   </nav>
+   ============================== */
+.pagination__list {
+  display: flex;
+  flex-wrap: wrap; /* ページが多いときは折り返す */
+  justify-content: center;
+  gap: var(--space-pagination);
+}
+
+.pagination__link {
+  display: block;
+  width: 32px;
+  color: var(--color-page);
+  font-size: 20px;
+  line-height: 32px; /* 幅と同じにして、正方形にする */
+  letter-spacing: 0;
+  text-align: center;
+  transition: color 0.3s;
+}
+
+/* 今のページ */
+.pagination__link[aria-current="page"] {
+  background-color: var(--color-text);
+  color: var(--color-white);
+}
+
+/* ほかのページにマウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .pagination__link:not([aria-current]):hover {
+    color: var(--color-text);
+  }
+}
+
+
+/* ==============================
+   22. お部屋（TOP）
    ============================== */
 
 /* 背景：和紙の画像の上に白を重ねて、うすくする（先に書いたほうが手前になる） */
@@ -1666,7 +1736,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   22. プラン（TOP）
+   23. プラン（TOP）
    ・1359px まで ：カードを縦に3枚並べる
    ・1360px 以上 ：カードを横に3枚並べる
    ============================== */
@@ -1779,7 +1849,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   23. 四季（TOP）
+   24. 四季（TOP）
    ============================== */
 .season {
   padding: var(--space-season-sp) 0; /* 写真を画面の端まで出すので、左右の余白は付けない */
@@ -1982,7 +2052,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   24. アクセス（TOP）
+   25. アクセス（TOP）
    ============================== */
 .access {
   padding: var(--space-access-sp) 0; /* 地図を画面の端まで広げるので、左右の余白は付けない */
@@ -2100,7 +2170,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   25. ブログ（TOP）
+   26. ブログ（TOP）
    カードの見た目は「15. 共通の記事カード」にある。ここでは並べ方だけを決める
    ============================== */
 .blog {
@@ -2142,7 +2212,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   26. お知らせ（TOP）
+   27. お知らせ（TOP）
    行の見た目は「16. 共通のお知らせの行」にある
    ============================== */
 .news__inner {
@@ -2167,7 +2237,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   27. サービスのページ
+   28. サービスのページ
    見出しと表の見た目は「17」〜「20」の共通の部品にある
    ============================== */
 .service {
@@ -2387,7 +2457,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   28. 運営会社情報のページ
+   29. 運営会社情報のページ
    見出しは「17」、表は「20」の共通の部品にある
    ============================== */
 .about {
@@ -2421,5 +2491,103 @@ body.is-menu-open {
 @media (min-width: 1360px) {
   .about {
     padding: 0 var(--space-side) var(--space-section);
+  }
+}
+
+
+/* ==============================
+   30. ブログ一覧のページ
+   カードは「15」、見出しは「17」、ページ送りは「21」の共通の部品にある
+   ============================== */
+.blog-list {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: 0 var(--space-side-sp) var(--space-blog-list-bottom-sp);
+}
+
+/* カテゴリーのボタン：スマホでは横に3つずつ、同じ幅で並べる */
+.blog-list__categories {
+  margin: var(--space-blog-list-top) 0 var(--space-blog-list-cards-sp);
+}
+
+.blog-list__category-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-blog-list-category-sp);
+}
+
+.blog-list__category {
+  display: block;
+  border: 1px solid var(--color-accent);
+  border-radius: 20px;
+  background-color: var(--color-bg);
+  color: var(--color-accent);
+  font-size: 16px;
+  line-height: 28px; /* 上下の線と合わせて、高さ 30px になる */
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-indent: 0.3em; /* 文字を真ん中にそろえる */
+  transition: opacity 0.3s;
+}
+
+/* 選んでいるカテゴリー */
+.blog-list__category[aria-current="true"] {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+/* マウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .blog-list__category:hover {
+    opacity: 0.7;
+  }
+}
+
+/* 記事カード：スマホでは縦に並べる */
+.blog-list__cards {
+  display: grid;
+  gap: var(--space-card);
+}
+
+/* このページだけ、カードの背景をうすいグレーにする（共通の部品は白のまま） */
+.blog-list .post-card {
+  background-color: var(--color-bg-gray);
+}
+
+.blog-list .pagination {
+  margin-top: var(--space-blog-list-page-sp);
+}
+
+@media (min-width: 768px) {
+  /* カテゴリーのボタン：文字の長さに合わせた幅で、左から並べる */
+  .blog-list__category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-blog-list-category);
+  }
+
+  .blog-list__category {
+    padding: 0 var(--space-blog-list-label);
+    font-size: 18px;
+    line-height: 38px; /* 上下の線と合わせて、高さ 40px になる */
+  }
+
+  /* 記事カード：横に3枚、同じ幅で並べる */
+  .blog-list__cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1360px) {
+  .blog-list {
+    padding: 0 var(--space-side) var(--space-section);
+  }
+
+  .blog-list__categories {
+    margin-bottom: var(--space-blog-list-cards);
+  }
+
+  .blog-list .pagination {
+    margin-top: var(--space-blog-list-page);
   }
 }
