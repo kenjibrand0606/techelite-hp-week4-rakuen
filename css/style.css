@@ -17,12 +17,14 @@
    13. 共通の右上の飾り（波・市松模様）
    14. 共通のボタン（白地に金の線と「→」）
    15. 共通の記事カード（TOP とブログ一覧で使う）
-   16. お部屋（TOP）
-   17. プラン（TOP）
-   18. 四季（TOP）
-   19. アクセス（TOP）
-   20. ブログ（TOP）
-   21. 動作確認用（あとで消す）
+   16. 共通のお知らせの行（TOP とお知らせ一覧で使う）
+   17. お部屋（TOP）
+   18. プラン（TOP）
+   19. 四季（TOP）
+   20. アクセス（TOP）
+   21. ブログ（TOP）
+   22. お知らせ（TOP）
+   23. 動作確認用（あとで消す）
 
    画面の幅の切り替え（スマホから先に書く）
    ・768px 以上  ：文字とフッターを PC 用にする
@@ -124,6 +126,15 @@
   --space-post-bottom-sp:   20px;  /* スマホ：カードの下の余白 */
   --space-post-category-sp: 12px;  /* スマホ：タイトルとカテゴリーの間 */
 
+  /* 共通のお知らせの行のすき間。スクショから計算 */
+  --space-news-item-top:       26px;  /* PC：線と日付の間 */
+  --space-news-item-bottom:    23px;  /* PC：タイトルと線の間 */
+  --space-news-item-date:      12px;  /* PC：日付とタイトルの間 */
+  --space-news-item-mark:      16px;  /* タイトルと丸の間（これより狭くしない） */
+  --space-news-item-top-sp:    18px;  /* スマホ：線と日付の間 */
+  --space-news-item-bottom-sp: 16px;  /* スマホ：タイトルと線の間 */
+  --space-news-item-date-sp:   6px;   /* スマホ：日付とタイトルの間 */
+
   /* お部屋のすき間。スクショから計算 */
   --space-room-card:         40px;   /* PC：カードの内側の余白 */
   --space-room-card-title:   24px;   /* PC：カードの見出しと説明文の間 */
@@ -175,6 +186,11 @@
   --space-blog-button:    60px;  /* PC：カードとボタンの間 */
   --space-blog-sp:        50px;  /* スマホ：セクションの上下の余白 */
   --space-blog-button-sp: 30px;  /* スマホ：カードとボタンの間 */
+
+  /* お知らせのすき間。スクショから計算 */
+  --space-news-button:    60px;  /* PC：一覧とボタンの間 */
+  --space-news-sp:        50px;  /* スマホ：セクションの上下の余白 */
+  --space-news-button-sp: 30px;  /* スマホ：一覧とボタンの間 */
 
   /* スマホのすき間（仮） */
   --space-side-sp: 20px;  /* ページの左右の余白（スクショから計算） */
@@ -1031,7 +1047,7 @@ body.is-menu-open {
 }
 
 /* とても小さいスマホ：文字が「→」に近づきすぎないように、少し小さくする */
-@media (max-width: 339px) {
+@media (max-width: 359px) {
   .link-button {
     font-size: 14px;
   }
@@ -1139,7 +1155,111 @@ body.is-menu-open {
 
 
 /* ==============================
-   16. お部屋（TOP）
+   16. 共通のお知らせの行（TOP とお知らせ一覧で使う）
+   HTML は includes/parts/news-item.php にある
+   ============================== */
+
+/* 一番上の区切り線 */
+.news-list {
+  border-top: 1px solid var(--color-border);
+}
+
+/* 各行の下の区切り線 */
+.news-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* 行全体がリンク。右側は、丸（24px）とすき間の分だけ空けておく */
+.news-item__link {
+  position: relative; /* 丸と「＞」を置く基準にする */
+  display: block;
+  padding-top: var(--space-news-item-top-sp);
+  padding-right: calc(24px + var(--space-news-item-mark));
+  padding-bottom: var(--space-news-item-bottom-sp);
+  transition: opacity 0.3s;
+}
+
+/* マウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .news-item__link:hover {
+    opacity: 0.7;
+  }
+}
+
+/* 右の金色の丸：行の右端の、上下の真ん中に置く */
+.news-item__link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  transform: translateY(-50%);
+}
+
+/* 丸の中の「＞」：四角の上と右だけに線を引き、45度回して作る。
+   scaleX は、Figma の形に合わせて横に伸ばす指定 */
+.news-item__link::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 12.5px;
+  z-index: 1; /* 丸より手前に出す */
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid var(--color-white);
+  border-right: 1px solid var(--color-white);
+  transform: translateY(-50%) scaleX(1.64) rotate(45deg);
+}
+
+.news-item__date {
+  display: block;
+  margin-bottom: var(--space-news-item-date-sp);
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.3em;
+}
+
+.news-item__title {
+  font-size: 14px;
+  line-height: 26px;
+  letter-spacing: 0.3em;
+}
+
+@media (min-width: 768px) {
+  .news-item__link {
+    padding-top: var(--space-news-item-top);
+    padding-right: calc(40px + var(--space-news-item-mark)); /* 丸（40px）とすき間の分 */
+    padding-bottom: var(--space-news-item-bottom);
+  }
+
+  .news-item__link::after {
+    width: 40px;
+    height: 40px;
+  }
+
+  .news-item__link::before {
+    right: 21px;
+    width: 11px;
+    height: 11px;
+  }
+
+  .news-item__date {
+    margin-bottom: var(--space-news-item-date);
+    font-size: 14px;
+  }
+
+  .news-item__title {
+    font-size: 16px;
+    line-height: 28px;
+  }
+}
+
+
+/* ==============================
+   17. お部屋（TOP）
    ============================== */
 
 /* 背景：和紙の画像の上に白を重ねて、うすくする（先に書いたほうが手前になる） */
@@ -1287,7 +1407,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   17. プラン（TOP）
+   18. プラン（TOP）
    ・1359px まで ：カードを縦に3枚並べる
    ・1360px 以上 ：カードを横に3枚並べる
    ============================== */
@@ -1400,7 +1520,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   18. 四季（TOP）
+   19. 四季（TOP）
    ============================== */
 .season {
   padding: var(--space-season-sp) 0; /* 写真を画面の端まで出すので、左右の余白は付けない */
@@ -1603,7 +1723,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   19. アクセス（TOP）
+   20. アクセス（TOP）
    ============================== */
 .access {
   padding: var(--space-access-sp) 0; /* 地図を画面の端まで広げるので、左右の余白は付けない */
@@ -1721,7 +1841,7 @@ body.is-menu-open {
 
 
 /* ==============================
-   20. ブログ（TOP）
+   21. ブログ（TOP）
    カードの見た目は「15. 共通の記事カード」にある。ここでは並べ方だけを決める
    ============================== */
 .blog {
@@ -1763,7 +1883,32 @@ body.is-menu-open {
 
 
 /* ==============================
-   21. 動作確認用（本物のページを作るときに消す）
+   22. お知らせ（TOP）
+   行の見た目は「16. 共通のお知らせの行」にある
+   ============================== */
+.news__inner {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: var(--space-news-sp) var(--space-side-sp);
+}
+
+.news__button {
+  margin-top: var(--space-news-button-sp);
+}
+
+@media (min-width: 1360px) {
+  .news__inner {
+    padding: var(--space-section) var(--space-side);
+  }
+
+  .news__button {
+    margin-top: var(--space-news-button);
+  }
+}
+
+
+/* ==============================
+   23. 動作確認用（本物のページを作るときに消す）
    ============================== */
 
 /* 下層ページの中身の代わり */

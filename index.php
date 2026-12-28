@@ -278,4 +278,40 @@ require_once __DIR__ . '/includes/posts.php';
   </div>
 </section>
 
+<?php
+// お知らせのデータ（$news_list）を読み込む
+require_once __DIR__ . '/includes/news-data.php';
+?>
+
+<!-- お知らせ（新しいものを3件だけ出す） -->
+<section class="news">
+  <div class="news__inner">
+
+    <!-- 共通の見出し -->
+    <h2 class="section-title">
+      <span class="section-title__ja">お知らせ</span>
+      <span class="section-title__en" lang="en">news</span>
+    </h2>
+
+    <!-- お知らせの一覧（1件分の部品は includes/parts/news-item.php） -->
+    <ul class="news-list">
+      <?php
+      // array_slice($news_list, 0, 3)：配列の最初から3件だけを取り出す
+      foreach (array_slice($news_list, 0, 3) as $news) {
+          include __DIR__ . '/includes/parts/news-item.php';
+      }
+      ?>
+    </ul>
+
+    <!-- 共通のボタン -->
+    <div class="news__button">
+      <a class="link-button" href="news.php">
+        お知らせ一覧はこちら
+        <img class="link-button__arrow" src="images/arrow-gold.png" alt="" width="22" height="7" loading="lazy">
+      </a>
+    </div>
+
+  </div>
+</section>
+
 <?php include __DIR__ . '/includes/footer.php'; ?>
