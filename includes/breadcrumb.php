@@ -9,6 +9,7 @@
 //   ];
 //   include __DIR__ . '/includes/breadcrumb.php';
 //
+// ※ 途中の項目も、url を空にすると、リンクにしないで文字だけを出す（例：送信のあとの「予約内容の確認」）
 // ※ 区切りの「＞」は css/style.css で付ける
 // ==============================
 
@@ -24,6 +25,8 @@ if (!empty($breadcrumbs)) :
       <li class="breadcrumb__item">
         <?php if ($index === $last_index) : // 最後（今のページ）はリンクにしない ?>
           <span class="breadcrumb__current" aria-current="page"><?php echo h($breadcrumb['label']); ?></span>
+        <?php elseif ($breadcrumb['url'] === '') : // 途中の項目で url が空なら、文字だけを出す ?>
+          <span class="breadcrumb__text"><?php echo h($breadcrumb['label']); ?></span>
         <?php else : ?>
           <a class="breadcrumb__link" href="<?php echo h($breadcrumb['url']); ?>"><?php echo h($breadcrumb['label']); ?></a>
         <?php endif; ?>

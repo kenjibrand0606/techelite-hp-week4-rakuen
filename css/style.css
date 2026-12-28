@@ -37,6 +37,10 @@
    33. 人気記事（ブログ詳細）
    34. こんな記事も読まれています（ブログ詳細）
    35. お知らせ一覧のページ
+   36. 共通のフォームの部品（欄と、丸いボタン）
+   37. ご予約のページ
+   38. ご予約の確認のページ
+   39. ご予約の送信完了のページ
 
    画面の幅の切り替え（スマホから先に書く）
    ・768px 以上  ：文字とフッターを PC 用にする
@@ -83,6 +87,8 @@
   --color-page:    #B5B5B5;             /* ページ送りの、ほかのページの数字。Figma の色。コントラストが低いのでメンターに確認中 */
   --color-marker:  #FFE86D;             /* 記事の本文の、黄色いマーカー */
   --color-image:   #D9D9D9;             /* 人気記事の写真が、読み込まれるまでの背景 */
+  --color-required: #D93A3A;            /* フォームの必須の「＊」と、エラー（仮） */
+  --color-placeholder: #B5B5B5;         /* 選ぶ欄の「選択してください」（仮） */
   --color-washi:   rgba(255, 255, 255, 0.6);  /* 和紙に重ねる白（60% 重ねて、和紙を 40% の濃さに見せる） */
 
   /* ヘッダーのすき間（PC） */
@@ -347,6 +353,47 @@
   --space-news-page-pagination:  60px;  /* PC：一覧とページ送りの間 */
   --space-news-page-pagination-sp: 40px;  /* スマホ：一覧とページ送りの間（仮） */
   --space-news-page-bottom-sp:     50px;  /* スマホ：ページの一番下の余白（仮） */
+
+  /* 共通のフォームの部品のすき間。スクショから計算 */
+  --space-form-row:          20px;  /* 行と行の間 */
+  --space-form-side:         20px;  /* 欄の内側の左右の余白 */
+  --space-form-textarea:     14px;  /* 広い欄（textarea）の内側の上下の余白 */
+  --space-form-error:        4px;   /* 欄とエラーの文の間（仮） */
+  --space-form-label-sp:     9px;   /* スマホ：項目名と欄の間 */
+  --space-form-legend-sp:    8px;   /* スマホ：「ご住所」と「郵便番号」の間 */
+  --space-form-sub-row-sp:   12px;  /* スマホ：住所の行と行の間 */
+  --space-form-sub-label-sp: 5px;   /* スマホ：住所の小さい項目名と欄の間 */
+
+  /* ご予約のページのすき間。スクショから計算 */
+  --space-contact-top:            10px;  /* 見出しと上の説明文の間に足す分 */
+  --space-contact-line:           80px;  /* PC：区切り線の上下 */
+  --space-contact-note:           60px;  /* PC：下の区切り線と説明文の間 */
+  --space-contact-button:         40px;  /* PC：下の説明文とボタンの間 */
+  --space-contact-line-sp:        40px;  /* スマホ：区切り線の上下 */
+  --space-contact-button-sp:      26px;  /* スマホ：下の説明文とボタンの間 */
+  --space-contact-bottom-sp:      50px;  /* スマホ：ページの一番下の余白 */
+  --space-contact-retry:          30px;  /* 「もう一度入力してください」とフォームの間（仮） */
+
+  /* ご予約の確認のページのすき間。スクショから計算 */
+  --space-confirm-top:       10px;  /* PC：見出しと上の線の間に足す分 */
+  --space-confirm-list:      70px;  /* PC：線と項目の間 */
+  --space-confirm-row:       3px;   /* PC：項目と項目の間 */
+  --space-confirm-note:      80px;  /* PC：下の線と文の間 */
+  --space-confirm-button:    40px;  /* PC：文とボタンの間 */
+  --space-confirm-back:      24px;  /* ボタンと「入力画面に戻る」の間（仮） */
+  --space-confirm-top-sp:    28px;  /* スマホ：見出しと上の線の間に足す分 */
+  --space-confirm-row-sp:    10px;  /* スマホ：1項目の内側の上下の余白 */
+  --space-confirm-note-sp:   40px;  /* スマホ：下の線と文の間 */
+  --space-confirm-button-sp: 28px;  /* スマホ：文とボタンの間 */
+  --space-confirm-bottom-sp: 50px;  /* スマホ：ページの一番下の余白 */
+
+  /* ご予約の送信完了のページのすき間。スクショから計算 */
+  --space-thanks-top:         10px;  /* 見出しと文の間に足す分 */
+  --space-thanks-text:        34px;  /* PC：1つ目と2つ目の段落の間 */
+  --space-thanks-last:        80px;  /* PC：2つ目と3つ目の段落の間 */
+  --space-thanks-text-sp:     32px;  /* スマホ：1つ目と2つ目の段落の間 */
+  --space-thanks-last-sp:     42px;  /* スマホ：2つ目と3つ目の段落の間 */
+  --space-thanks-bottom-sp:   50px;  /* スマホ：ページの一番下の余白 */
 
   /* スマホのすき間（仮） */
   --space-side-sp: 20px;  /* ページの左右の余白（スクショから計算） */
@@ -3151,5 +3198,531 @@ body.is-menu-open {
 
   .news-page .pagination {
     margin-top: var(--space-news-page-pagination);
+  }
+}
+
+
+/* ==============================
+   36. 共通のフォームの部品（欄と、丸いボタン）
+   HTML は includes/parts/form-input.php と form-select.php にある
+   ・767px まで ：項目名の下に欄を置く
+   ・768px 以上 ：左に項目名、右に欄を置く
+   ============================== */
+.form__body {
+  display: grid;
+  gap: var(--space-form-row);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* 項目名 */
+.form__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: var(--space-form-label-sp);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.3em;
+}
+
+/* 必須の「＊」 */
+.form__required {
+  color: var(--color-required);
+}
+
+/* 項目名に付ける小さい文字（12歳未満） */
+.form__label-note {
+  font-size: 14px;
+}
+
+/* 欄（入力欄・選ぶ欄・広い欄）の、同じところ */
+.form__input,
+.form__select,
+.form__textarea {
+  display: block;
+  width: 100%;
+  min-width: 0; /* せまい画面でも、はみ出さないようにする */
+  border: 1px solid var(--color-border);
+  border-radius: 4px; /* （仮） */
+  background-color: var(--color-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 16px; /* これより小さいと、iPhone で欄を押したときに画面が拡大される */
+  letter-spacing: 0.1em; /* 入力した文字が読みやすいように、せまくする（仮） */
+  -webkit-appearance: none; /* ブラウザが付ける見た目を消す */
+  appearance: none;
+}
+
+.form__input,
+.form__select {
+  height: 60px;
+  padding: 0 var(--space-form-side);
+}
+
+.form__textarea {
+  height: 310px;
+  padding: var(--space-form-textarea) var(--space-form-side);
+  line-height: 28px;
+  resize: vertical; /* 縦にだけ、広げられるようにする */
+}
+
+/* 今選んでいる欄（Figma にない動き（仮）） */
+.form__input:focus,
+.form__select:focus,
+.form__textarea:focus {
+  border-color: var(--color-accent);
+  outline: 1px solid var(--color-accent);
+}
+
+/* 右の「▼」を置く基準にする */
+.form__control--select,
+.form__control--date {
+  position: relative;
+}
+
+/* 選ぶ欄：右は「▼」の分も空ける */
+.form__select {
+  padding-right: calc(var(--space-form-side) * 2 + 10px);
+  letter-spacing: 0.3em;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+/* 「選択してください」（値が空）を選んでいる間だけ、うすいグレーにする */
+.form__select:has(option[value=""]:checked) {
+  color: var(--color-placeholder);
+}
+
+.form__select option {
+  color: var(--color-text);
+}
+
+/* 右の「▼」：四角を三角形に切り抜いて作る */
+.form__control--select::after,
+.form__control--date::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 4px);
+  right: var(--space-form-side);
+  width: 10px;
+  height: 8px;
+  background-color: var(--color-text);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  pointer-events: none; /* 「▼」の上を押しても、欄を押したことにする */
+}
+
+/* 日付の欄：カレンダーの印を透明にして、欄いっぱいに広げる（どこを押してもカレンダーが開く） */
+.form__input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* iPhone で、日付が真ん中に寄らないようにする */
+.form__input::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+/* Firefox はカレンダーの印を消せないので、「▼」のほうを消す（-moz- は Firefox の印） */
+@supports (-moz-appearance: none) {
+  .form__control--date::after {
+    content: none;
+  }
+}
+
+/* エラーがあるとき */
+.form__input[aria-invalid="true"],
+.form__select[aria-invalid="true"],
+.form__textarea[aria-invalid="true"] {
+  border: 2px solid var(--color-required); /* 太さは（仮） */
+}
+
+/* 空の欄の中に出すエラーの文（placeholder） */
+.form__input[aria-invalid="true"]::placeholder {
+  color: var(--color-required);
+  letter-spacing: 0.3em;
+  opacity: 1; /* Firefox がうすくするのをやめる */
+}
+
+.form__error {
+  margin-top: var(--space-form-error);
+  color: var(--color-required);
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0.1em;
+}
+
+/* 住所のまとまり（fieldset） */
+.form__group {
+  min-width: 0; /* fieldset は中身より小さくならないので、それをやめる */
+  border: none;
+}
+
+.form__legend {
+  margin-bottom: var(--space-form-legend-sp);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.3em;
+}
+
+.form__group-body {
+  display: grid;
+  gap: var(--space-form-sub-row-sp);
+}
+
+/* 住所の小さい項目名 */
+.form__row--sub .form__label {
+  margin-bottom: var(--space-form-sub-label-sp);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* 丸いボタン（金色）
+   使い方：<button class="round-button" type="submit">送信する</button> */
+.round-button {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto; /* 真ん中に置く */
+  border-radius: 30px;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-size: 16px;
+  line-height: 60px;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-indent: 0.3em; /* 文字を真ん中にそろえる */
+  transition: opacity 0.3s;
+}
+
+/* マウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .round-button:hover {
+    opacity: 0.8;
+  }
+}
+
+@media (min-width: 768px) {
+  /* 左に項目名、右に欄（項目名の列は、タブレットでは少しせまくする（仮）） */
+  .form__row {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .form__label {
+    align-content: center; /* 欄の高さの、上下の真ん中にそろえる */
+    min-height: 60px;
+    margin-bottom: 0;
+    font-size: 18px;
+  }
+
+  /* 小さい文字は、項目名の下に置く */
+  .form__label-note {
+    width: 100%;
+    line-height: 20px;
+  }
+
+  .form__textarea {
+    height: 270px;
+  }
+
+  /* 住所：「ご住所」を左に置き、4つの欄を右に寄せる */
+  .form__group {
+    position: relative; /* 「ご住所」を置く基準にする */
+    padding-left: 260px;
+  }
+
+  .form__legend {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin-bottom: 0;
+    font-size: 18px;
+    line-height: 60px;
+  }
+
+  .form__group-body {
+    gap: var(--space-form-row);
+  }
+
+  .form__row--sub {
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+
+  .form__row--sub .form__label {
+    margin-bottom: 0;
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .round-button {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .form__row {
+    grid-template-columns: 330px minmax(0, 1fr);
+  }
+
+  .form__row--sub {
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+
+  .form__group {
+    padding-left: 330px;
+  }
+}
+
+
+/* ==============================
+   37. ご予約のページ
+   見出しは「17」、フォームの欄とボタンは「36」の共通の部品にある
+   ============================== */
+.contact {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: 0 var(--space-side-sp) var(--space-contact-bottom-sp);
+}
+
+/* 上の説明文 */
+.contact__lead {
+  margin-top: var(--space-contact-top);
+  font-size: 16px;
+  line-height: 32px;
+  letter-spacing: 0.3em;
+}
+
+/* 区切り線 */
+.contact__line {
+  margin: var(--space-contact-line-sp) 0;
+  border: none;
+  border-top: 1px solid var(--color-border);
+}
+
+/* 「もう一度入力してください」（Figma にない文（仮）） */
+.contact__retry {
+  max-width: 900px;
+  margin: 0 auto var(--space-contact-retry);
+  color: var(--color-required);
+  font-size: 16px;
+  line-height: 28px;
+  letter-spacing: 0.1em;
+  text-wrap: balance; /* 最後の行に1文字だけ残らないようにする */
+}
+
+/* 下の説明文 */
+.contact__note {
+  max-width: 900px;
+  margin: 0 auto var(--space-contact-button-sp);
+  font-size: 14px;
+  line-height: 30px;
+  letter-spacing: 0.3em;
+}
+
+@media (min-width: 768px) {
+  .contact__lead {
+    font-size: 18px;
+    line-height: 34px;
+  }
+
+  .contact__note {
+    margin-bottom: var(--space-contact-button);
+    font-size: 16px;
+    line-height: 32px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .contact {
+    padding: 0 var(--space-side) var(--space-section);
+  }
+
+  .contact__line {
+    margin: var(--space-contact-line) 0;
+  }
+
+  /* 下の説明文の上だけ、少しせまい */
+  .form .contact__line {
+    margin-bottom: var(--space-contact-note);
+  }
+}
+
+
+/* ==============================
+   38. ご予約の確認のページ
+   見出しは「17」、丸いボタンは「36」の共通の部品にある
+   ・767px まで ：項目名の下に値を置き、項目ごとに線を引く
+   ・768px 以上 ：左に項目名、右に値を置き、線は一番上と一番下だけにする
+   ============================== */
+.confirm {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: 0 var(--space-side-sp) var(--space-confirm-bottom-sp);
+}
+
+.confirm__list {
+  margin-top: var(--space-confirm-top-sp);
+  border-top: 1px solid var(--color-border);
+  font-size: 16px;
+  line-height: 32px;
+  letter-spacing: 0.3em;
+}
+
+.confirm__row {
+  padding: var(--space-confirm-row-sp) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.confirm__value {
+  overflow-wrap: anywhere; /* 長いメールアドレスが、はみ出さないようにする */
+}
+
+.confirm__note {
+  margin: var(--space-confirm-note-sp) 0 var(--space-confirm-button-sp);
+  font-size: 14px;
+  line-height: 30px;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+/* 「入力画面に戻る」（Figma にないリンク（仮）） */
+.confirm__back {
+  display: block;
+  width: fit-content; /* 文字の所だけを押せるようにする */
+  margin: var(--space-confirm-back) auto 0;
+  font-size: 14px;
+  line-height: 30px;
+  letter-spacing: 0.3em;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* マウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .confirm__back:hover {
+    text-decoration: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .confirm__list {
+    padding: var(--space-confirm-list) 0;
+    border-bottom: 1px solid var(--color-border);
+    line-height: 34px;
+  }
+
+  /* 項目名の列は、入力の画面のフォームと同じ幅にする */
+  .confirm__row {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .confirm__row + .confirm__row {
+    margin-top: var(--space-confirm-row);
+  }
+
+  .confirm__name {
+    font-size: 18px;
+  }
+
+  .confirm__note {
+    font-size: 16px;
+    line-height: 32px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .confirm {
+    padding: 0 var(--space-side) var(--space-section);
+  }
+
+  .confirm__list {
+    margin-top: var(--space-confirm-top);
+  }
+
+  .confirm__row {
+    grid-template-columns: 330px minmax(0, 1fr);
+  }
+
+  .confirm__note {
+    margin: var(--space-confirm-note) 0 var(--space-confirm-button);
+  }
+}
+
+
+/* ==============================
+   39. ご予約の送信完了のページ
+   見出しは「17」の共通の部品にある
+   ============================== */
+.thanks {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: 0 var(--space-side-sp) var(--space-thanks-bottom-sp);
+}
+
+.thanks__text {
+  margin-top: var(--space-thanks-top);
+  font-size: 16px;
+  line-height: 32px;
+  letter-spacing: 0.3em;
+}
+
+.thanks__text + .thanks__text {
+  margin-top: var(--space-thanks-text-sp);
+}
+
+/* 最後の段落の上だけ、広く空ける（上の指定より強くするために、同じ形で書く） */
+.thanks__text + .thanks__text:last-child {
+  margin-top: var(--space-thanks-last-sp);
+}
+
+/* PC だけの改行：スマホでは消して、文をつなげる */
+.thanks__br {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .thanks__text {
+    font-size: 18px;
+    line-height: 34px;
+    text-align: center;
+    text-wrap: balance; /* 1行に入りきらないとき、最後の行に1文字だけ残らないようにする */
+  }
+
+  .thanks__text + .thanks__text {
+    margin-top: var(--space-thanks-text);
+  }
+
+  .thanks__text + .thanks__text:last-child {
+    margin-top: var(--space-thanks-last);
+  }
+
+  .thanks__br {
+    display: inline;
+  }
+}
+
+@media (min-width: 1360px) {
+  .thanks {
+    padding: 0 var(--space-side) var(--space-section);
+  }
+
+  /* 1360〜1439px では、文の幅が 1200px より少しせまくなり、改行が Figma とずれる。
+     足りない分だけ左右に広げて、いつも 1200px にする（1440px 以上では 0 になる） */
+  .thanks__text {
+    margin-right: min(0px, (100% - var(--content-width)) / 2);
+    margin-left: min(0px, (100% - var(--content-width)) / 2);
   }
 }
