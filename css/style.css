@@ -75,10 +75,14 @@
   --space-nav:        60px;   /* メニューの項目と項目の間 */
   --space-nav-button: 80px;   /* メニューと予約ボタンの間（スクショから計算（仮）） */
 
-  /* フッターのすき間（PC）。スクショから計算（仮） */
-  --space-footer:      60px;  /* ロゴ・メニュー・コピーライトの間 */
-  --space-footer-line: 24px;  /* 区切り線の上下 */
-  --space-footer-sub:  50px;  /* 下の段の項目と項目の間 */
+  /* フッターのすき間。スクショから計算 */
+  --space-footer:              60px;  /* PC：ロゴ・メニュー・コピーライトの間 */
+  --space-footer-line:         24px;  /* PC：区切り線の上下 */
+  --space-footer-sub:          50px;  /* PC：下の段の項目と項目の間 */
+  --space-footer-top-sp:       50px;  /* スマホ：フッターの上下の余白 */
+  --space-footer-nav-sp:       25px;  /* スマホ：上の段の上下（ロゴとの間・区切り線との間） */
+  --space-footer-sub-sp:       30px;  /* スマホ：区切り線と下の段の間 */
+  --space-footer-copyright-sp: 27px;  /* スマホ：下の段とコピーライトの間 */
 
   /* ヒーローのすき間（PC）。スクショから計算 */
   --space-hero-title:  40px;  /* 見出しと説明文の間 */
@@ -567,6 +571,8 @@ body.is-menu-open {
 
 /* ==============================
    9. フッター
+   ・767px まで ：メニューを縦1列に並べる
+   ・768px 以上 ：メニューを横に並べる
    ============================== */
 .footer {
   background-color: var(--color-bg-sub);
@@ -575,49 +581,47 @@ body.is-menu-open {
 .footer__inner {
   max-width: calc(var(--content-width) + var(--space-side) * 2);
   margin: 0 auto;
-  padding: var(--space-sp-l) var(--space-side-sp); /* （仮） */
+  padding: var(--space-footer-top-sp) var(--space-side-sp);
 }
 
 .footer__logo {
   display: block;
-  width: 160px; /* （仮） */
-  margin: 0 auto var(--space-sp-m);
+  width: 180px; /* スクショから計算 */
+  margin: 0 auto var(--space-footer-nav-sp);
   color: var(--color-accent); /* 画像が出ないときの文字の色 */
 }
 
-/* 上の段 */
+/* 上の段：スマホでは縦1列で、真ん中にそろえる */
 .footer-nav__list {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 var(--space-sp-m);
-  padding-bottom: var(--space-sp-m);
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: var(--space-footer-nav-sp);
   border-bottom: 1px solid var(--color-border);
 }
 
 .footer-nav__link {
   display: block;
   margin-right: -0.3em; /* 最後の文字のうしろのすき間を消す */
-  font-size: 14px;      /* （仮） */
-  line-height: 46px;
+  font-size: 16px;
+  line-height: 40px; /* 1行の間隔にもなる */
   letter-spacing: 0.3em;
 }
 
-/* 下の段 */
+/* 下の段：スマホでは縦1列で、真ん中にそろえる */
 .footer-sub-nav {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 var(--space-sp-m);
-  padding-top: var(--space-sp-m);
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--space-footer-sub-sp);
 }
 
 .footer-sub-nav__link,
 .footer-sub-nav__text {
   display: block;
   margin-right: -0.3em; /* 最後の文字のうしろのすき間を消す */
-  font-size: 12px;      /* （仮） */
-  line-height: 46px;
+  font-size: 14px;
+  line-height: 30px; /* 1行の間隔にもなる */
   letter-spacing: 0.3em;
 }
 
@@ -632,7 +636,7 @@ body.is-menu-open {
 
 /* コピーライト */
 .footer__copyright {
-  margin-top: var(--space-sp-m);
+  margin-top: var(--space-footer-copyright-sp);
   font-size: 12px;
   line-height: 1.5;
   letter-spacing: 0.3em;
@@ -647,27 +651,34 @@ body.is-menu-open {
   }
 
   .footer__logo {
-    width: 195px; /* Figma から書き出した画像の大きさ */
+    width: 230px;
     margin-bottom: var(--space-footer);
   }
 
+  /* 上の段：横に並べる。入りきらないときは折り返す */
   .footer-nav__list {
+    flex-flow: row wrap;
+    justify-content: center;
     gap: 0 var(--space-card);
     padding-bottom: var(--space-footer-line);
   }
 
   .footer-nav__link {
     font-size: 18px;
+    line-height: 46px;
   }
 
+  /* 下の段：横に並べる */
   .footer-sub-nav {
+    flex-flow: row wrap;
+    justify-content: center;
     gap: 0 var(--space-footer-sub);
     padding-top: var(--space-footer-line);
   }
 
   .footer-sub-nav__link,
   .footer-sub-nav__text {
-    font-size: 14px;
+    line-height: 46px;
   }
 
   .footer__copyright {
