@@ -206,4 +206,40 @@ $rooms = [
 
 </section>
 
+<!-- アクセス（メニューの「アクセス」を押すと、id="access" のここに移動する） -->
+<section class="access" id="access">
+
+  <!-- 共通の見出し -->
+  <div class="access__inner">
+    <h2 class="section-title">
+      <span class="section-title__ja">アクセス</span>
+      <span class="section-title__en" lang="en">access</span>
+    </h2>
+  </div>
+
+  <!-- Google マップ（「共有」→「地図を埋め込む」のコード。大きさは css/style.css で決める） -->
+  <iframe class="access__map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26657.71604231268!2d131.3492807961644!3d33.174997153949185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3546b15d4081bd39%3A0x3353f0a4a0b6def7!2z44CSODc5LTU0MjUg5aSn5YiG55yM55Sx5biD5biC5bqE5YaF55S65riV!5e0!3m2!1sja!2sjp!4v1798422018772!5m2!1sja!2sjp" title="楽園雅苑の地図" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+  <div class="access__body">
+
+    <!-- ロゴと住所（スマホでは縦、PC では横に並べる） -->
+    <div class="access__info">
+      <img class="access__logo" src="images/logo-gold.png" alt="楽園雅苑" width="170" height="67" loading="lazy">
+      <!-- 住所は、スマホでは2行、PC では1行にする -->
+      <address class="access__address">
+        <span class="access__address-line">〒879-5425</span>
+        <span class="access__address-line">大分県由布市　庄内町渕</span>
+      </address>
+    </div>
+
+    <!-- 説明文 -->
+    <div class="access__text">
+      <p class="access__paragraph">当宿からのアクセスは便利で、お車や公共交通機関をご利用いただけます。</p>
+      <p class="access__paragraph">自家用車をご利用の場合、ご宿泊の方には無料の駐車場がご用意されております。</p>
+      <p class="access__paragraph">公共交通機関をご利用の場合、最寄り駅からはバス、タクシー、またはレンタサイクルを利用してお越しいただけます。</p>
+    </div>
+
+  </div>
+</section>
+
 <?php include __DIR__ . '/includes/footer.php'; ?>

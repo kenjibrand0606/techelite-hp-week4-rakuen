@@ -19,7 +19,8 @@
    15. お部屋（TOP）
    16. プラン（TOP）
    17. 四季（TOP）
-   18. 動作確認用（あとで消す）
+   18. アクセス（TOP）
+   19. 動作確認用（あとで消す）
 
    画面の幅の切り替え（スマホから先に書く）
    ・768px 以上  ：文字とフッターを PC 用にする
@@ -144,6 +145,16 @@
   --space-season-block-sp:  40px;  /* スマホ：説明文と写真の間 */
   --space-season-photos-sp: 20px;  /* スマホ：上の写真と下の列の間 */
   --space-season-button-sp: 30px;  /* スマホ：下の列とボタンの間 */
+
+  /* アクセスのすき間。スクショから計算 */
+  --space-access-map:          80px;   /* PC：地図とロゴの間 */
+  --space-access-info:         120px;  /* PC：ロゴと住所の間（横） */
+  --space-access-text:         60px;   /* PC：ロゴと説明文の間 */
+  --space-access-sp:           50px;   /* スマホ：セクションの上下の余白 */
+  --space-access-map-sp:       40px;   /* スマホ：地図とロゴの間 */
+  --space-access-info-sp:      20px;   /* スマホ：ロゴと住所の間（縦） */
+  --space-access-text-sp:      24px;   /* スマホ：住所と説明文の間 */
+  --space-access-paragraph-sp: 30px;   /* スマホ：説明文の段落と段落の間 */
 
   /* スマホのすき間（仮） */
   --space-side-sp: 20px;  /* ページの左右の余白（スクショから計算） */
@@ -1489,7 +1500,125 @@ body.is-menu-open {
 
 
 /* ==============================
-   18. 動作確認用（本物のページを作るときに消す）
+   18. アクセス（TOP）
+   ============================== */
+.access {
+  padding: var(--space-access-sp) 0; /* 地図を画面の端まで広げるので、左右の余白は付けない */
+}
+
+/* 見出しと、地図の下の部分 */
+.access__inner,
+.access__body {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: 0 var(--space-side-sp);
+}
+
+/* Google マップ：画面の左右いっぱいに広げる */
+.access__map {
+  display: block;
+  width: 100%;
+  height: 310px;
+  margin-bottom: var(--space-access-map-sp);
+  border: none; /* iframe に最初から付いている枠線を消す */
+  background-color: var(--color-bg-gray); /* 地図が出るまでの色 */
+}
+
+/* ロゴと住所：スマホでは縦に並べる */
+.access__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-access-info-sp);
+  margin-bottom: var(--space-access-text-sp);
+}
+
+.access__logo {
+  width: 170px;
+}
+
+.access__address {
+  font-size: 14px;
+  font-style: normal; /* address は最初から斜めの文字なので、普通の文字に戻す */
+  line-height: 30px;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+/* スマホ：郵便番号と住所を、2行に分ける */
+.access__address-line {
+  display: block;
+  padding-left: 0.3em; /* 文字を真ん中にそろえる */
+}
+
+/* 説明文 */
+.access__text {
+  display: grid;
+  gap: var(--space-access-paragraph-sp); /* 段落と段落の間 */
+}
+
+.access__paragraph {
+  font-size: 14px;
+  line-height: 30px;
+  letter-spacing: 0.3em;
+}
+
+@media (min-width: 768px) {
+  .access__map {
+    height: 450px; /* （仮） */
+  }
+
+  .access__address,
+  .access__paragraph {
+    font-size: 16px;
+    line-height: 32px;
+  }
+
+  .access__paragraph {
+    padding-left: 0.3em; /* 文字を真ん中にそろえる */
+    text-align: center;
+    text-wrap: balance; /* 折り返すとき、行の長さをそろえる（「ます。」だけが残らないようにする） */
+  }
+}
+
+@media (min-width: 1360px) {
+  .access {
+    padding: var(--space-section) 0;
+  }
+
+  /* 地図の下の部分は真ん中ぞろえなので、左右の余白は広げない（3つ目の文を1行に収めるため） */
+  .access__inner {
+    padding: 0 var(--space-side);
+  }
+
+  .access__map {
+    height: 600px;
+    margin-bottom: var(--space-access-map);
+  }
+
+  /* ロゴと住所：横に並べて、真ん中に置く */
+  .access__info {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-access-info);
+    margin-bottom: var(--space-access-text);
+  }
+
+  /* 郵便番号と住所を、1行につなげる */
+  .access__address-line {
+    display: inline;
+    padding-left: 0;
+  }
+
+  /* 段落の間をなくして、3行に見せる */
+  .access__text {
+    gap: 0;
+  }
+}
+
+
+/* ==============================
+   19. 動作確認用（本物のページを作るときに消す）
    ============================== */
 
 /* 下層ページの中身の代わり */
