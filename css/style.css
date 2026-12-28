@@ -32,6 +32,8 @@
    28. サービスのページ
    29. 運営会社情報のページ
    30. ブログ一覧のページ
+   31. ブログ詳細のページ（記事の箱・見つからないときの画面）
+   32. 記事の本文（目次・見出し・太字・マーカー・表）
 
    画面の幅の切り替え（スマホから先に書く）
    ・768px 以上  ：文字とフッターを PC 用にする
@@ -76,6 +78,7 @@
   --color-line:    #C9C9C9;             /* カードの中の区切り線 */
   --color-link:    #00C2FF;             /* 表の中のリンク。Figma の色。コントラストが低いのでメンターに確認中 */
   --color-page:    #B5B5B5;             /* ページ送りの、ほかのページの数字。Figma の色。コントラストが低いのでメンターに確認中 */
+  --color-marker:  #FFE86D;             /* 記事の本文の、黄色いマーカー */
   --color-washi:   rgba(255, 255, 255, 0.6);  /* 和紙に重ねる白（60% 重ねて、和紙を 40% の濃さに見せる） */
 
   /* ヘッダーのすき間（PC） */
@@ -271,6 +274,55 @@
   --space-blog-list-cards-sp:    45px;  /* スマホ：ボタンと記事カードの間（仮） */
   --space-blog-list-page-sp:     40px;  /* スマホ：記事カードとページ送りの間（仮） */
   --space-blog-list-bottom-sp:   50px;  /* スマホ：ページの一番下の余白（仮） */
+
+  /* ブログ詳細のページのすき間。PC はスクショから計算、スマホは（仮） */
+  --space-post-detail-breadcrumb:    100px;  /* PC：パンくずと箱の間 */
+  --space-post-detail-aside:         40px;   /* PC：記事の箱と人気記事の間 */
+  --space-post-detail-side:          39px;   /* PC：箱の内側の左右の余白（線の 1px と合わせて 40px） */
+  --space-post-detail-top:           24px;   /* PC：箱の上の線とタイトルの間 */
+  --space-post-detail-bottom:        40px;   /* PC：箱の内側の下の余白（仮） */
+  --space-post-detail-title:         14px;   /* PC：タイトルと日付の間 */
+  --space-post-detail-date:          35px;   /* PC：日付とカテゴリーの間 */
+  --space-post-detail-image:         29px;   /* PC：日付と写真の間 */
+  --space-post-detail-body:          28px;   /* PC：写真と本文（目次）の間 */
+  --space-post-detail-breadcrumb-sp: 40px;   /* スマホ：パンくずと箱の間 */
+  --space-post-detail-side-sp:       16px;   /* スマホ：箱の内側の左右の余白 */
+  --space-post-detail-top-sp:        20px;   /* スマホ：箱の内側の上下の余白 */
+  --space-post-detail-title-sp:      10px;   /* スマホ：タイトルと日付の間 */
+  --space-post-detail-date-sp:       20px;   /* スマホ：日付とカテゴリーの間 */
+  --space-post-detail-image-sp:      16px;   /* スマホ：日付と写真の間 */
+  --space-post-detail-body-sp:       20px;   /* スマホ：写真と本文（目次）の間 */
+  --space-post-detail-end-sp:        50px;   /* スマホ：ページの一番下の余白 */
+
+  /* 目次のすき間。PC はスクショから計算、スマホは（仮） */
+  --space-toc:          20px;  /* PC：箱の内側の上下の余白 */
+  --space-toc-side:     24px;  /* PC：箱の内側の左右の余白 */
+  --space-toc-title:    9px;   /* 「目次」の下 */
+  --space-toc-mark:     8px;   /* 金色の縦線と「目次」の間 */
+  --space-toc-sub:      6px;   /* h2 の行と h3 の行の間 */
+  --space-toc-line:     18px;  /* PC：区切り線の上下 */
+  --space-toc-sp:       16px;  /* スマホ：箱の内側の余白 */
+  --space-toc-line-sp:  14px;  /* スマホ：区切り線の上下 */
+
+  /* 記事の本文のすき間。PC はスクショから計算、スマホは（仮） */
+  --space-post-h2-top:       60px;  /* PC：h2 の上（仮） */
+  --space-post-h2-toc:       50px;  /* PC：目次と、1つ目の h2 の間（仮） */
+  --space-post-h2-line:      7px;   /* PC：h2 の文字と線の間 */
+  --space-post-h2-bottom:    24px;  /* PC：h2 の線の下 */
+  --space-post-h3-top:       18px;  /* PC：h3 の上 */
+  --space-post-h3-bottom:    16px;  /* PC：h3 の下 */
+  --space-post-p:            16px;  /* 段落が続くときの間（仮） */
+  --space-post-table:        30px;  /* PC：表の上下（仮） */
+  --space-post-cell:         10px;  /* 表の1マスの、内側の上下の余白 */
+  --space-post-cell-side:    20px;  /* PC：表の1マスの、内側の左右の余白 */
+  --space-post-h2-top-sp:    40px;  /* スマホ：h2 の上 */
+  --space-post-h2-toc-sp:    32px;  /* スマホ：目次と、1つ目の h2 の間 */
+  --space-post-h2-line-sp:   6px;   /* スマホ：h2 の文字と線の間 */
+  --space-post-h2-bottom-sp: 16px;  /* スマホ：h2 の線の下 */
+  --space-post-h3-top-sp:    16px;  /* スマホ：h3 の上 */
+  --space-post-h3-bottom-sp: 10px;  /* スマホ：h3 の下 */
+  --space-post-table-sp:     20px;  /* スマホ：表の上下 */
+  --space-post-cell-side-sp: 10px;  /* スマホ：表の1マスの、内側の左右の余白 */
 
   /* スマホのすき間（仮） */
   --space-side-sp: 20px;  /* ページの左右の余白（スクショから計算） */
@@ -2589,5 +2641,328 @@ body.is-menu-open {
 
   .blog-list .pagination {
     margin-top: var(--space-blog-list-page);
+  }
+}
+
+
+/* ==============================
+   31. ブログ詳細のページ（記事の箱・見つからないときの画面）
+   本文（目次から下）の見た目は「32」にある
+   ============================== */
+.post-detail,
+.post-not-found {
+  max-width: calc(var(--content-width) + var(--space-side) * 2);
+  margin: 0 auto;
+  padding: 0 var(--space-side-sp) var(--space-post-detail-end-sp);
+}
+
+.post-detail {
+  padding-top: var(--space-post-detail-breadcrumb-sp);
+}
+
+/* 記事の箱 */
+.post-detail__main {
+  max-width: 860px;
+  margin: 0 auto; /* タブレットでは真ん中に置く（仮） */
+  padding: var(--space-post-detail-top-sp) var(--space-post-detail-side-sp);
+  border: 1px solid var(--color-border);
+}
+
+.post-detail__title {
+  margin-bottom: var(--space-post-detail-title-sp);
+  font-size: 18px;
+  line-height: 32px;
+  letter-spacing: 0.3em;
+}
+
+/* 日付とカテゴリーを横に並べる */
+.post-detail__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-post-detail-date-sp);
+  margin-bottom: var(--space-post-detail-image-sp);
+}
+
+/* 日付とカテゴリーの札：記事カード（15）と同じ見た目にする */
+.post-detail__date {
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.3em;
+}
+
+.post-detail__category {
+  padding: 0 var(--space-post-label);
+  border-radius: 12px;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-size: 12px;
+  line-height: 24px;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em; /* 文字を真ん中にそろえる */
+}
+
+.post-detail__image {
+  width: 100%;
+  aspect-ratio: 780 / 470;
+  object-fit: cover;
+  margin-bottom: var(--space-post-detail-body-sp);
+}
+
+/* 記事が見つからないとき（Figma にない画面（仮））。見出しとボタンは共通の部品 */
+.post-not-found__text {
+  margin-bottom: var(--space-title-sp);
+  font-size: 14px;
+  line-height: 28px;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-wrap: balance; /* 最後の行に1文字だけ残らないようにする */
+}
+
+@media (min-width: 768px) {
+  .post-detail__main {
+    padding: var(--space-post-detail-top) var(--space-post-detail-side) var(--space-post-detail-bottom);
+  }
+
+  .post-detail__title {
+    margin-bottom: var(--space-post-detail-title);
+    font-size: 24px;
+    line-height: 48px;
+  }
+
+  .post-detail__meta {
+    gap: var(--space-post-detail-date);
+    margin-bottom: var(--space-post-detail-image);
+  }
+
+  .post-detail__image {
+    margin-bottom: var(--space-post-detail-body);
+  }
+
+  .post-not-found__text {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .post-detail,
+  .post-not-found {
+    padding: 0 var(--space-side) var(--space-section);
+  }
+
+  /* 左に記事の箱、右に人気記事（300px）を置く。右の列は次回入れるので、今は空いている */
+  .post-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start; /* 左右の高さがちがっても、箱をのばさない */
+    gap: var(--space-post-detail-aside);
+    padding-top: var(--space-post-detail-breadcrumb);
+  }
+
+  .post-detail__date,
+  .post-detail__category {
+    font-size: 14px;
+  }
+}
+
+
+/* ==============================
+   32. 記事の本文（目次・見出し・太字・マーカー・表）
+   ・HTML は includes/parts/post-body-sample.php にある
+   ・全部 .post-body から書き始めて、本文の箱の中だけに効くようにする
+     （WordPress の本文の h2 や表には、自分で決めた class が付かないため）
+   ============================== */
+.post-body {
+  font-size: 14px;
+  line-height: 28px;
+  letter-spacing: 0.3em;
+  overflow-wrap: anywhere; /* 長い英数字が、箱からはみ出さないようにする */
+}
+
+/* 目次 */
+.post-body .toc {
+  padding: var(--space-toc-sp);
+  background-color: var(--color-bg-gray);
+}
+
+.post-body .toc__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-toc-mark);
+  margin-bottom: var(--space-toc-title);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+/* 「目次」の左の、金色の短い縦線 */
+.post-body .toc__title::before {
+  content: "";
+  width: 2px;
+  height: 16px;
+  background-color: var(--color-accent);
+}
+
+.post-body .toc a {
+  display: block; /* 行の端まで押せるようにする */
+}
+
+/* マウスを乗せたとき（Figma にない動き（仮）） */
+@media (hover: hover) {
+  .post-body .toc a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* h2 の行。「>」は「すぐ下にあるものだけ」という意味 */
+.post-body .toc__list > li {
+  font-size: 14px;
+  line-height: 24px;
+}
+
+/* 2つ目からの h2 のまとまりの前に、区切り線を引く */
+.post-body .toc__list > li + li {
+  margin-top: var(--space-toc-line-sp);
+  padding-top: var(--space-toc-line-sp);
+  border-top: 1px solid var(--color-border);
+}
+
+/* h3 の行 */
+.post-body .toc__list ol {
+  margin-top: var(--space-toc-sub);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.post-body .toc__list ol li {
+  position: relative; /* 「-」を置く基準にする */
+  padding-left: 1.2em; /* 「-」の分だけ下げて、2行目からも文字の頭をそろえる */
+}
+
+.post-body .toc__list ol li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+}
+
+/* 見出し */
+.post-body h2 {
+  margin: var(--space-post-h2-top-sp) 0 var(--space-post-h2-bottom-sp);
+  padding-bottom: var(--space-post-h2-line-sp);
+  border-bottom: 2px solid var(--color-accent);
+  font-size: 18px;
+  line-height: 30px;
+}
+
+/* 目次のすぐ下の h2 */
+.post-body .toc + h2 {
+  margin-top: var(--space-post-h2-toc-sp);
+}
+
+.post-body h3 {
+  margin: var(--space-post-h3-top-sp) 0 var(--space-post-h3-bottom-sp);
+  font-size: 16px;
+  line-height: 28px;
+}
+
+/* 本文 */
+.post-body p {
+  text-align: justify; /* 右の端もそろえる */
+}
+
+.post-body p + p {
+  margin-top: var(--space-post-p);
+}
+
+.post-body strong {
+  font-weight: 700;
+}
+
+/* マーカー：文字の下半分だけに色を付ける
+   上から 55% までは透明、55%〜95% は黄色、そのあとは透明 */
+.post-body mark {
+  background: linear-gradient(transparent 55%, var(--color-marker) 55%, var(--color-marker) 95%, transparent 95%);
+  color: inherit; /* ブラウザが付ける文字の色をやめて、まわりとそろえる */
+}
+
+/* 表 */
+.post-body table {
+  width: 100%;
+  margin: var(--space-post-table-sp) 0;
+  border-collapse: collapse; /* となりのマスの線と重ねて、1本にする */
+  table-layout: fixed; /* 決めた列の幅を守る */
+  line-height: 24px;
+}
+
+.post-body th,
+.post-body td {
+  padding: var(--space-post-cell) var(--space-post-cell-side-sp);
+  border: 1px solid var(--color-border);
+  font-weight: 400;
+  text-align: left;
+}
+
+/* 左の列（項目名） */
+.post-body th {
+  width: 35%;
+}
+
+@media (min-width: 768px) {
+  .post-body {
+    font-size: 16px;
+    line-height: 32px;
+  }
+
+  .post-body .toc {
+    padding: var(--space-toc) var(--space-toc-side);
+  }
+
+  .post-body .toc__title {
+    font-size: 16px;
+  }
+
+  .post-body .toc__list > li {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .post-body .toc__list > li + li {
+    margin-top: var(--space-toc-line);
+    padding-top: var(--space-toc-line);
+  }
+
+  .post-body .toc__list ol {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .post-body h2 {
+    margin: var(--space-post-h2-top) 0 var(--space-post-h2-bottom);
+    padding-bottom: var(--space-post-h2-line);
+    font-size: 22px;
+    line-height: 36px;
+  }
+
+  .post-body .toc + h2 {
+    margin-top: var(--space-post-h2-toc);
+  }
+
+  .post-body h3 {
+    margin: var(--space-post-h3-top) 0 var(--space-post-h3-bottom);
+    font-size: 20px;
+    line-height: 32px;
+  }
+
+  .post-body table {
+    margin: var(--space-post-table) 0;
+    line-height: 31px; /* 余白と線を合わせて、1行の高さが 52px になる */
+  }
+
+  .post-body th,
+  .post-body td {
+    padding: var(--space-post-cell) var(--space-post-cell-side);
+  }
+
+  .post-body th {
+    width: 230px;
   }
 }
