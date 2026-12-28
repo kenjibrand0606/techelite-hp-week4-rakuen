@@ -58,13 +58,19 @@ rakuengaen/（仮）
 ├─ .gitignore           … Git に入れないファイルを書く
 ├─ README.md            … サイトの説明を書く
 ├─ includes/
-│   ├─ functions.php    … h()（htmlspecialchars で XSS 対策）と current_page()（今のページのファイル名を返す）
+│   ├─ functions.php    … h()（htmlspecialchars で XSS 対策）、current_page()（今のページのファイル名を返す）、get_page_number()（?page= を確かめる）、page_url()（ページ送りのリンク先を作る）
 │   ├─ header.php       … ヘッダー。$global_nav もここに書く（仮）
 │   ├─ footer.php       … フッター
 │   ├─ breadcrumb.php   … パンくず（仮）
 │   ├─ cta.php          … CTA バナー（仮）
+│   ├─ posts.php        … ブログの記事のデータと、人気記事の番号（仮）
+│   ├─ news-data.php    … お知らせのデータ（仮）
+│   ├─ rooms-data.php   … お部屋のデータ
 │   └─ parts/
-│       └─ post-card.php … 記事カードの部品。ブログ一覧・TOP の新着で使い回す（仮）
+│       ├─ post-card.php        … 記事カード。TOP・ブログ一覧・ブログ詳細で使い回す
+│       ├─ news-item.php        … お知らせの1行。TOP・お知らせ一覧で使い回す
+│       ├─ pagination.php       … ページ送り。ブログ一覧・お知らせ一覧で使い回す
+│       └─ post-body-sample.php … 記事の本文の見本（仮）
 ├─ css/
 │   └─ style.css（仮）
 ├─ js/
@@ -84,16 +90,16 @@ rakuengaen/（仮）
 | ページ名 | 必須/任意 | ファイル名 | WordPress 化したときの URL | パンくず |
 |---|---|---|---|---|
 | TOP | 必須 | index.php | `/` | なし |
-| 運営会社情報 | 必須 | about.php | `/about/`（仮） | TOP ＞ 運営会社情報（仮 → Q8） |
-| サービス | 必須 | service.php | `/service/`（仮） | TOP ＞ サービス（仮 → Q8） |
-| ブログ一覧 | 必須 | blog.php | `/blog/`（仮） | TOP ＞ ブログ |
-| ブログ詳細 | 必須 | blog-detail.php | `/blog/記事ごとの名前/`（仮） | TOP ＞ ブログ ＞ 記事タイトル（仮） |
-| お知らせ | 必須 | news.php | `/news/`（仮） | TOP ＞ お知らせ |
-| お知らせ詳細 | 任意 | news-detail.php | `/news/記事ごとの名前/`（仮） | TOP ＞ お知らせ ＞ 記事タイトル（仮） |
-| お問い合わせ | 必須 | contact.php | `/contact/`（仮） | TOP ＞ お問い合わせ |
-| 予約確認 | 必須 | confirm.php | `/contact/confirm/`（仮） | TOP ＞ お問い合わせ ＞ 予約確認 |
-| サンクス | 必須 | thanks.php | `/contact/thanks/`（仮） | TOP ＞ お問い合わせ ＞ サンクス（仮 → Q8） |
-| プライバシーポリシー | 任意 | privacy.php | `/privacy/`（仮） | TOP ＞ プライバシーポリシー |
+| 運営会社情報 | 必須 | about.php | `/about/`（仮） | トップ ＞ 運営会社情報 |
+| サービス | 必須 | service.php | `/service/`（仮） | トップ ＞ サービス（仮 → Q8） |
+| ブログ一覧 | 必須 | blog.php | `/blog/`（仮） | トップ ＞ ブログ一覧 |
+| ブログ詳細 | 必須 | blog-detail.php | `/blog/記事ごとの名前/`（仮） | トップ ＞ ブログ一覧 ＞ 記事のタイトル |
+| お知らせ | 必須 | news.php | `/news/`（仮） | トップ ＞ お知らせ |
+| お知らせ詳細 | 任意 | news-detail.php | `/news/記事ごとの名前/`（仮） | トップ ＞ お知らせ ＞ 記事タイトル（仮） |
+| お問い合わせ | 必須 | contact.php | `/contact/`（仮） | トップ ＞ お問い合わせ |
+| 予約確認 | 必須 | confirm.php | `/contact/confirm/`（仮） | トップ ＞ お問い合わせ ＞ 予約確認 |
+| サンクス | 必須 | thanks.php | `/contact/thanks/`（仮） | トップ ＞ お問い合わせ ＞ サンクス（仮 → Q8） |
+| プライバシーポリシー | 任意 | privacy.php | `/privacy/`（仮） | トップ ＞ プライバシーポリシー |
 
 ---
 
@@ -147,7 +153,7 @@ rakuengaen/（仮）
 |---|---|
 | 運営会社情報 | フッターの「運営会社情報」 |
 | ブログ一覧 | フッターの「ブログ」、TOP のブログ欄のボタン（仮） |
-| ブログ詳細 | ブログ一覧の記事、TOP のブログ欄の記事（仮） |
+| ブログ詳細 | ブログ一覧の記事、TOP のブログ欄の記事、ブログ詳細の「人気記事」と「こんな記事も読まれています」 |
 | お知らせ | フッターの「お知らせ」、TOP のお知らせ欄のリンク（仮） |
 | お知らせ詳細 | お知らせ一覧の各行、TOP のお知らせ欄の各行（仮 → Q9） |
 | お問い合わせ | ヘッダーの「予約」ボタン（仮 → Q6）、CTA バナー（仮） |
